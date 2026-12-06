@@ -3,144 +3,361 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  Award,
+  Briefcase,
+  FileDown,
+  FolderGit2,
+  Layers,
+  Menu,
+  X,
+  ArrowUpRight,
+} from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
+import { AskModal } from "./AskModal";
+import { TypingTestModal } from "./TypingTestModal";
+import { publicPath } from "@/lib/site-path";
+import { playPress, playTick } from "@/lib/sound";
 
-const NAV_ITEMS = [
-  { label: "about", href: "#about" },
-  { label: "experience", href: "#experience" },
-  { label: "skills", href: "#skills" },
-  { label: "tech stack", href: "#tech-stack" },
-  { label: "projects", href: "#projects" },
-  { label: "certificates", href: "#certificates" },
-  { label: "contact", href: "#contact" },
+const PRIMARY_LINKS = [
+  { label: "Projects", href: "#projects", icon: FolderGit2 },
+  { label: "Experience", href: "#experience", icon: Briefcase },
+  { label: "Stack", href: "#stack", icon: Layers },
+  { label: "Certificates", href: "#certificates", icon: Award },
+];
+
+const QUICK_ANCHORS = [
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const [activeSection, setActiveSection] = useState("hero");
+  const [askOpen, setAskOpen] = useState(false);
+  const [typingOpen, setTypingOpen] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
 
+  // Global keyboard shortcuts matching bryllim.com: Cmd/Ctrl+K (Ask) & Cmd/Ctrl+J (Typing test)
   useEffect(() => {
-    if (!isMenuOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsMenuOpen(false);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setTypingOpen(false);
+        setAskOpen((prev) => !prev);
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "j") {
+        e.preventDefault();
+        setAskOpen(false);
+        setTypingOpen((prev) => !prev);
+      } else if (e.key === "Escape" && isMenuOpen) {
+        setIsMenuOpen(false);
+      }
     };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [isMenuOpen]);
 
   useEffect(() => {
     if (!isHome) return;
-
-    function handleScroll() {
-      const sectionIds = NAV_ITEMS.map((l) => l.href.slice(1));
-      let current = "";
-      for (const id of sectionIds) {
+    const allIds = ["hero", "projects", "experience", "stack", "skills", "certificates", "about", "contact"];
+    const onScroll = () => {
+      if (window.scrollY < 100) {
+        setActiveSection("hero");
+        return;
+      }
+      let current = "hero";
+      for (const id of allIds) {
         const el = document.getElementById(id);
-        if (el && window.scrollY >= el.offsetTop - 120) current = id;
+        if (el && window.scrollY >= el.offsetTop - 180) {
+          current = id;
+        }
       }
       setActiveSection(current);
-    }
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
   }, [isHome]);
 
   return (
     <>
-      {/* Desktop sidebar */}
-      <aside className="hidden xl:fixed xl:top-0 xl:left-0 xl:h-screen xl:w-[14rem] xl:z-50 xl:border-r xl:border-gray-300 xl:bg-white xl:shadow-[0_0_0_1px_rgba(0,0,0,0.05)] xl:transition-colors xl:duration-500 dark:xl:bg-gray-950 dark:xl:border-gray-700 dark:xl:shadow-[0_0_0_1px_rgba(255,255,255,0.05)]">
-        <nav className="h-full flex flex-col px-6 py-10 lg:py-16 space-y-8">
-          {/* Logo */}
-          <Link href="/" className="font-display text-ink text-[1.5rem] lowercase select-none hover:opacity-70 transition-opacity">
-            portyob
-          </Link>
+      {/* Fixed 224px (w-56) left sidebar matching bryllim.com */}
+      <nav
+        aria-label="Primary sidebar"
+        className="hidden lg:flex fixed inset-y-0 left-0 z-50 w-56 flex-col border-r border-gray-200 bg-bg px-7 py-8 select-none"
+      >
+        {/* Top brand mark */}
+        <Link
+          href="/"
+          onMouseEnter={() => playTick()}
+          className="font-pixel text-[15px] leading-none text-ink hover:opacity-70 transition-opacity"
+        >
+          John Kent
+        </Link>
 
-          {/* Nav links */}
-          <ul className="flex flex-col space-y-1" role="navigation" aria-label="Main navigation">
-            {NAV_ITEMS.map((item) => (
+        {/* Group 1: Main destinations with subtle outline icons */}
+        <ul className="mt-7 space-y-2.5 pb-5 border-b border-gray-200">
+          {PRIMARY_LINKS.map((item) => {
+            const Icon = item.icon;
+            const id = item.href.slice(1);
+            const active =
+              (isHome && activeSection === id) ||
+              (!isHome && id === "projects" && pathname.startsWith("/projects"));
+            return (
               <li key={item.href}>
                 <Link
                   href={isHome ? item.href : `/${item.href}`}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-[8px] font-mono text-[11px] uppercase tracking-[1px] transition-colors duration-200 ${
-                    isHome && activeSection === item.href.slice(1)
-                      ? "text-ink bg-gray-200"
-                      : "text-gray-500 hover:text-ink hover:bg-gray-200"
+                  onMouseEnter={() => playTick()}
+                  onClick={() => playPress()}
+                  className={`group flex items-center gap-2.5 font-mono text-[13px] transition-colors ${
+                    active ? "text-ink font-medium" : "text-gray-500 hover:text-ink"
                   }`}
-                  onClick={() => setIsMenuOpen(false)}
                 >
-                  {isHome && activeSection === item.href.slice(1) && (
-                    <span className="w-1 h-1 rounded-full bg-ink" aria-hidden="true" />
+                  <Icon
+                    size={14}
+                    strokeWidth={1.65}
+                    className={active ? "text-ink" : "text-gray-400 group-hover:text-ink"}
+                    aria-hidden="true"
+                  />
+                  <span>{item.label}</span>
+                  {active && (
+                    <span className="ml-auto text-[11px] text-ink" aria-hidden="true">
+                      →
+                    </span>
                   )}
-                  {item.label}
                 </Link>
               </li>
-            ))}
-          </ul>
+            );
+          })}
+          <li>
+            <a
+              href={publicPath("/John-Kent-CV.pdf")}
+              download
+              onMouseEnter={() => playTick()}
+              onClick={() => playPress()}
+              className="group flex items-center gap-2.5 font-mono text-[13px] text-gray-500 hover:text-ink transition-colors"
+            >
+              <FileDown
+                size={14}
+                strokeWidth={1.65}
+                className="text-gray-400 group-hover:text-ink"
+                aria-hidden="true"
+              />
+              <span>Resume PDF</span>
+            </a>
+          </li>
+        </ul>
 
-          {/* Theme toggle at bottom */}
-          <div className="mt-auto pt-8 border-t border-gray-200">
-            <ThemeToggle />
+        {/* Group 2: Section links */}
+        <ul className="py-5 space-y-2 border-b border-gray-200">
+          {QUICK_ANCHORS.map((item) => {
+            const id = item.href.slice(1);
+            const active = isHome && activeSection === id;
+            return (
+              <li key={item.href}>
+                <Link
+                  href={isHome ? item.href : `/${item.href}`}
+                  onMouseEnter={() => playTick()}
+                  onClick={() => playPress()}
+                  className={`flex items-center justify-between font-mono text-[13px] transition-colors ${
+                    active ? "text-ink font-medium" : "text-gray-500 hover:text-ink"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {active && <span className="text-[11px]" aria-hidden="true">→</span>}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Group 3: Interactive command triggers (⌘+K & ⌘+J) */}
+        <div className="py-5 space-y-2.5 border-b border-gray-200">
+          <button
+            type="button"
+            onMouseEnter={() => playTick()}
+            onClick={() => {
+              playPress();
+              setAskOpen(true);
+            }}
+            className="w-full flex items-center justify-between text-[12px] text-gray-400 hover:text-ink transition-colors"
+          >
+            <span>Ask anything</span>
+            <span className="inline-flex items-center gap-1">
+              <kbd className="kbd-cap">⌘</kbd>
+              <span className="text-[10px] text-gray-300">+</span>
+              <kbd className="kbd-cap">K</kbd>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onMouseEnter={() => playTick()}
+            onClick={() => {
+              playPress();
+              setTypingOpen(true);
+            }}
+            className="w-full flex items-center justify-between text-[12px] text-gray-400 hover:text-ink transition-colors"
+          >
+            <span>Typing test</span>
+            <span className="inline-flex items-center gap-1">
+              <kbd className="kbd-cap">⌘</kbd>
+              <span className="text-[10px] text-gray-300">+</span>
+              <kbd className="kbd-cap">J</kbd>
+            </span>
+          </button>
+        </div>
+
+        {/* Bottom utility dock: Theme pill + Sound toggle + Contact info */}
+        <div className="mt-auto pt-5 space-y-4">
+          <ThemeToggle />
+
+          <div className="space-y-1.5 pt-1">
+            <p className="text-[11px] leading-snug text-gray-400">
+              For OJT, roles &amp; collabs
+            </p>
+            <a
+              href="mailto:johnkenttblancaflor@gmail.com"
+              className="block font-mono text-[10px] tracking-tight text-ink hover:opacity-70"
+            >
+              johnkenttblancaflor@gmail.com
+            </a>
+            <div className="flex items-center gap-3 pt-1 font-mono text-[11px] text-gray-400">
+              <a
+                href="https://github.com/yobb-bit"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-0.5 hover:text-ink"
+              >
+                github
+                <ArrowUpRight size={10} aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.facebook.com/itsyaboikent"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-0.5 hover:text-ink"
+              >
+                facebook
+                <ArrowUpRight size={10} aria-hidden="true" />
+              </a>
+            </div>
           </div>
-        </nav>
-      </aside>
+        </div>
+      </nav>
 
-      {/* Mobile top bar */}
-      <header className="xl:hidden fixed top-0 left-0 right-0 z-50 border-b border-gray-300 bg-white/95 backdrop-blur-sm transition-colors duration-500 dark:bg-gray-950/95 dark:border-gray-700">
-        <div className="flex items-center justify-between px-4 py-3">
-          <Link href="/" className="font-display text-ink text-[1.25rem] lowercase select-none">
-            portyob
+      {/* Mobile top bar (53px tall matching bryllim.com) */}
+      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 h-[53px] border-b border-gray-200 bg-bg/90 backdrop-blur-md">
+        <div className="flex h-full items-center justify-between px-6">
+          <Link
+            href="/"
+            className="font-pixel text-[14px] leading-none text-ink"
+          >
+            John Kent
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <ThemeToggle />
             <button
-              className="p-2 rounded-[8px] text-gray-500 hover:text-ink hover:bg-gray-200 transition-colors duration-200"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              type="button"
+              onClick={() => {
+                playPress();
+                setIsMenuOpen((prev) => !prev);
+              }}
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
-              aria-controls="mobile-navigation"
+              aria-controls="mobile-nav-drawer"
+              className="grid h-8 w-8 place-items-center rounded-full border border-gray-200 text-gray-500 hover:text-ink"
             >
-              {isMenuOpen ? (
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              ) : (
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="3" y1="12" x2="21" y2="12" />
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <line x1="3" y1="18" x2="21" y2="18" />
-                </svg>
-              )}
+              {isMenuOpen ? <X size={15} /> : <Menu size={15} />}
             </button>
           </div>
         </div>
-
-        {isMenuOpen && (
-          <div id="mobile-navigation" className="border-t border-gray-200 py-4 px-4 bg-gray-50 dark:bg-gray-950">
-            <nav className="flex flex-col space-y-2" role="navigation" aria-label="Mobile navigation">
-              {NAV_ITEMS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={isHome ? item.href : `/${item.href}`}
-                  className={`font-mono text-[11px] uppercase tracking-[1px] py-2 px-3 rounded-[6px] transition-colors duration-200 ${
-                    isHome && activeSection === item.href.slice(1)
-                      ? "text-ink bg-gray-200"
-                      : "text-gray-500 hover:text-ink hover:bg-gray-200"
-                  }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-        )}
       </header>
 
+      {/* Full-screen mobile drawer */}
+      {isMenuOpen && (
+        <div
+          id="mobile-nav-drawer"
+          className="lg:hidden fixed inset-0 z-40 bg-bg/95 backdrop-blur-md pt-[74px] px-6 pb-8 flex flex-col justify-between overflow-y-auto reveal-item"
+        >
+          <div className="space-y-6">
+            <ul className="space-y-3 border-b border-gray-200 pb-6">
+              {PRIMARY_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={isHome ? item.href : `/${item.href}`}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="block font-mono text-[16px] text-ink"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              {QUICK_ANCHORS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={isHome ? item.href : `/${item.href}`}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="block font-mono text-[16px] text-gray-500 hover:text-ink"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  setAskOpen(true);
+                }}
+                className="rounded-full border border-gray-200 bg-gray-50 px-3.5 py-1.5 font-mono text-[12px] text-ink"
+              >
+                Ask anything
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  setTypingOpen(true);
+                }}
+                className="rounded-full border border-gray-200 bg-gray-50 px-3.5 py-1.5 font-mono text-[12px] text-ink"
+              >
+                Typing test
+              </button>
+              <a
+                href={publicPath("/John-Kent-CV.pdf")}
+                download
+                className="rounded-full bg-ink px-3.5 py-1.5 font-mono text-[12px] text-bg"
+              >
+                Download CV
+              </a>
+            </div>
+          </div>
+
+          <div className="pt-6 border-t border-gray-200 space-y-1 font-mono text-[12px] text-gray-500">
+            <a href="mailto:johnkenttblancaflor@gmail.com" className="block text-ink">
+              johnkenttblancaflor@gmail.com
+            </a>
+            <div className="flex gap-4 pt-1">
+              <a href="https://github.com/yobb-bit" target="_blank" rel="noopener noreferrer">
+                github ↗
+              </a>
+              <a href="https://www.facebook.com/itsyaboikent" target="_blank" rel="noopener noreferrer">
+                facebook ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <AskModal open={askOpen} onClose={() => setAskOpen(false)} />
+      <TypingTestModal open={typingOpen} onClose={() => setTypingOpen(false)} />
     </>
   );
 }

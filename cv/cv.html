@@ -2,74 +2,141 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>John Kent Blancaflor — CV</title>
+<title>John Kent Blancaflor — Full-Stack Web Developer & IT Support CV</title>
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body {
+  html, body {
     margin: 0;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 10.2pt;
-    line-height: 1.45;
-    color: #1a1a1a;
-    background: #fff;
+    padding: 0;
+    width: 210mm;
+    background: #ffffff;
+    color: #111827;
+    font-family: "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 9pt;
+    line-height: 1.38;
   }
-  .page { padding: 34px 38px 30px; }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 11.5mm 14mm 10.5mm;
+    overflow: hidden;
+  }
 
-  /* ── Header ─────────────────────────────── */
-  header { border-bottom: 1.5px solid #000; padding-bottom: 12px; margin-bottom: 15px; }
+  /* Header */
+  header {
+    border-bottom: 1.6pt solid #111827;
+    padding-bottom: 7.5pt;
+    margin-bottom: 9.5pt;
+  }
   h1 {
-    margin: 0 0 3px;
-    font-size: 21pt;
-    letter-spacing: -0.4px;
+    margin: 0 0 2pt;
+    font-size: 18.5pt;
     font-weight: 700;
+    letter-spacing: -0.35px;
     text-transform: uppercase;
+    color: #09090b;
+    line-height: 1.08;
   }
-  .tagline { margin: 0 0 9px; font-size: 10pt; color: #333; font-weight: 600; }
-  .contact { font-size: 8.6pt; color: #444; display: flex; flex-wrap: wrap; gap: 4px 14px; }
-  .contact span { white-space: nowrap; }
-  .contact a { color: #444; text-decoration: none; }
-
-  /* ── Section headers ────────────────────── */
-  h2 {
+  .subtitle {
+    margin: 0 0 5pt;
+    font-size: 9.6pt;
+    font-weight: 600;
+    color: #374151;
+  }
+  .contact {
     font-size: 8.4pt;
+    color: #4b5563;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2pt 7pt;
+  }
+  .contact a {
+    color: #1f2937;
+    text-decoration: none;
+  }
+  .sep { color: #9ca3af; }
+
+  /* Sections */
+  section { margin-bottom: 9.5pt; }
+  section:last-child { margin-bottom: 0; }
+  h2 {
+    margin: 0 0 5.5pt;
+    padding-bottom: 2.5pt;
+    border-bottom: 0.75pt solid #d1d5db;
+    font-size: 8.1pt;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1.4px;
-    color: #666;
-    margin: 15px 0 8px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid #ddd;
+    letter-spacing: 1.2px;
+    color: #374151;
   }
 
-  /* ── Summary ────────────────────────────── */
-  p.summary { margin: 0; font-size: 9.8pt; color: #222; }
+  /* Summary */
+  .summary {
+    margin: 0;
+    font-size: 8.95pt;
+    color: #1f2937;
+    line-height: 1.42;
+  }
 
-  /* ── Entries ────────────────────────────── */
-  .entry { margin-bottom: 11px; page-break-inside: avoid; }
+  /* Entries */
+  .entry { margin-bottom: 7.5pt; }
   .entry:last-child { margin-bottom: 0; }
-  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .title { font-weight: 700; font-size: 10.4pt; }
-  .meta { font-size: 8.6pt; color: #555; white-space: nowrap; font-style: italic; }
-  .sub { font-size: 8.8pt; color: #555; margin-bottom: 3px; }
-  .sub a { color: #555; text-decoration: none; }
-  ul { margin: 4px 0 0; padding-left: 15px; }
-  li { margin-bottom: 2.5px; font-size: 9.6pt; }
-
-  /* ── Skills ─────────────────────────────── */
-  .skill-group { margin-bottom: 7px; font-size: 9.6pt; }
-  .skill-label { font-weight: 700; }
-  .skill-list { color: #333; }
-
-  /* ── Two-column helper ──────────────────── */
-  .cols { display: flex; gap: 22px; }
-  .col { flex: 1; }
-
-  /* ── Footer note ────────────────────────── */
-  .note {
-    margin-top: 15px; padding-top: 8px; border-top: 1px solid #eee;
-    font-size: 8pt; color: #777;
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10pt;
   }
+  .title {
+    font-size: 9.6pt;
+    font-weight: 700;
+    color: #09090b;
+  }
+  .meta {
+    font-size: 8.2pt;
+    font-weight: 600;
+    color: #4b5563;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .sub {
+    font-size: 8.4pt;
+    color: #4b5563;
+    margin: 0.5pt 0 2.5pt;
+  }
+  .sub strong {
+    color: #1f2937;
+    font-weight: 600;
+  }
+  .sub a {
+    color: #374151;
+    text-decoration: none;
+  }
+  ul {
+    margin: 0;
+    padding-left: 12.5pt;
+  }
+  li {
+    margin-bottom: 2pt;
+    color: #1f2937;
+    font-size: 8.8pt;
+  }
+  li:last-child { margin-bottom: 0; }
+
+  /* Skills */
+  .skill-row {
+    margin-bottom: 3pt;
+    font-size: 8.75pt;
+    line-height: 1.38;
+  }
+  .skill-row:last-child { margin-bottom: 0; }
+  .skill-label {
+    font-weight: 700;
+    color: #09090b;
+  }
+  .skill-items { color: #1f2937; }
 </style>
 </head>
 <body>
@@ -77,154 +144,142 @@
 
   <header>
     <h1>John Kent Blancaflor</h1>
-    <p class="tagline">Full-Stack Web Developer — BSIT Student</p>
+    <p class="subtitle">Full-Stack Web Developer &amp; IT Support &mdash; 3rd-Year BSIT Student</p>
     <div class="contact">
       <span>Tabaco City, Albay, Philippines</span>
-      <span>+63 991 815 4335</span>
-      <span><a href="mailto:johnkenttblancaflor@gmail.com">johnkenttblancaflor@gmail.com</a></span>
-      <span><a href="https://github.com/yobb-bit">github.com/yobb-bit</a></span>
+      <span class="sep">&middot;</span>
+      <a href="tel:+639918154335">+63 991 815 4335</a>
+      <span class="sep">&middot;</span>
+      <a href="mailto:johnkenttblancaflor@gmail.com">johnkenttblancaflor@gmail.com</a>
+      <span class="sep">&middot;</span>
+      <a href="https://github.com/yobb-bit">github.com/yobb-bit</a>
     </div>
   </header>
 
-  <h2>01 — Summary</h2>
-  <p class="summary">
-    Second-year BSIT student building web applications with React, Next.js, and TypeScript.
-    Self-taught through building — ships deployed, working products including a PWA ticketing
-    system and a marketplace platform, both backed by Supabase with Row Level Security.
-    Brings hands-on experience in customer operations and supplier coordination, with a
-    strong work ethic and reliable availability.
-  </p>
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">
+      3rd-year BSIT student building full-stack web applications with Next.js, React, TypeScript, and Supabase (PostgreSQL, Auth, Row Level Security). Ships deployed, production-ready products — including a 3rd-place startup competition PWA — while running time-critical digital e-commerce operations. Seeking an OJT / internship, entry-level IT support, or junior web developer role focused on practical systems, networking, and backend APIs.
+    </p>
+  </section>
 
-  <h2>02 — Projects</h2>
+  <section>
+    <h2>Shipped Projects</h2>
 
-  <div class="entry">
-    <div class="row">
-      <div class="title">PILA — Digital Ticketing System</div>
-      <div class="meta">Next.js · TypeScript · Supabase</div>
+    <div class="entry">
+      <div class="row">
+        <div class="title">PILA &mdash; Virtual Queuing System (PWA)</div>
+        <div class="meta">Next.js &middot; TypeScript &middot; Supabase &middot; next-pwa &middot; Recharts</div>
+      </div>
+      <div class="sub"><strong>3rd Place, Polytechnic Institute of Tabaco Startup Competition</strong> &middot; <a href="https://pila-silk.vercel.app">pila-silk.vercel.app</a> &middot; <a href="https://github.com/yobb-bit/pila">github.com/yobb-bit/pila</a></div>
+      <ul>
+        <li>Co-built a remote queue-ticketing PWA for Filipino government offices in 1 week (3-person team) to eliminate long physical wait lines.</li>
+        <li>Implemented Supabase Auth, PostgreSQL with Row Level Security (RLS), Next.js middleware route protection, QR code ticket verification, turn notifications, and a real-time staff dashboard with Recharts service-time analytics.</li>
+      </ul>
     </div>
-    <div class="sub"><a href="https://pila-silk.vercel.app">pila-silk.vercel.app</a> · <a href="https://github.com/yobb-bit/pila">github.com/yobb-bit/pila</a></div>
-    <ul>
-      <li>Built a full ticketing platform with authentication, user registration, and role-based onboarding flows.</li>
-      <li>Integrated Supabase for Postgres, Auth, and Row Level Security; routes protected via Next.js middleware.</li>
-      <li>Added a PWA layer with <span style="font-family: monospace;">next-pwa</span> and QR code generation for ticket verification.</li>
-      <li>Built an admin panel and notification system; data visualised with Recharts.</li>
-    </ul>
-  </div>
 
-  <div class="entry">
-    <div class="row">
-      <div class="title">Pisoblox — Marketplace Platform</div>
-      <div class="meta">Next.js · TypeScript · Supabase</div>
+    <div class="entry">
+      <div class="row">
+        <div class="title">Pisoblox &mdash; Roblox Digital Marketplace</div>
+        <div class="meta">Next.js &middot; TypeScript &middot; Supabase &middot; Radix UI &middot; Framer Motion</div>
+      </div>
+      <div class="sub"><a href="https://pisoblox.vercel.app">pisoblox.vercel.app</a> &middot; <a href="https://github.com/yobb-bit/Pisoblox">github.com/yobb-bit/Pisoblox</a></div>
+      <ul>
+        <li>Developed a Filipino-language marketplace for Roblox items, accounts, and Robux featuring listing creation, browse/filter flows, sold-state tracking, user profiles, and a protected admin area.</li>
+        <li>Designed the PostgreSQL schema in Supabase with RLS policies enforcing per-user data isolation and role-protected admin routes.</li>
+      </ul>
     </div>
-    <div class="sub"><a href="https://pisoblox.vercel.app">pisoblox.vercel.app</a> · <a href="https://github.com/yobb-bit/pisoblox">github.com/yobb-bit/pisoblox</a></div>
-    <ul>
-      <li>Developed a listings marketplace with create, browse, and sold-state tracking for user accounts.</li>
-      <li>Designed and implemented the Postgres schema in Supabase with Row Level Security enabled, enforcing per-user data access.</li>
-      <li>Implemented auth, user profiles, and an application workflow with a protected admin area.</li>
-      <li>Styled with Tailwind CSS and Radix UI primitives; used Framer Motion for interface transitions.</li>
-    </ul>
-  </div>
 
-  <div class="entry">
-    <div class="row">
-      <div class="title">linkd.design — Link-in-Bio Platform</div>
-      <div class="meta">Next.js · TypeScript</div>
+    <div class="entry">
+      <div class="row">
+        <div class="title">linkd.design &mdash; Customizable Link-in-Bio Platform</div>
+        <div class="meta">Next.js &middot; React &middot; Tailwind CSS &middot; Framer Motion</div>
+      </div>
+      <div class="sub"><a href="https://linkd-design.vercel.app">linkd-design.vercel.app</a> &middot; <a href="https://github.com/yobb-bit/linkd-design">github.com/yobb-bit/linkd-design</a></div>
+      <ul>
+        <li>Built a customizable profile and link-in-bio platform for creators and gaming communities with live dashboard editing, animated link cards, custom cursors, theme switching, and background audio support.</li>
+      </ul>
     </div>
-    <div class="sub"><a href="https://linkd-design.vercel.app">linkd-design.vercel.app</a> · <a href="https://github.com/yobb-bit/linkd-design</a></div>
-    <ul>
-      <li>Built a customisable link-in-bio product aimed at Gen Z creators and gaming communities.</li>
-      <li>Implemented deep visual customisation — animated backgrounds, custom cursors, fonts, and effects.</li>
-      <li>Authored a formal product specification covering target users, positioning, and brand direction.</li>
-    </ul>
-  </div>
+  </section>
 
-  <div class="entry">
-    <div class="row">
-      <div class="title">portYob — Developer Portfolio</div>
-      <div class="meta">Next.js · TypeScript · Tailwind CSS</div>
+  <section>
+    <h2>Work Experience</h2>
+
+    <div class="entry">
+      <div class="row">
+        <div class="title">Restocker &amp; Digital Item Delivery (MM2)</div>
+        <div class="meta">Present</div>
+      </div>
+      <div class="sub"><strong>BloxSupply</strong> &middot; Remote &middot; Tools: Discord, Roblox, Private Trade Servers, StockMe! Bot</div>
+      <ul>
+        <li>Manage high-volume inventory restocking and time-critical delivery workflows, analyzing Priority/Empty/Partial stock demand and coordinating bot/trade-server fulfillment via Discord.</li>
+      </ul>
     </div>
-    <div class="sub"><a href="https://github.com/yobb-bit/portYob">github.com/yobb-bit/portYob</a></div>
-    <ul>
-      <li>Designed and built this portfolio using the App Router, with a custom monochrome design system.</li>
-      <li>Implemented light and dark theming with persisted preference and a system-following default.</li>
-      <li>Used <span style="font-family: monospace;">IntersectionObserver</span> for scroll-triggered reveal animations and added a PWA-ready icon set.</li>
-    </ul>
-  </div>
 
-  <h2>03 — Skills</h2>
-  <div class="skill-group">
-    <span class="skill-label">Languages —</span>
-    <span class="skill-list">TypeScript, JavaScript, Java, HTML, CSS, SQL</span>
-  </div>
-  <div class="skill-group">
-    <span class="skill-label">Frameworks &amp; Libraries —</span>
-    <span class="skill-list">Next.js (App Router), React, Tailwind CSS, Radix UI, Framer Motion, Recharts, Supabase JS</span>
-  </div>
-  <div class="skill-group">
-    <span class="skill-label">Backend &amp; Data —</span>
-    <span class="skill-list">Supabase (Postgres, Auth, Row Level Security), REST APIs, schema design</span>
-  </div>
-  <div class="skill-group">
-    <span class="skill-label">Tools &amp; Workflow —</span>
-    <span class="skill-list">Git &amp; GitHub, Vercel, PWA (next-pwa), Figma, VS Code, npm</span>
-  </div>
-  <div class="skill-group">
-    <span class="skill-label">Professional —</span>
-    <span class="skill-list">Supplier sourcing &amp; vendor coordination, customer support, order fulfillment, Discord community management</span>
-  </div>
-
-  <h2>04 — Experience</h2>
-
-  <div class="entry">
-    <div class="row">
-      <div class="title">Digital Item Delivery &amp; Customer Support</div>
-      <div class="meta">Aug 2025 – Dec 2025</div>
+    <div class="entry">
+      <div class="row">
+        <div class="title">Digital Item Delivery &amp; Shopify Order Fulfillment</div>
+        <div class="meta">Aug 2025 – Dec 2025</div>
+      </div>
+      <div class="sub"><strong>Bloxystore.com</strong> &middot; Remote (United States) &middot; Tools: Shopify, Shopify Inbox, Gmail, Discord</div>
+      <ul>
+        <li>Handled Shopify order verification, digital catalog delivery, and responsive customer support across Shopify Inbox, Discord, and email during peak US business hours.</li>
+      </ul>
     </div>
-    <div class="sub">Bloxystore.com</div>
-    <ul>
-      <li>Delivered digital in-game items to customers and managed order fulfillment for the shop's product catalogue.</li>
-      <li>Provided responsive customer support, maintaining fast turnaround during peak US business hours.</li>
-    </ul>
-  </div>
 
-  <div class="entry">
-    <div class="row">
-      <div class="title">Digital Item Delivery &amp; Sourcing Assistant</div>
-      <div class="meta">2025 · &lt;6 months</div>
+    <div class="entry">
+      <div class="row">
+        <div class="title">Digital Item Delivery &amp; Sourcing Assistant</div>
+        <div class="meta">2025 (&lt; 6 mos)</div>
+      </div>
+      <div class="sub"><strong>Independent E-Commerce Shop (eBay)</strong> &middot; Remote (Canada)</div>
+      <ul>
+        <li>Executed multi-game digital order fulfillment during peak US hours, onboarded bulk low-cost suppliers in the Philippines, and maintained daily operations in the owner&rsquo;s absence.</li>
+      </ul>
     </div>
-    <div class="sub">Independent e-Commerce Shop (eBay)</div>
-    <ul>
-      <li>Handled customer communication and order fulfillment during peak buying hours.</li>
-      <li>Sourced additional suppliers to meet rising demand, connecting the shop with bulk, low-cost sellers.</li>
-      <li>Supported daily operations when the shop owner was unavailable.</li>
-    </ul>
-  </div>
+  </section>
 
-  <div class="entry">
-    <div class="row">
-      <div class="title">Freelance Web Developer</div>
-      <div class="meta">2024 – Present</div>
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="skill-row">
+      <span class="skill-label">Languages: </span>
+      <span class="skill-items">TypeScript, JavaScript, Java, SQL, HTML/CSS, C++ (basic), Python (learning)</span>
     </div>
-    <div class="sub">Self-directed</div>
-    <ul>
-      <li>Built and deployed multiple full-stack web applications — see Projects above.</li>
-      <li>Maintained 14 repositories on GitHub spanning TypeScript, JavaScript, and Java.</li>
-    </ul>
-  </div>
-
-  <h2>05 — Education</h2>
-  <div class="entry">
-    <div class="row">
-      <div class="title">BS Information Technology</div>
-      <div class="meta">2nd Year · In progress</div>
+    <div class="skill-row">
+      <span class="skill-label">Frontend &amp; UI: </span>
+      <span class="skill-items">Next.js (App Router), React, Tailwind CSS, Radix UI, Framer Motion, Recharts, PWA (next-pwa)</span>
     </div>
-    <div class="sub">Philippines</div>
-  </div>
+    <div class="skill-row">
+      <span class="skill-label">Backend &amp; Databases: </span>
+      <span class="skill-items">Node.js, Express.js, REST APIs, Supabase (Postgres, Auth, RLS), PostgreSQL, MySQL, FastAPI (learning)</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-label">IT, Networking &amp; Tools: </span>
+      <span class="skill-items">Cisco Packet Tracer, CCNA Fundamentals, Network &amp; Technical Troubleshooting, Git &amp; GitHub, Vercel, VS Code, macOS, AI-Assisted Development</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-label">Operations &amp; Support: </span>
+      <span class="skill-items">Customer &amp; Technical Support, E-Commerce Operations, Digital Order Fulfillment, Inventory Planning, Supplier Sourcing, Shopify, Discord Operations</span>
+    </div>
+  </section>
 
-  <p class="note">
-    References for all projects are available on GitHub at github.com/yobb-bit.
-    Live deployments linked above.
-  </p>
+  <section>
+    <h2>Education &amp; Certifications</h2>
+    <div class="entry" style="margin-bottom: 5pt;">
+      <div class="row">
+        <div class="title">Bachelor of Science in Information Technology (BSIT)</div>
+        <div class="meta">3rd Year &middot; In Progress</div>
+      </div>
+      <div class="sub">Polytechnic Institute of Tabaco &middot; Tabaco City, Albay, Philippines</div>
+    </div>
+    <div class="entry">
+      <div class="row">
+        <div class="title">Anthropic AI Code 101</div>
+        <div class="meta">October 2026</div>
+      </div>
+      <div class="sub">Anthropic / Skilljar &middot; Verified: <a href="https://verify.skilljar.com/c/w7bqec827228">verify.skilljar.com/c/w7bqec827228</a></div>
+    </div>
+  </section>
 
 </div>
 </body>

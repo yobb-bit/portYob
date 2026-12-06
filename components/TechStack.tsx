@@ -1,90 +1,121 @@
-import {
-  Apple, Atom, Braces, Cable, Code, Code2, CodeXml, Coffee, Database, GitBranch,
-  Globe, Hexagon, Network, PanelsTopLeft, Palette, Route, Router, Server, Sparkles,
-  TableProperties, Wind, Wrench, Zap,
-} from "lucide-react";
+"use client";
+
+import { playTick } from "@/lib/sound";
 
 const STACK_GROUPS = [
-  { label: "Languages", icon: Code2, items: [
-    { name: "JavaScript", icon: Braces }, { name: "TypeScript", icon: Code2 },
-    { name: "Java", icon: Coffee }, { name: "C++", icon: CodeXml, level: "basic" },
-    { name: "Python", icon: Code, level: "learning" },
-  ] },
-  { label: "Backend", icon: Server, items: [
-    { name: "Node.js", icon: Hexagon }, { name: "Express.js", icon: Route },
-    { name: "REST APIs", icon: Globe }, { name: "FastAPI", icon: Zap, level: "learning" },
-  ] },
-  { label: "Databases", icon: Database, items: [
-    { name: "PostgreSQL", icon: Database }, { name: "MySQL", icon: Database },
-    { name: "SQL", icon: TableProperties },
-  ] },
-  { label: "Frontend", icon: PanelsTopLeft, items: [
-    { name: "HTML", icon: CodeXml }, { name: "CSS", icon: Palette },
-    { name: "React", icon: Atom }, { name: "Tailwind CSS", icon: Wind },
-  ] },
-  { label: "Networking & IT", icon: Network, items: [
-    { name: "Cisco Packet Tracer", icon: Network }, { name: "CCNA fundamentals", icon: Router },
-    { name: "Network troubleshooting", icon: Cable }, { name: "Networking concepts", icon: Globe },
-  ] },
-  { label: "Tools", icon: Wrench, items: [
-    { name: "Git", icon: GitBranch }, { name: "GitHub", icon: Code2 },
-    { name: "VS Code", icon: PanelsTopLeft }, { name: "macOS", icon: Apple },
-    { name: "AI-assisted development", icon: Sparkles },
-  ] },
+  {
+    label: "Languages",
+    items: [
+      { name: "JavaScript" },
+      { name: "TypeScript" },
+      { name: "Java" },
+      { name: "C++", level: "basic" },
+      { name: "Python", level: "learning" },
+    ],
+  },
+  {
+    label: "Frontend",
+    items: [
+      { name: "Next.js" },
+      { name: "React" },
+      { name: "Tailwind CSS" },
+      { name: "HTML / CSS" },
+    ],
+  },
+  {
+    label: "Backend",
+    items: [
+      { name: "Node.js" },
+      { name: "Express.js" },
+      { name: "REST APIs" },
+      { name: "FastAPI", level: "learning" },
+    ],
+  },
+  {
+    label: "Databases",
+    items: [
+      { name: "Supabase" },
+      { name: "PostgreSQL" },
+      { name: "MySQL" },
+      { name: "SQL" },
+    ],
+  },
+  {
+    label: "Networking",
+    items: [
+      { name: "Cisco Packet Tracer" },
+      { name: "CCNA fundamentals" },
+      { name: "Network troubleshooting" },
+    ],
+  },
+  {
+    label: "Tools",
+    items: [
+      { name: "Git & GitHub" },
+      { name: "VS Code" },
+      { name: "macOS" },
+      { name: "AI-assisted dev" },
+    ],
+  },
 ];
 
 export default function TechStack() {
   return (
-    <section id="tech-stack" className="py-section xl:py-20 px-4 sm:px-6 lg:px-0" aria-labelledby="tech-stack-title">
-      <div className="container-narrow">
-        <p className="section-label mb-4">tech stack</p>
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
-          <div>
-            <h2 id="tech-stack-title" className="font-display text-3xl sm:text-4xl xl:text-5xl lowercase text-ink">
-              tools i work with
-            </h2>
-            <p className="text-base-ui text-gray-500 mt-3">A growing toolkit across software and IT.</p>
-          </div>
-          <div className="flex flex-wrap gap-2 text-micro text-gray-500" aria-label="Skill level key">
-            <span className="tag">hands-on</span>
-            <span className="tag border-dashed text-gray-400">learning / basics</span>
+    <section
+      id="stack"
+      aria-labelledby="stack-title"
+      className="py-12 sm:py-16"
+    >
+      <div className="mx-auto max-w-2xl px-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6">
+          <h2
+            id="stack-title"
+            className="font-pixel text-sm text-gray-400 lowercase"
+          >
+            03 — stack
+          </h2>
+          <div className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-wider text-gray-400">
+            <span className="rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-gray-600">
+              hands-on
+            </span>
+            <span className="rounded-full border border-dashed border-gray-300 px-2 py-0.5 text-gray-400">
+              learning / basic
+            </span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {STACK_GROUPS.map((group, index) => {
-            const Icon = group.icon;
-            return (
-              <article key={group.label} className="card p-card transition-transform duration-[350ms] hover:-translate-y-1">
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="flex items-center gap-2.5">
-                    <span className="grid h-8 w-8 place-items-center rounded-[8px] border border-gray-200 text-gray-600 dark:text-gray-300">
-                      <Icon size={16} strokeWidth={1.7} aria-hidden="true" />
-                    </span>
-                    <h3 className="font-display text-lg text-ink">{group.label}</h3>
-                  </div>
-                  <span className="text-micro text-gray-400">0{index + 1}</span>
-                </div>
-                <ul className="space-y-1.5">
-                  {group.items.map((item) => (
-                    <li key={item.name} className="flex items-center justify-between gap-2 rounded-[7px] px-2 py-1.5 hover:bg-gray-50 dark:hover:bg-gray-100">
-                      <span className="flex min-w-0 items-center gap-2.5">
-                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[7px] border border-gray-200 bg-bg text-gray-500" aria-hidden="true">
-                          <item.icon size={15} strokeWidth={1.7} />
-                        </span>
-                        <span className="text-small-ui text-gray-600 dark:text-gray-600">{item.name}</span>
+        {/* Hairline directory rows (matching bryllim.com /projects directory styling) */}
+        <div className="divide-y divide-gray-200 border-y border-gray-200">
+          {STACK_GROUPS.map((group) => (
+            <div
+              key={group.label}
+              onMouseEnter={() => playTick()}
+              className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-5 py-3.5 px-2 -mx-2 rounded-lg hover:bg-gray-50 transition-colors"
+            >
+              <h3 className="font-pixel text-[13.5px] text-ink sm:w-32 shrink-0">
+                {group.label}
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <span
+                    key={item.name}
+                    className={
+                      item.level
+                        ? "inline-flex items-center gap-1.5 rounded-full border border-dashed border-gray-300 px-2.5 py-0.5 text-[12px] text-gray-500"
+                        : "inline-flex items-center rounded-full border border-gray-200 bg-bg px-2.5 py-0.5 text-[12px] text-ink"
+                    }
+                  >
+                    <span>{item.name}</span>
+                    {item.level && (
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-gray-400">
+                        {item.level}
                       </span>
-                      {item.level && (
-                        <span className="shrink-0 rounded-full border border-dashed border-gray-300 px-2 py-0.5 text-[9px] uppercase tracking-[0.7px] text-gray-400">
-                          {item.level}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
+                    )}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

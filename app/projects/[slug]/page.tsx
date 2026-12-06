@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Award } from "lucide-react";
 import ImageGallery from "@/components/ImageGallery";
+import { ProjectLogo } from "@/components/ProjectLogo";
 import { PROJECTS } from "@/lib/projects";
 import { publicPath } from "@/lib/site-path";
 
@@ -22,9 +24,7 @@ export async function generateMetadata({
   const project = PROJECTS.find((p) => p.slug === slug);
 
   if (!project) {
-    return {
-      title: "Project Not Found",
-    };
+    return { title: "Project Not Found" };
   }
 
   return {
@@ -33,76 +33,129 @@ export async function generateMetadata({
   };
 }
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <p className="section-label mb-4">{children}</p>;
-}
-
 export default async function ProjectDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = PROJECTS.find((p) => p.slug === slug);
+  const index = PROJECTS.findIndex((p) => p.slug === slug);
+  const project = PROJECTS[index];
 
   if (!project) {
     notFound();
   }
 
+  const nextProject = PROJECTS[(index + 1) % PROJECTS.length];
+
   return (
-    <section className="py-section xl:py-20 px-6 md:px-10 lg:px-12 2xl:px-16" aria-labelledby="project-title">
-      <div className="max-w-7xl mx-auto">
-        <SectionLabel>project</SectionLabel>
-        <h1
-          id="project-title"
-          className="font-display text-3xl sm:text-4xl xl:text-5xl lowercase text-ink mb-4"
-        >
-          {project.title}
-        </h1>
-        <p className="text-base-ui text-gray-500 max-w-2xl mb-8">
-          {project.tagline}
-        </p>
-
-        {project.award && (
-          <div className="card mb-8 max-w-3xl">
-            <div className="p-5">
-              <p className="section-label mb-2">achievement</p>
-              <p className="text-base-ui text-ink mb-3">{project.award}</p>
-              <div className="flex flex-wrap gap-2">
-                {project.teamSize && <span className="tag">{project.teamSize}</span>}
-                {project.timeline && <span className="tag">{project.timeline}</span>}
-              </div>
-            </div>
-          </div>
-        )}
-
-        <div className="flex flex-wrap gap-4 mb-10">
-          <a href={project.liveUrl} className="btn-primary" target="_blank" rel="noopener noreferrer">
-            View Live
-          </a>
-          <a href={project.repoUrl} className="btn-link" target="_blank" rel="noopener noreferrer">
-            View Source
-          </a>
+    <article
+      className="py-12 sm:py-16"
+      aria-labelledby="project-title"
+    >
+      <div className="mx-auto max-w-2xl px-6">
+        {/* Top back bar */}
+        <div className="flex items-center justify-between gap-4 pb-5 mb-8 border-b border-gray-200">
+          <Link
+            href="/#projects"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-gray-500 hover:text-ink"
+          >
+            <ArrowLeft size={13} aria-hidden="true" />
+            projects
+          </Link>
+          <span className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400 tabular">
+            0{index + 1} / 0{PROJECTS.length}
+          </span>
         </div>
 
-        <div className="space-y-12">
+        {/* Header matching bryllim.com subpage typography */}
+        <header className="mb-8">
+          <div className="flex items-center gap-4 mb-4">
+            <ProjectLogo slug={project.slug} size={48} />
+            <div>
+              <h1
+                id="project-title"
+                className="font-pixel text-2xl sm:text-3xl leading-none text-ink"
+              >
+                {project.title}
+              </h1>
+              <p className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400 mt-1.5">
+                case study · track 0{index + 1}
+              </p>
+            </div>
+          </div>
+          <p className="text-[15px] leading-relaxed text-gray-600 mb-6">
+            {project.tagline}
+          </p>
+
+          {project.award && (
+            <div className="bryl-card p-4 mb-6">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="inline-flex items-center gap-1 rounded-full bg-ink px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-bg">
+                  <Award size={10} aria-hidden="true" />
+                  3rd place
+                </span>
+                {project.teamSize && (
+                  <span className="rounded-full border border-gray-200 bg-bg px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-gray-500">
+                    {project.teamSize}
+                  </span>
+                )}
+                {project.timeline && (
+                  <span className="rounded-full border border-gray-200 bg-bg px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-gray-500">
+                    {project.timeline}
+                  </span>
+                )}
+              </div>
+              <p className="text-[13.5px] text-ink">{project.award}</p>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-[13px] font-medium text-bg hover:opacity-85"
+            >
+              View Live
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2 text-[13px] font-medium text-ink hover:border-gray-400"
+            >
+              View Source
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          </div>
+        </header>
+
+        <div className="space-y-10 border-t border-gray-200 pt-8">
           <section>
-            <h2 className="font-display text-xl sm:text-2xl lowercase text-ink mb-4">
-              What is this for?
+            <h2 className="font-pixel text-sm text-gray-400 lowercase mb-3">
+              01 — what is this for?
             </h2>
-            <p className="text-base-ui text-gray-500 max-w-3xl">
+            <p className="font-serif text-[16.5px] leading-[1.72] text-gray-700">
               {project.purpose}
             </p>
           </section>
 
           {project.features.length > 0 && (
             <section>
-              <h2 className="font-display text-xl sm:text-2xl lowercase text-ink mb-4">
-                Features
+              <h2 className="font-pixel text-sm text-gray-400 lowercase mb-3">
+                02 — features
               </h2>
-              <ul className="list-disc pl-6 space-y-2 text-base-ui text-gray-500 max-w-3xl">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {project.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
+                  <li
+                    key={feature}
+                    className="flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-[13px] text-gray-700"
+                  >
+                    <span className="h-1 w-1 rounded-full bg-ink shrink-0" aria-hidden="true" />
+                    <span>{feature}</span>
+                  </li>
                 ))}
               </ul>
             </section>
@@ -110,12 +163,15 @@ export default async function ProjectDetailPage({
 
           {project.tech.length > 0 && (
             <section>
-              <h2 className="font-display text-xl sm:text-2xl lowercase text-ink mb-4">
-                Tech Stack
+              <h2 className="font-pixel text-sm text-gray-400 lowercase mb-3">
+                03 — stack
               </h2>
-              <div className="flex flex-wrap gap-2 max-w-3xl">
+              <div className="flex flex-wrap gap-1.5">
                 {project.tech.map((tech) => (
-                  <span key={tech} className="tag">
+                  <span
+                    key={tech}
+                    className="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-gray-600"
+                  >
                     {tech}
                   </span>
                 ))}
@@ -125,12 +181,17 @@ export default async function ProjectDetailPage({
 
           {project.learned && project.learned.length > 0 && (
             <section>
-              <h2 className="font-display text-xl sm:text-2xl lowercase text-ink mb-4">
-                What I Learned
+              <h2 className="font-pixel text-sm text-gray-400 lowercase mb-3">
+                04 — what i learned
               </h2>
-              <ul className="list-disc pl-6 space-y-2 text-base-ui text-gray-500 max-w-3xl">
-                {project.learned.map((item) => (
-                  <li key={item}>{item}</li>
+              <ul className="space-y-2 text-[14px] leading-relaxed text-gray-600">
+                {project.learned.map((item, idx) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="font-mono text-[10px] text-gray-400 pt-1 tabular">
+                      0{idx + 1}
+                    </span>
+                    <span>{item}</span>
+                  </li>
                 ))}
               </ul>
             </section>
@@ -138,28 +199,23 @@ export default async function ProjectDetailPage({
 
           {project.uiShots && project.uiShots.length > 0 && (
             <section>
-              <h2 className="font-display text-xl sm:text-2xl lowercase text-ink mb-4">
-                The app
+              <h2 className="font-pixel text-sm text-gray-400 lowercase mb-4">
+                the app
               </h2>
-              {/* These are phone screenshots (portrait), so the grid stays
-                  narrow and centers — stretching them wide would look odd. */}
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 lg:gap-5 max-w-5xl">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
                 {project.uiShots.map((shot) => (
-                  <figure
-                    key={shot.src}
-                    className="group overflow-hidden rounded-[12px] border border-gray-200 bg-gray-50 transition-all duration-[350ms] ease-out-expo hover:-translate-y-[2px] hover:border-gray-300 hover:shadow-card-hover"
-                  >
-                    <div className="aspect-[9/16] overflow-hidden">
+                  <figure key={shot.src} className="bryl-card overflow-hidden">
+                    <div className="aspect-[9/16] overflow-hidden border-b border-gray-200 bg-gray-100">
                       <Image
                         src={publicPath(shot.src)}
                         alt={shot.alt}
                         width={1080}
                         height={1920}
-                        className="h-full w-full object-cover object-top transition-transform duration-[500ms] ease-out-expo group-hover:scale-[1.05]"
+                        className="h-full w-full object-cover object-top"
                       />
                     </div>
                     {shot.caption && (
-                      <figcaption className="px-3 py-2 text-micro text-gray-500">
+                      <figcaption className="px-2.5 py-2 font-mono text-[9.5px] uppercase tracking-wider text-gray-500">
                         {shot.caption}
                       </figcaption>
                     )}
@@ -169,26 +225,52 @@ export default async function ProjectDetailPage({
             </section>
           )}
 
-          {project.screenshots.length > 0 && (
-            <section>
-              <h2 className="font-display text-xl sm:text-2xl lowercase text-ink mb-4">
-                Behind the build
-              </h2>
+          <section>
+            <h2 className="font-pixel text-sm text-gray-400 lowercase mb-4">
+              behind the build
+            </h2>
+            {project.screenshots.length > 0 ? (
               <ImageGallery
                 images={project.screenshots}
                 label={`${project.title} screenshots`}
-                columns={project.screenshots.some((s) => s.ratio === "wide") ? 2 : 3}
+                columns={2}
               />
-            </section>
-          )}
-
-          <section>
-            <Link href="/#projects" className="btn-link">
-              ← Back to Projects
-            </Link>
+            ) : (
+              <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-5 py-6">
+                <p className="text-[13px] text-gray-500">
+                  Walkthrough screenshots for {project.title} are coming soon. Use the live deploy or source link above to explore it right now.
+                </p>
+              </div>
+            )}
           </section>
+
+          {/* Next project bar */}
+          <div className="pt-6 border-t border-gray-200 flex items-center justify-between gap-4">
+            <Link
+              href="/#projects"
+              className="font-mono text-[11px] uppercase tracking-wider text-gray-500 hover:text-ink"
+            >
+              ← all projects
+            </Link>
+            <Link
+              href={`/projects/${nextProject.slug}`}
+              className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-ink"
+            >
+              <span>next: {nextProject.title}</span>
+              <ArrowRight
+                size={13}
+                className="group-hover:translate-x-0.5 transition-transform"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
         </div>
+
+        <div
+          aria-hidden="true"
+          className="mt-12 h-12 w-full halftone-wide mask-fade-x opacity-30"
+        />
       </div>
-    </section>
+    </article>
   );
 }

@@ -1,108 +1,187 @@
-import { ClipboardCheck, MessageCircle, PackageCheck, Store } from "lucide-react";
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
+import { ChevronDown, ClipboardCheck, MessageCircle, PackageCheck, Store } from "lucide-react";
 import { publicPath } from "@/lib/site-path";
+import { playPress, playTick } from "@/lib/sound";
 
 const EXPERIENCE = [
   {
-    company: "eBay",
-    logo: "/experience/ebay.webp",
-    role: "Digital product delivery / order fulfillment",
-    duration: "< 4 months",
-    summary: "Accurate digital order fulfillment with customer support built into the process.",
+    company: "BloxSupply",
+    logo: "/experience/bloxsupply.avif",
+    role: "Restocker & Delivery — Murder Mystery 2 items",
+    duration: "Current",
+    isCurrent: true,
+    summary:
+      "High-volume inventory restocking and delivery coordination for a Roblox/MM2 marketplace. Track demand patterns (Priority/Empty/Partial stock) to optimize which items to stock in a time-sensitive environment where seconds matter.",
     highlights: [
-      { icon: ClipboardCheck, label: "Order checks", detail: "Purchases & transaction details" },
-      { icon: PackageCheck, label: "Fulfillment", detail: "Digital delivery & order completion" },
-      { icon: MessageCircle, label: "Customer care", detail: "Resolve issues, follow workflows" },
+      { icon: PackageCheck, label: "Inventory planning", detail: "Analyze restock patterns to prioritize high-demand items" },
+      { icon: ClipboardCheck, label: "Delivery coordination", detail: "Manage private trade servers and bot delivery workflows" },
+      { icon: MessageCircle, label: "Seller communication", detail: "Coordinate with buyers and sellers in Discord trade channels" },
     ],
-    skills: ["Customer Support", "Order Management", "Attention to Detail", "Problem Solving"],
-    tools: ["eBay", "Order management", "Digital delivery"],
+    skills: ["Inventory Management", "Market Analysis", "Discord Operations", "Time-Critical Execution"],
+    tools: ["Discord", "Roblox", "Private Trade Servers", "StockMe! Bot"],
   },
   {
     company: "Bloxystore.com",
     logo: "/experience/bloxystore.avif",
     role: "Shopify order fulfillment",
-    duration: "< 5 months",
-    summary: "Order handling for an online digital and Roblox-related business.",
+    duration: "< 5 mos",
+    isCurrent: false,
+    summary:
+      "Order handling and customer-facing communication for an online digital and Roblox-related storefront.",
     highlights: [
-      { icon: Store, label: "Store operations", detail: "Shopify orders & transactions" },
-      { icon: MessageCircle, label: "Customer inbox", detail: "Customer-facing communication" },
-      { icon: ClipboardCheck, label: "Online workflow", detail: "Digital products & order handling" },
+      { icon: Store, label: "Store operations", detail: "Shopify orders and transaction checks" },
+      { icon: MessageCircle, label: "Customer inbox", detail: "Responsive customer support across Shopify Inbox & Discord" },
+      { icon: ClipboardCheck, label: "Online workflow", detail: "Digital products and accurate order handling" },
     ],
     skills: ["Digital Product Operations", "Online Transactions", "Customer-Facing Work"],
     tools: ["Shopify", "Shopify Inbox", "Gmail", "Discord"],
   },
   {
-    company: "BloxSupply",
-    logo: "/experience/bloxsupply.avif",
-    role: "Restocker / Delivery — Murder Mystery 2 items",
-    duration: "Current",
-    summary: "High-volume inventory restocking and delivery coordination for a Roblox/MM2 marketplace. Track demand patterns (Priority/Empty/Partial stock) to optimize which items to stock. Operate in a competitive, time-sensitive environment where seconds matter.",
+    company: "eBay",
+    logo: "/experience/ebay.webp",
+    role: "Digital product delivery & order fulfillment",
+    duration: "< 4 mos",
+    isCurrent: false,
+    summary:
+      "Accurate digital order fulfillment with customer support built directly into the delivery process.",
     highlights: [
-      { icon: PackageCheck, label: "Inventory planning", detail: "Analyze restock patterns to prioritize high-demand items" },
-      { icon: ClipboardCheck, label: "Delivery coordination", detail: "Manage trade servers and bot delivery workflows" },
-      { icon: MessageCircle, label: "Seller communication", detail: "Coordinate with buyers/sellers in Discord trade channels" },
+      { icon: ClipboardCheck, label: "Order checks", detail: "Verify purchases and transaction details" },
+      { icon: PackageCheck, label: "Fulfillment", detail: "Timely digital delivery and completion" },
+      { icon: MessageCircle, label: "Customer care", detail: "Resolve buyer issues following clear workflows" },
     ],
-    skills: ["Inventory Management", "Market Analysis", "Discord Operations", "Time-Critical Execution"],
-    tools: ["Discord", "Roblox", "Private Trade Servers", "StockMe! Bot"],
+    skills: ["Customer Support", "Order Management", "Attention to Detail", "Problem Solving"],
+    tools: ["eBay", "Order Management", "Digital Delivery"],
   },
 ];
 
 export default function Experience() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
   return (
-    <section id="experience" className="py-section xl:py-20 px-4 sm:px-6 lg:px-0" aria-labelledby="experience-title">
-      <div className="container-narrow">
-        <p className="section-label mb-4">work experience</p>
-        <h2 id="experience-title" className="font-display text-3xl sm:text-4xl xl:text-5xl lowercase text-ink mb-10">
-          experience
-        </h2>
+    <section
+      id="experience"
+      aria-labelledby="experience-title"
+      className="py-12 sm:py-16"
+    >
+      <div className="mx-auto max-w-2xl px-6">
+        <div className="flex items-baseline justify-between gap-4 mb-6">
+          <h2
+            id="experience-title"
+            className="font-pixel text-sm text-gray-400 lowercase"
+          >
+            02 — experience
+          </h2>
+          <span className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400">
+            live digital operations
+          </span>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {EXPERIENCE.map((item) => (
-            <article key={item.company} className="card p-card flex flex-col">
-              <div className="flex items-start gap-3 mb-5">
-                <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-[12px] border border-gray-200 bg-black p-1" aria-hidden="true">
-                  <Image src={publicPath(item.logo)} alt="" fill sizes="44px" className="object-contain" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-display text-2xl text-ink">{item.company}</h3>
-                    <span className="rounded-full border border-gray-300 px-2.5 py-1 text-micro text-gray-500">{item.duration}</span>
-                  </div>
-                  <p className="text-micro text-gray-500 mt-1">{item.role}</p>
-                </div>
-              </div>
-
-              <p className="text-small-ui text-gray-500 border-b border-gray-200 pb-4 mb-4">{item.summary}</p>
-
-              <div className="space-y-3 mb-5">
-                {item.highlights.map((highlight) => {
-                  const Icon = highlight.icon;
-                  return (
-                    <div key={highlight.label} className="flex items-center gap-3">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300">
-                        <Icon size={15} strokeWidth={1.7} aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-small-ui font-medium text-ink">{highlight.label}</p>
-                        <p className="text-[12px] leading-snug text-gray-500">{highlight.detail}</p>
+        {/* Hairline-divided expandable timeline rows (matches bryllim.com editorial restraint) */}
+        <div className="divide-y divide-gray-200 border-y border-gray-200">
+          {EXPERIENCE.map((item, idx) => {
+            const isOpen = openIndex === idx;
+            return (
+              <div key={item.company}>
+                <button
+                  type="button"
+                  onMouseEnter={() => playTick()}
+                  onClick={() => {
+                    playPress();
+                    setOpenIndex(isOpen ? null : idx);
+                  }}
+                  aria-expanded={isOpen}
+                  className="w-full py-4 px-2 -mx-2 rounded-lg flex items-center justify-between gap-4 text-left hover:bg-gray-50 transition-colors"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-ink p-1">
+                      <Image
+                        src={publicPath(item.logo)}
+                        alt=""
+                        fill
+                        sizes="36px"
+                        className="object-contain"
+                      />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[14.5px] font-medium text-ink">
+                          {item.company}
+                        </span>
+                        {item.isCurrent && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-ink px-2 py-[1px] font-mono text-[9px] uppercase tracking-wider text-bg">
+                            <span className="h-1 w-1 rounded-full bg-bg pulse-dot" aria-hidden="true" />
+                            now
+                          </span>
+                        )}
                       </div>
+                      <p className="text-[13px] text-gray-500 truncate mt-0.5">
+                        {item.role}
+                      </p>
                     </div>
-                  );
-                })}
-              </div>
+                  </div>
 
-              <div className="mt-auto border-t border-gray-200 pt-4">
-                <p className="text-micro text-gray-400 mb-2">transferable skills</p>
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {item.skills.map((skill) => <span key={skill} className="tag">{skill}</span>)}
-                </div>
-                <p className="text-micro text-gray-400 mb-2">platforms &amp; tools</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {item.tools.map((tool) => <span key={tool} className="tag tag-featured">{tool}</span>)}
-                </div>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-gray-400 tabular">
+                      {item.duration}
+                    </span>
+                    <ChevronDown
+                      size={14}
+                      className={`text-gray-400 transition-transform duration-300 ${
+                        isOpen ? "rotate-180 text-ink" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </div>
+                </button>
+
+                {isOpen && (
+                  <div className="pb-5 pl-[50px] pr-2 space-y-4 reveal-item">
+                    <p className="text-[13.5px] leading-relaxed text-gray-600">
+                      {item.summary}
+                    </p>
+
+                    <div className="space-y-2.5">
+                      {item.highlights.map((h) => {
+                        const Icon = h.icon;
+                        return (
+                          <div key={h.label} className="flex items-start gap-2.5">
+                            <Icon
+                              size={14}
+                              strokeWidth={1.75}
+                              className="text-gray-400 shrink-0 mt-0.5"
+                              aria-hidden="true"
+                            />
+                            <p className="text-[13px] text-gray-500 leading-snug">
+                              <span className="font-medium text-ink">{h.label}:</span>{" "}
+                              {h.detail}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {item.skills.map((skill) => (
+                        <span
+                          key={skill}
+                          className="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-gray-500"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-gray-400">
+                      tools: <span className="text-gray-600">{item.tools.join(" · ")}</span>
+                    </p>
+                  </div>
+                )}
               </div>
-            </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

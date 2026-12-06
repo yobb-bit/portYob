@@ -1,20 +1,24 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <section className="py-section px-6 md:px-10 lg:px-16" aria-labelledby="not-found-title">
-      <div className="max-w-6xl mx-auto text-center">
-        <p className="section-label mb-4">404</p>
-        <h1
-          id="not-found-title"
-          className="font-display text-3xl sm:text-4xl lowercase text-ink mb-4"
-        >
-          Page not found
-        </h1>
-        <p className="text-base-ui text-gray-500 max-w-2xl mx-auto mb-10">
-          The page you&apos;re looking for doesn&apos;t exist.
+    <section className="min-h-[80vh] flex items-center py-16">
+      <div className="mx-auto max-w-2xl px-6">
+        <p className="font-pixel text-sm text-gray-400 lowercase mb-3">
+          404 — not found
         </p>
-        <Link href="/" className="btn-primary">
+        <h1 className="font-pixel text-3xl sm:text-4xl lowercase text-ink mb-4">
+          page not found.
+        </h1>
+        <p className="text-[15px] text-gray-500 max-w-md mb-7">
+          That route doesn&apos;t exist on portYob. Head back to the homepage to explore projects and experience.
+        </p>
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-[13px] font-medium text-bg hover:opacity-85"
+        >
+          <ArrowLeft size={13} aria-hidden="true" />
           Back to Home
         </Link>
       </div>

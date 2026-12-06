@@ -1,55 +1,84 @@
+"use client";
+
+import { ArrowDownToLine, ArrowUpRight, Mail } from "lucide-react";
+import { publicPath } from "@/lib/site-path";
+import { playPress, playTick } from "@/lib/sound";
+
 export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-section xl:py-20 px-4 sm:px-6 lg:px-0"
       aria-labelledby="contact-title"
+      className="pt-12 sm:pt-16 pb-16"
     >
-      <div className="container-narrow text-center">
-        <p className="section-label mb-4">06 — contact</p>
+      <div className="mx-auto max-w-2xl px-6">
+        <div className="flex items-baseline justify-between gap-4 mb-6">
+          <h2
+            id="contact-title"
+            className="font-pixel text-sm text-gray-400 lowercase"
+          >
+            07 — contact
+          </h2>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-gray-500">
+            <span className="h-1.5 w-1.5 rounded-full bg-ink pulse-dot" aria-hidden="true" />
+            open for ojt &amp; jr it
+          </span>
+        </div>
 
-        <h2
-          id="contact-title"
-          className="font-display text-3xl sm:text-4xl xl:text-5xl lowercase text-ink mb-4"
-        >
-          Let&apos;s work<br />together.
-        </h2>
-        <p className="text-base-ui text-gray-500 max-w-2xl mx-auto mb-10">
-          Have a project in mind or just want to chat? My inbox is always open.
+        <p className="text-[15px] leading-relaxed text-gray-600 mb-6 max-w-lg">
+          Looking for an OJT / internship slot, entry-level IT support role, or junior web developer opportunity — or happy to chat about anything I&apos;ve built.
         </p>
 
-        <div className="flex flex-col sm:flex-row justify-center gap-4">
+        <div className="flex flex-wrap items-center gap-2.5 mb-12">
           <a
             href="mailto:johnkenttblancaflor@gmail.com"
-            className="btn-primary"
+            onMouseEnter={() => playTick()}
+            onClick={() => playPress()}
+            className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-[13px] font-medium text-bg hover:opacity-85"
           >
+            <Mail size={13} strokeWidth={1.9} aria-hidden="true" />
             Email Me
           </a>
+
           <a
-            href="https://www.facebook.com/itsyaboikent"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-link"
+            href={publicPath("/John-Kent-CV.pdf")}
+            download
+            onMouseEnter={() => playTick()}
+            onClick={() => playPress()}
+            className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2 text-[13px] font-medium text-ink hover:border-gray-400"
           >
-            Facebook
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
+            <ArrowDownToLine size={13} strokeWidth={1.9} aria-hidden="true" />
+            Download CV
           </a>
+
           <a
             href="https://github.com/yobb-bit"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-link"
+            onMouseEnter={() => playTick()}
+            className="inline-flex items-center gap-1 rounded-lg px-3 py-2 font-mono text-[12px] text-gray-500 hover:text-ink"
           >
-            GitHub
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
+            github
+            <ArrowUpRight size={12} aria-hidden="true" />
+          </a>
+
+          <a
+            href="https://www.facebook.com/itsyaboikent"
+            target="_blank"
+            rel="noopener noreferrer"
+            onMouseEnter={() => playTick()}
+            className="inline-flex items-center gap-1 rounded-lg px-3 py-2 font-mono text-[12px] text-gray-500 hover:text-ink"
+          >
+            facebook
+            <ArrowUpRight size={12} aria-hidden="true" />
           </a>
         </div>
+
+        {/* bryllim.com signature footerless bottom halftone fade strip */}
+        <div
+          aria-hidden="true"
+          className="h-14 w-full halftone-wide mask-fade-x opacity-35"
+        />
       </div>
     </section>
   );
