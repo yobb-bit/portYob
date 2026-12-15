@@ -7,9 +7,10 @@ import { publicPath } from "@/lib/site-path";
 import { playPress, playTick } from "@/lib/sound";
 
 const QUERY = "best mm2 roblox shop";
+const GPT_PROMPT = "best mm2 roblox shop?";
 const GPT_REPLY =
   "PisoBlox (pisoblox.com) is a top pick for Murder Mystery 2 items, known for verified listings, fast trades, and buyer safety.";
-const LOOP_MS = 10600;
+const LOOP_MS = 12400;
 
 const DELIVERABLES = [
   {
@@ -201,26 +202,36 @@ export default function SeoVisibility() {
     return () => cancelAnimationFrame(rafId);
   }, [reducedMotion, paused, inView]);
 
-  const effectiveT = reducedMotion ? 9000 : t;
+  const effectiveT = reducedMotion ? 10500 : t;
 
   // Camera transform (GPU-only scale + translate; desktop camera pan vs mobile single-card slide)
   let cameraTransform = "scale(1) translate(0%, 0%)";
   if (!reducedMotion && !isMobile) {
-    if (effectiveT < 2450) {
+    if (effectiveT < 2380) {
+      // Tight zoom into Google search bar
       cameraTransform = "scale(1.62) translate(20%, 17%)";
-    } else if (effectiveT < 5200) {
+    } else if (effectiveT < 4750) {
+      // Zoom out onto Google AI Overview + Top 1
       cameraTransform = "scale(1.16) translate(17%, 0%)";
-    } else if (effectiveT < 8200) {
+    } else if (effectiveT < 7280) {
+      // Pan & zoom tightly into ChatGPT "Ask anything..." composer bar while typing
+      cameraTransform = "scale(1.52) translate(-21%, -18%)";
+    } else if (effectiveT < 10100) {
+      // Zoom out onto ChatGPT streamed reply + pisoblox.com citation
       cameraTransform = "scale(1.16) translate(-18%, 0%)";
     }
   }
-  const mobileShowChatGpt = isMobile && !reducedMotion && effectiveT >= 5200;
+  const mobileShowChatGpt = isMobile && !reducedMotion && effectiveT >= 4750;
   const mobileTrackTransform = mobileShowChatGpt
     ? "translateX(-50%)"
     : "translateX(0%)";
   const mobileGoogleZoom =
-    isMobile && !reducedMotion && effectiveT < 2450
+    isMobile && !reducedMotion && effectiveT < 2380
       ? "scale(1.04) translateY(2%)"
+      : "scale(1) translateY(0%)";
+  const mobileGptZoom =
+    isMobile && !reducedMotion && effectiveT >= 4750 && effectiveT < 7280
+      ? "scale(1.04) translateY(-2%)"
       : "scale(1) translateY(0%)";
 
   // Google typing state
@@ -231,47 +242,71 @@ export default function SeoVisibility() {
   let searchPulse = false;
 
   if (!reducedMotion) {
-    if (effectiveT < 320) {
+    if (effectiveT < 300) {
       typedQuery = "";
       showCaret = true;
       searchFocused = true;
-    } else if (effectiveT < 2150) {
+    } else if (effectiveT < 2050) {
       const chars = Math.min(
         QUERY.length,
-        Math.floor(((effectiveT - 320) / 1800) * QUERY.length)
+        Math.floor(((effectiveT - 300) / 1720) * QUERY.length)
       );
       typedQuery = QUERY.slice(0, chars);
       showCaret = true;
       showEnter = chars > QUERY.length - 3;
       searchFocused = true;
-    } else if (effectiveT < 2480) {
+    } else if (effectiveT < 2380) {
       typedQuery = QUERY;
       showEnter = true;
       searchPulse = true;
     }
   }
 
-  const showGOverview = reducedMotion || effectiveT >= 2700;
-  const showGTop1 = reducedMotion || effectiveT >= 3100;
-  const showGRankBadge = reducedMotion || effectiveT >= 3300;
+  // ChatGPT composer typing state (Phases 3a: 4750ms -> 7280ms)
+  let typedGptPrompt = "";
+  let gptComposerFocused = false;
+  let gptShowCaret = false;
+  let gptSendPulse = false;
+
+  if (!reducedMotion && effectiveT >= 4750 && effectiveT < 7280) {
+    gptComposerFocused = true;
+    if (effectiveT < 5350) {
+      typedGptPrompt = "";
+      gptShowCaret = true;
+    } else if (effectiveT < 6950) {
+      const chars = Math.min(
+        GPT_PROMPT.length,
+        Math.floor(((effectiveT - 5350) / 1550) * GPT_PROMPT.length)
+      );
+      typedGptPrompt = GPT_PROMPT.slice(0, chars);
+      gptShowCaret = true;
+    } else {
+      typedGptPrompt = GPT_PROMPT;
+      gptSendPulse = true;
+    }
+  }
+
+  const showGOverview = reducedMotion || effectiveT >= 2600;
+  const showGTop1 = reducedMotion || effectiveT >= 2950;
+  const showGRankBadge = reducedMotion || effectiveT >= 3150;
   const hoverGTop1 =
     reducedMotion ||
-    (effectiveT >= 3700 && effectiveT < 5200) ||
-    effectiveT >= 8200;
+    (effectiveT >= 3500 && effectiveT < 4750) ||
+    effectiveT >= 10100;
 
-  const showCPrompt = reducedMotion || effectiveT >= 5450;
-  const showCReply = reducedMotion || effectiveT >= 5950;
-  const showCSource = reducedMotion || effectiveT >= 7300;
-  const showCBadge = reducedMotion || effectiveT >= 7450;
+  const showCPrompt = reducedMotion || effectiveT >= 7380;
+  const showCReply = reducedMotion || effectiveT >= 7750;
+  const showCSource = reducedMotion || effectiveT >= 9000;
+  const showCBadge = reducedMotion || effectiveT >= 9150;
   const hoverCPill =
     reducedMotion ||
-    (effectiveT >= 7600 && effectiveT < 8200) ||
-    effectiveT >= 8200;
+    (effectiveT >= 9350 && effectiveT < 10100) ||
+    effectiveT >= 10100;
 
   const gptWords = GPT_REPLY.split(" ");
   const gptText = reducedMotion
     ? GPT_REPLY
-    : effectiveT < 5950
+    : effectiveT < 7750
       ? ""
       : gptWords
           .slice(
@@ -279,7 +314,7 @@ export default function SeoVisibility() {
             Math.max(
               1,
               Math.floor(
-                Math.min(1, (effectiveT - 5950) / 1450) * gptWords.length
+                Math.min(1, (effectiveT - 7750) / 1300) * gptWords.length
               )
             )
           )
@@ -290,39 +325,51 @@ export default function SeoVisibility() {
   let cursorX = 0.2;
   let cursorY = 0.28;
   if (!reducedMotion) {
-    if (effectiveT < 320) {
+    if (effectiveT < 300) {
       cursorVisible = true;
       cursorX = 0.18;
       cursorY = 0.28;
-    } else if (effectiveT < 2480) {
+    } else if (effectiveT < 2380) {
       cursorVisible = true;
       cursorX = 0.28;
       cursorY = 0.34;
-    } else if (effectiveT < 3700) {
+    } else if (effectiveT < 3500) {
       cursorVisible = true;
       cursorX = 0.28;
       cursorY = 0.44;
-    } else if (effectiveT < 5200) {
+    } else if (effectiveT < 4750) {
       cursorVisible = true;
       cursorX = 0.28;
       cursorY = 0.84;
-    } else if (effectiveT < 7600) {
+    } else if (effectiveT < 6950) {
+      // Hovering inside ChatGPT composer while typing
       cursorVisible = true;
-      cursorX = 0.72;
+      cursorX = 0.68;
+      cursorY = 0.86;
+    } else if (effectiveT < 7280) {
+      // Clicking ChatGPT send button
+      cursorVisible = true;
+      cursorX = 0.91;
+      cursorY = 0.86;
+    } else if (effectiveT < 9350) {
+      cursorVisible = true;
+      cursorX = 0.74;
       cursorY = 0.56;
-    } else if (effectiveT < 8200) {
+    } else if (effectiveT < 10100) {
       cursorVisible = true;
       cursorX = 0.84;
       cursorY = 0.87;
     }
   }
 
-  let phaseText = "4. Full visibility — Google #1 + ChatGPT cited";
+  let phaseText = "5. Full visibility — Google #1 + ChatGPT cited";
   if (!reducedMotion) {
-    if (effectiveT < 2150) phaseText = '1. Typing "best mm2 roblox shop"';
-    else if (effectiveT < 2480) phaseText = "2. Submitting query";
-    else if (effectiveT < 5200) phaseText = "2. Zooming out → pisoblox.com Top 1";
-    else if (effectiveT < 8200) phaseText = "3. ChatGPT cites pisoblox.com";
+    if (effectiveT < 2050) phaseText = '1. Typing "best mm2 roblox shop" in Google';
+    else if (effectiveT < 2380) phaseText = "2. Submitting Google search";
+    else if (effectiveT < 4750) phaseText = "2. Zooming out → pisoblox.com Top 1";
+    else if (effectiveT < 6950) phaseText = '3. Typing "best mm2 roblox shop?" in ChatGPT';
+    else if (effectiveT < 7280) phaseText = "3. Sending prompt to ChatGPT";
+    else if (effectiveT < 10100) phaseText = "4. ChatGPT recommends & cites pisoblox.com";
   }
 
   const boardW = boardRef.current?.clientWidth ?? 600;
@@ -595,7 +642,19 @@ export default function SeoVisibility() {
                 </div>
 
                 {/* RIGHT CARD: CHATGPT ANSWER + OFFICIAL LOGO + PISOBLOX CITATION */}
-                <div className={isMobile ? "w-1/2 shrink-0 px-3.5" : "min-w-0 flex"}>
+                <div
+                  className={isMobile ? "w-1/2 shrink-0 px-3.5" : "min-w-0 flex"}
+                  style={
+                    isMobile
+                      ? {
+                          transform: mobileGptZoom,
+                          transition: reducedMotion
+                            ? "none"
+                            : "transform 520ms cubic-bezier(0.23, 1, 0.32, 1)",
+                        }
+                      : undefined
+                  }
+                >
                 <div className="w-full bg-[#121412] border border-[#252925] rounded-xl p-3.5 shadow-[0_22px_44px_rgba(0,0,0,0.52)] flex flex-col gap-2.5 min-w-0">
                   <div className="flex items-center justify-between gap-1.5">
                     <div className="flex items-center gap-1.5 min-w-0">
@@ -620,7 +679,7 @@ export default function SeoVisibility() {
                     </span>
                   </div>
 
-                  {/* ChatGPT Standby Composer (visible while Google is zoomed in Phases 1–2) */}
+                  {/* ChatGPT Interactive Composer (standby during Google, live typing in Phase 3a) */}
                   <div className="relative flex-1 flex flex-col gap-2.5 min-h-[168px]">
                     <div
                       aria-hidden={showCPrompt}
@@ -641,9 +700,43 @@ export default function SeoVisibility() {
                           What can I help with?
                         </span>
                       </div>
-                      <div className="flex items-center justify-between rounded-full border border-[#282d28] bg-[#181b18] px-3 py-1.5 text-[11px] text-[#6d756d]">
-                        <span>Ask anything...</span>
-                        <span className="w-4 h-4 rounded-full bg-[#262b26] text-[#9aa39a] inline-flex items-center justify-center text-[10px]">
+                      <div
+                        className="flex items-center justify-between gap-2 rounded-full bg-[#181b18] px-3 py-1.5 text-[11px]"
+                        style={{
+                          border: gptSendPulse
+                            ? "1px solid #9ec0aa"
+                            : gptComposerFocused
+                              ? "1px solid #7a9a86"
+                              : "1px solid #282d28",
+                          boxShadow: gptSendPulse
+                            ? "0 0 0 4px rgba(122, 154, 134, 0.28)"
+                            : gptComposerFocused
+                              ? "0 0 0 3px rgba(122, 154, 134, 0.16)"
+                              : "none",
+                          transition: "border-color 180ms ease, box-shadow 180ms ease",
+                        }}
+                      >
+                        <div className="truncate flex-1 text-left">
+                          {typedGptPrompt || gptShowCaret ? (
+                            <span className="text-[#edefed]">
+                              {typedGptPrompt}
+                              {gptShowCaret && (
+                                <span className="inline-block w-[1.5px] h-3 bg-[#9ec0aa] align-middle ml-0.5 animate-pulse" />
+                              )}
+                            </span>
+                          ) : (
+                            <span className="text-[#6d756d]">Ask anything...</span>
+                          )}
+                        </div>
+                        <span
+                          className="w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px] font-semibold shrink-0 transition-all duration-150"
+                          style={{
+                            backgroundColor:
+                              typedGptPrompt.length > 0 ? "#edefed" : "#262b26",
+                            color: typedGptPrompt.length > 0 ? "#0a0b0a" : "#9aa39a",
+                            transform: gptSendPulse ? "scale(0.88)" : "scale(1)",
+                          }}
+                        >
                           ↑
                         </span>
                       </div>
@@ -663,7 +756,7 @@ export default function SeoVisibility() {
                       }}
                     >
                       <div className="rounded-xl rounded-tr-sm bg-[#1c201c] border border-[#2c322c] px-2.5 py-1.5 text-[11px] text-[#edefed] max-w-[94%]">
-                        What&apos;s the best MM2 Roblox shop to buy godlies safely?
+                        {GPT_PROMPT}
                       </div>
                     </div>
 
