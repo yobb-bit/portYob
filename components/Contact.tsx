@@ -6,9 +6,11 @@ import { publicPath } from "@/lib/site-path";
 import { playPress, playTick } from "@/lib/sound";
 
 const EMAIL = "johnkenttblancaflor@gmail.com";
+const DISCORD = "1.10649";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const [copiedDiscord, setCopiedDiscord] = useState(false);
 
   const handleCopy = async () => {
     playPress();
@@ -19,6 +21,15 @@ export default function Contact() {
     } catch {
       window.location.href = `mailto:${EMAIL}`;
     }
+  };
+
+  const handleCopyDiscord = async () => {
+    playPress();
+    try {
+      await navigator.clipboard.writeText(DISCORD);
+      setCopiedDiscord(true);
+      setTimeout(() => setCopiedDiscord(false), 2000);
+    } catch {}
   };
 
   return (
@@ -108,6 +119,23 @@ export default function Contact() {
             facebook
             <ArrowUpRight size={12} aria-hidden="true" />
           </a>
+
+          <button
+            type="button"
+            onMouseEnter={() => playTick()}
+            onClick={handleCopyDiscord}
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-mono text-[12px] text-gray-500 hover:text-ink transition-colors"
+            title="Click to copy Discord username"
+          >
+            {copiedDiscord ? (
+              <>
+                <Check size={12} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                <span className="text-ink">copied 1.10649</span>
+              </>
+            ) : (
+              <span>discord: 1.10649</span>
+            )}
+          </button>
         </div>
 
         {/* Clean stationery footer row */}
