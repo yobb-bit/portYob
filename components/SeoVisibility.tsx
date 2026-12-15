@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Pause, Play, RotateCcw } from "lucide-react";
+import { ArrowUpRight, Code2, Pause, Play, RotateCcw, X } from "lucide-react";
 import { ProjectLogo } from "./ProjectLogo";
+import { publicPath } from "@/lib/site-path";
 import { playPress, playTick } from "@/lib/sound";
 
 const QUERY = "best mm2 roblox shop";
@@ -36,6 +37,70 @@ const DELIVERABLES = [
       "Track brand mentions and citations across Google AI Overviews, ChatGPT, and Perplexity — then ship writer-ready SEO + AEO + GEO briefs to close gaps.",
   },
 ];
+
+const SEO_PROOF_TABS = {
+  jsonld: {
+    label: "JSON-LD",
+    file: null as string | null,
+    code: `{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "name": "John Kent Blancaflor",
+      "jobTitle": "Full-Stack Web Developer & Technical SEO Specialist",
+      "knowsAbout": [
+        "Next.js", "TypeScript", "Supabase",
+        "Technical SEO", "AEO", "GEO", "JSON-LD"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "John Kent Blancaflor — Portfolio",
+      "url": "https://yobb-bit.github.io/portYob/"
+    }
+  ]
+}`,
+  },
+  robots: {
+    label: "robots.txt",
+    file: "/robots.txt",
+    code: `User-agent: *
+Allow: /
+
+User-agent: Googlebot        # Search + AI Overviews
+Allow: /
+User-agent: OAI-SearchBot    # ChatGPT Search
+Allow: /
+User-agent: ChatGPT-User     # ChatGPT Live Browse
+Allow: /
+User-agent: PerplexityBot    # Perplexity Citations
+Allow: /
+User-agent: Claude-SearchBot # Claude Search
+Allow: /
+
+Sitemap: https://yobb-bit.github.io/portYob/sitemap.xml`,
+  },
+  llms: {
+    label: "llms.txt",
+    file: "/llms.txt",
+    code: `# John Kent Blancaflor
+
+> Full-stack web developer (Next.js, React, TypeScript, Supabase)
+> and Technical SEO / AEO / GEO specialist based in the Philippines.
+
+## Core Pages
+- Home & Portfolio: /portYob/
+- Case Studies: PILA, Pisoblox, linkd.design
+
+## Services
+- Keyword Clustering & Pillar/Cluster Site Architecture
+- High-Intent "X vs Y" & Alternatives Comparison Pages
+- Technical SEO, JSON-LD, AI Crawler Access & llms.txt`,
+  },
+} as const;
+
+type ProofTabKey = keyof typeof SEO_PROOF_TABS;
 
 function ChatGptLogo({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -80,6 +145,17 @@ export default function SeoVisibility() {
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [t, setT] = useState(0);
+  const [proofOpen, setProofOpen] = useState(false);
+  const [proofTab, setProofTab] = useState<ProofTabKey>("jsonld");
+
+  useEffect(() => {
+    if (!proofOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setProofOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [proofOpen]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -242,7 +318,7 @@ export default function SeoVisibility() {
       aria-labelledby="seo-title"
       className="py-12 sm:py-16"
     >
-      <div className="mx-auto max-w-2xl px-6">
+      <div className="mx-auto max-w-4xl px-6 sm:px-10">
         <div className="flex items-baseline justify-between gap-4 mb-4">
           <h2
             id="seo-title"
@@ -309,7 +385,7 @@ export default function SeoVisibility() {
 
           <div
             ref={stageRef}
-            className="relative w-full h-[330px] sm:h-[345px] overflow-hidden rounded-xl border border-[#222622] select-none"
+            className="relative w-full h-[335px] sm:h-[385px] overflow-hidden rounded-xl border border-[#222622] select-none"
             style={{
               background:
                 "radial-gradient(58% 68% at 28% 45%, rgba(56, 189, 248, 0.12), transparent 70%), radial-gradient(55% 65% at 74% 55%, rgba(122, 154, 134, 0.13), transparent 72%), #0a0b0a",
@@ -635,9 +711,19 @@ export default function SeoVisibility() {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="font-mono text-[11px] text-gray-500">
-            Want your site showing up on Google &amp; ChatGPT?
-          </p>
+          <button
+            type="button"
+            onMouseEnter={() => playTick()}
+            onClick={() => {
+              playPress();
+              setProofOpen(true);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-md border border-gray-200 bg-gray-50 px-3 py-1.5 font-mono text-[11px] text-ink hover:border-gray-400 transition-colors"
+          >
+            <Code2 size={12} aria-hidden="true" />
+            <span>&lt; inspect this site&apos;s seo &gt;</span>
+          </button>
+
           <a
             href="mailto:johnkenttblancaflor@gmail.com?subject=SEO%20%26%20AI%20Search%20Visibility%20Inquiry"
             onMouseEnter={() => playTick()}
@@ -649,6 +735,127 @@ export default function SeoVisibility() {
           </a>
         </div>
       </div>
+
+      {/* Live Technical SEO Proof Modal */}
+      {proofOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="seo-proof-title"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+          onClick={() => setProofOpen(false)}
+        >
+          <div
+            className="w-full max-w-xl rounded-2xl border border-gray-200 bg-bg p-5 sm:p-6 shadow-modal space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 pb-3 border-b border-gray-200">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+                <h3
+                  id="seo-proof-title"
+                  className="font-pixel text-[15px] text-ink truncate"
+                >
+                  Live Technical SEO Proof
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  playPress();
+                  setProofOpen(false);
+                }}
+                aria-label="Close SEO proof modal"
+                className="grid h-7 w-7 place-items-center rounded-md border border-gray-200 text-gray-500 hover:text-ink"
+              >
+                <X size={14} />
+              </button>
+            </div>
+
+            {/* Real metrics shipped on portYob */}
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="rounded-lg border border-gray-200 bg-gray-50 p-2.5">
+                <p className="font-mono text-[9.5px] uppercase tracking-wider text-gray-400">
+                  Hero Portrait
+                </p>
+                <p className="font-mono text-[12px] font-semibold text-ink mt-0.5 tabular">
+                  1.68 MB → 103 KB
+                </p>
+              </div>
+              <div className="rounded-lg border border-gray-200 bg-gray-50 p-2.5">
+                <p className="font-mono text-[9.5px] uppercase tracking-wider text-gray-400">
+                  OG &amp; Sitemap
+                </p>
+                <p className="font-mono text-[12px] font-semibold text-ink mt-0.5">
+                  200 OK · Live
+                </p>
+              </div>
+              <div className="rounded-lg border border-gray-200 bg-gray-50 p-2.5">
+                <p className="font-mono text-[9.5px] uppercase tracking-wider text-gray-400">
+                  AI Crawlers
+                </p>
+                <p className="font-mono text-[12px] font-semibold text-ink mt-0.5">
+                  5/5 Allowed
+                </p>
+              </div>
+            </div>
+
+            {/* Proof Tabs */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="inline-flex rounded-lg border border-gray-200 bg-gray-50 p-0.5 font-mono text-[11px]">
+                {(Object.keys(SEO_PROOF_TABS) as ProofTabKey[]).map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => {
+                      playTick();
+                      setProofTab(key);
+                    }}
+                    className={`px-2.5 py-1 rounded-md transition-colors ${
+                      proofTab === key
+                        ? "bg-ink text-bg font-medium"
+                        : "text-gray-500 hover:text-ink"
+                    }`}
+                  >
+                    {SEO_PROOF_TABS[key].label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-3 font-mono text-[10.5px] text-gray-500">
+                <a
+                  href={publicPath("/robots.txt")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 hover:text-ink"
+                >
+                  robots.txt <ArrowUpRight size={10} />
+                </a>
+                <a
+                  href={publicPath("/sitemap.xml")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 hover:text-ink"
+                >
+                  sitemap.xml <ArrowUpRight size={10} />
+                </a>
+                <a
+                  href={publicPath("/llms.txt")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 hover:text-ink"
+                >
+                  llms.txt <ArrowUpRight size={10} />
+                </a>
+              </div>
+            </div>
+
+            <pre className="rounded-xl border border-gray-200 bg-gray-50 p-3.5 font-mono text-[11.5px] leading-relaxed text-gray-700 overflow-x-auto max-h-60">
+              {SEO_PROOF_TABS[proofTab].code}
+            </pre>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -68,7 +68,7 @@ export default async function ProjectDetailPage({
       className="py-12 sm:py-16"
       aria-labelledby="project-title"
     >
-      <div className="mx-auto max-w-2xl px-6">
+      <div className="mx-auto max-w-4xl px-6 sm:px-10">
         {/* Top back bar */}
         <div className="flex items-center justify-between gap-4 pb-5 mb-8 border-b border-gray-200">
           <Link

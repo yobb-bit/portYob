@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
+import { Geist, Geist_Mono, Pixelify_Sans, Source_Serif_4 } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Header from "@/components/Header";
 import "./globals.css";
@@ -23,6 +23,13 @@ const sourceSerif = Source_Serif_4({
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   variable: "--font-serif",
+  display: "swap",
+});
+
+const pixelifySans = Pixelify_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-pixel",
   display: "swap",
 });
 
@@ -110,7 +117,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable} ${pixelifySans.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased bg-bg text-ink" suppressHydrationWarning>
@@ -125,8 +132,10 @@ export default function RootLayout({
             className="pointer-events-none fixed top-0 right-0 h-[55vh] w-[55vw] halftone-wide mask-tr opacity-[0.14] -z-10"
           />
           <Header />
-          <main className="pt-[53px] lg:pt-0 lg:pl-56 min-h-screen overflow-x-clip">
-            {children}
+          <main className="pt-[53px] lg:pt-0 lg:pl-60 min-h-screen overflow-x-clip">
+            <div className="mx-auto max-w-4xl xl:border-x xl:border-gray-200/70 min-h-screen">
+              {children}
+            </div>
           </main>
         </ThemeProvider>
       </body>

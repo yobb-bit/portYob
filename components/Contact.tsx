@@ -11,7 +11,7 @@ export default function Contact() {
       aria-labelledby="contact-title"
       className="pt-12 sm:pt-16 pb-16"
     >
-      <div className="mx-auto max-w-2xl px-6">
+      <div className="mx-auto max-w-4xl px-6 sm:px-10">
         <div className="flex items-baseline justify-between gap-4 mb-6">
           <h2
             id="contact-title"

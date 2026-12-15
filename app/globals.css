@@ -20,8 +20,6 @@
   --halftone: rgba(10, 10, 10, 0.9);
   --sel-bg: #0a0a0a;
   --sel-fg: #ffffff;
-
-  --font-pixel: var(--font-mono), ui-monospace, monospace;
 }
 
 html.dark {

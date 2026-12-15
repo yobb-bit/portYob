@@ -26,9 +26,9 @@ const STACK_TILES = [
 export default function Hero() {
   return (
     <section id="hero" aria-labelledby="hero-title" className="pt-10 sm:pt-16 pb-6">
-      <div className="mx-auto max-w-2xl px-6">
+      <div className="mx-auto max-w-4xl px-6 sm:px-10">
         {/* Main Hero Split: Frameless Monochrome Portrait (left) + Pixel Name & Inline-Pill Bio (right) */}
-        <div className="grid grid-cols-1 sm:grid-cols-[14.5rem_1fr] gap-7 sm:gap-8 items-center pb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-[15rem_1fr] gap-7 sm:gap-10 items-center pb-10">
           <div className="reveal d1 relative mx-auto sm:mx-0 w-52 h-52 sm:w-[14.5rem] sm:h-[14.5rem] select-none">
             <div className="relative h-full w-full overflow-hidden photo-fade-bottom">
               <Image
@@ -55,7 +55,7 @@ export default function Hero() {
               John Kent
             </h1>
 
-            <p className="intro-copy text-[15px] text-gray-600">
+            <p className="intro-copy text-[15px] text-gray-600 max-w-xl">
               3rd-year BSIT student building{" "}
               <span className="intro-tag" onMouseEnter={() => playTick()}>
                 <Code2 size={13} strokeWidth={1.9} aria-hidden="true" />

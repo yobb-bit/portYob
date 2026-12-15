@@ -39,8 +39,35 @@ export default function Header() {
   const [activeSection, setActiveSection] = useState("hero");
   const [askOpen, setAskOpen] = useState(false);
   const [typingOpen, setTypingOpen] = useState(false);
+  const [clocks, setClocks] = useState<{ pht: string; et: string } | null>(null);
   const pathname = usePathname();
   const isHome = pathname === "/";
+
+  useEffect(() => {
+    const update = () => {
+      const now = new Date();
+      try {
+        const pht = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Manila",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).format(now);
+        const et = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/New_York",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true,
+        }).format(now);
+        setClocks({ pht, et });
+      } catch {
+        setClocks(null);
+      }
+    };
+    update();
+    const timer = setInterval(update, 15000);
+    return () => clearInterval(timer);
+  }, []);
 
   // Global keyboard shortcuts matching bryllim.com: Cmd/Ctrl+K (Ask) & Cmd/Ctrl+J (Typing test)
   useEffect(() => {
@@ -85,10 +112,10 @@ export default function Header() {
 
   return (
     <>
-      {/* Fixed 224px (w-56) left sidebar matching bryllim.com */}
+      {/* Fixed 240px (w-60) left sidebar */}
       <nav
         aria-label="Primary sidebar"
-        className="hidden lg:flex fixed inset-y-0 left-0 z-50 w-56 flex-col border-r border-gray-200 bg-bg px-7 py-8 select-none"
+        className="hidden lg:flex fixed inset-y-0 left-0 z-50 w-60 flex-col border-r border-gray-200 bg-bg px-6 py-7 select-none"
       >
         {/* Top brand mark */}
         <Link
@@ -212,8 +239,31 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Bottom utility dock: Theme pill + Sound toggle + Contact info */}
-        <div className="mt-auto pt-5 space-y-4">
+        {/* Bottom utility dock: Live PH/US Clock + Theme pill + Contact info */}
+        <div className="mt-auto pt-4 space-y-3.5">
+          {/* Live Local PH + US Eastern Timezone Indicator */}
+          <div className="rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-2 space-y-1 font-mono text-[10px]">
+            <div className="flex items-center justify-between gap-2 text-ink">
+              <span className="inline-flex items-center gap-1.5 font-medium">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-emerald-500 pulse-dot"
+                  aria-hidden="true"
+                />
+                Tabaco, PH
+              </span>
+              <span className="tabular text-gray-600">
+                {clocks ? `${clocks.pht} PHT` : "--:-- PHT"}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2 text-gray-400">
+              <span>US Eastern</span>
+              <span className="tabular">{clocks ? `${clocks.et} ET` : "--:-- ET"}</span>
+            </div>
+            <div className="pt-1 border-t border-gray-200 text-[9.5px] uppercase tracking-wider text-gray-500">
+              Peak US Hours Ready
+            </div>
+          </div>
+
           <ThemeToggle />
 
           <div className="space-y-1.5 pt-1">
@@ -342,7 +392,14 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="pt-6 border-t border-gray-200 space-y-1 font-mono text-[12px] text-gray-500">
+          <div className="pt-6 border-t border-gray-200 space-y-2 font-mono text-[12px] text-gray-500">
+            <div className="flex items-center justify-between text-[11px] text-gray-500 pb-1">
+              <span className="inline-flex items-center gap-1.5 text-ink">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 pulse-dot" aria-hidden="true" />
+                Tabaco, PH · Peak US Hours
+              </span>
+              <span className="tabular">{clocks ? `${clocks.pht} PHT` : ""}</span>
+            </div>
             <a href="mailto:johnkenttblancaflor@gmail.com" className="block text-ink">
               johnkenttblancaflor@gmail.com
             </a>
