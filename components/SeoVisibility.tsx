@@ -386,7 +386,7 @@ export default function SeoVisibility() {
         <div className="flex items-baseline justify-between gap-4 mb-4">
           <h2
             id="seo-title"
-            className="font-pixel text-sm text-gray-400 lowercase"
+            className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500"
           >
             02 — seo &amp; ai visibility
           </h2>
@@ -874,7 +874,7 @@ export default function SeoVisibility() {
                 <span className="font-mono text-[10px] text-gray-400 tabular">
                   {item.num}
                 </span>
-                <h3 className="font-pixel text-[13.5px] text-ink leading-snug">
+                <h3 className="text-[14.5px] font-semibold text-ink leading-snug">
                   {item.title}
                 </h3>
               </div>

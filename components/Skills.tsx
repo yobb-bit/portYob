@@ -41,7 +41,7 @@ export default function Skills() {
         <div className="flex items-baseline justify-between gap-4 mb-6">
           <h2
             id="skills-title"
-            className="font-pixel text-sm text-gray-400 lowercase"
+            className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500"
           >
             05 — skills
           </h2>
@@ -53,7 +53,7 @@ export default function Skills() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {SKILL_GROUPS.map((group) => (
             <article key={group.label} className="bryl-card p-5">
-              <h3 className="font-pixel text-[15px] text-ink mb-1">
+              <h3 className="text-[15.5px] font-semibold text-ink mb-1">
                 {group.label}
               </h3>
               <p className="text-[12px] text-gray-500 mb-4 pb-3 border-b border-gray-200">

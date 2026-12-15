@@ -29,7 +29,7 @@ export default function Certificates() {
         <div className="flex items-baseline justify-between gap-4 mb-6">
           <h2
             id="certificates-title"
-            className="font-pixel text-sm text-gray-400 lowercase"
+            className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500"
           >
             06 — certifications
           </h2>
