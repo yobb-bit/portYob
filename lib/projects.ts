@@ -208,7 +208,7 @@ export const PROJECTS: Project[] = [
     status: "active",
     screenshots: [
       {
-        src: "/projects/linkd-01.png",
+        src: "/projects/linkd-01.jpg",
         alt: "linkd.design profile editor",
         caption: "Profile editor",
         ratio: "wide",
@@ -216,7 +216,7 @@ export const PROJECTS: Project[] = [
         height: 822,
       },
       {
-        src: "/projects/linkd-02.png",
+        src: "/projects/linkd-02.jpg",
         alt: "linkd.design dashboard",
         caption: "Dashboard",
         ratio: "wide",
@@ -224,7 +224,7 @@ export const PROJECTS: Project[] = [
         height: 821,
       },
       {
-        src: "/projects/linkd-03.png",
+        src: "/projects/linkd-03.jpg",
         alt: "linkd.design live profile preview",
         caption: "Live profile preview",
         ratio: "wide",
@@ -232,7 +232,7 @@ export const PROJECTS: Project[] = [
         height: 823,
       },
       {
-        src: "/projects/linkd-04.png",
+        src: "/projects/linkd-04.jpg",
         alt: "linkd.design customization options",
         caption: "Customization options",
         ratio: "wide",
@@ -240,7 +240,7 @@ export const PROJECTS: Project[] = [
         height: 824,
       },
       {
-        src: "/projects/linkd-05.png",
+        src: "/projects/linkd-05.jpg",
         alt: "linkd.design published profile page",
         caption: "Published profile",
         ratio: "wide",
@@ -248,7 +248,7 @@ export const PROJECTS: Project[] = [
         height: 824,
       },
       {
-        src: "/projects/linkd-06.png",
+        src: "/projects/linkd-06.jpg",
         alt: "linkd.design themes and effects",
         caption: "Themes and effects",
         ratio: "wide",

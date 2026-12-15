@@ -37,7 +37,7 @@ export default function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="relative py-12 sm:py-16 overflow-x-clip"
+      className="scroll-mt-16 lg:scroll-mt-0 relative py-12 sm:py-16 overflow-x-clip"
     >
       {/* Subtle circular halftone glow behind section header (exact bryllim.com flourish) */}
       <div className="mx-auto max-w-4xl px-6 sm:px-10 relative">

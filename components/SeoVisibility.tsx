@@ -144,9 +144,18 @@ export default function SeoVisibility() {
   const [inView, setInView] = useState(false);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [t, setT] = useState(0);
   const [proofOpen, setProofOpen] = useState(false);
   const [proofTab, setProofTab] = useState<ProofTabKey>("jsonld");
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    setIsMobile(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     if (!proofOpen) return;
@@ -194,9 +203,9 @@ export default function SeoVisibility() {
 
   const effectiveT = reducedMotion ? 9000 : t;
 
-  // Camera transform (GPU-only scale + translate)
+  // Camera transform (GPU-only scale + translate; desktop camera pan vs mobile single-card slide)
   let cameraTransform = "scale(1) translate(0%, 0%)";
-  if (!reducedMotion) {
+  if (!reducedMotion && !isMobile) {
     if (effectiveT < 2450) {
       cameraTransform = "scale(1.62) translate(20%, 17%)";
     } else if (effectiveT < 5200) {
@@ -205,6 +214,14 @@ export default function SeoVisibility() {
       cameraTransform = "scale(1.16) translate(-18%, 0%)";
     }
   }
+  const mobileShowChatGpt = isMobile && !reducedMotion && effectiveT >= 5200;
+  const mobileTrackTransform = mobileShowChatGpt
+    ? "translateX(-50%)"
+    : "translateX(0%)";
+  const mobileGoogleZoom =
+    isMobile && !reducedMotion && effectiveT < 2450
+      ? "scale(1.04) translateY(2%)"
+      : "scale(1) translateY(0%)";
 
   // Google typing state
   let typedQuery = QUERY;
@@ -316,7 +333,7 @@ export default function SeoVisibility() {
     <section
       id="seo"
       aria-labelledby="seo-title"
-      className="py-12 sm:py-16"
+      className="scroll-mt-16 lg:scroll-mt-0 py-12 sm:py-16"
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-10">
         <div className="flex items-baseline justify-between gap-4 mb-4">
@@ -385,7 +402,7 @@ export default function SeoVisibility() {
 
           <div
             ref={stageRef}
-            className="relative w-full h-[335px] sm:h-[385px] overflow-hidden rounded-xl border border-[#222622] select-none"
+            className="relative w-full h-[315px] sm:h-[385px] overflow-hidden rounded-xl border border-[#222622] select-none"
             style={{
               background:
                 "radial-gradient(58% 68% at 28% 45%, rgba(56, 189, 248, 0.12), transparent 70%), radial-gradient(55% 65% at 74% 55%, rgba(122, 154, 134, 0.13), transparent 72%), #0a0b0a",
@@ -393,9 +410,11 @@ export default function SeoVisibility() {
             }}
           >
             <div
-              className="absolute inset-0 flex items-center justify-center p-3.5 sm:p-5"
+              className={`absolute inset-0 flex items-center p-0 sm:p-5 ${
+                isMobile ? "justify-start" : "justify-center"
+              }`}
               style={{
-                transform: cameraTransform,
+                transform: isMobile ? "none" : cameraTransform,
                 transformOrigin: "50% 50%",
                 transition: reducedMotion
                   ? "none"
@@ -405,10 +424,38 @@ export default function SeoVisibility() {
             >
               <div
                 ref={boardRef}
-                className="relative w-full grid grid-cols-2 gap-2.5 sm:gap-3.5 items-stretch"
+                className={
+                  isMobile
+                    ? "relative flex w-[200%] shrink-0 h-full items-center"
+                    : "relative w-full grid grid-cols-2 gap-3.5 items-stretch"
+                }
+                style={
+                  isMobile
+                    ? {
+                        transform: mobileTrackTransform,
+                        transition: reducedMotion
+                          ? "none"
+                          : "transform 680ms cubic-bezier(0.77, 0, 0.175, 1)",
+                        willChange: "transform",
+                      }
+                    : undefined
+                }
               >
                 {/* LEFT CARD: GOOGLE SEARCH + AI OVERVIEW + TOP 1 PISOBLOX */}
-                <div className="bg-[#121412] border border-[#252925] rounded-xl p-3 sm:p-3.5 shadow-[0_22px_44px_rgba(0,0,0,0.52)] flex flex-col gap-2.5 min-w-0">
+                <div
+                  className={isMobile ? "w-1/2 shrink-0 px-3.5" : "min-w-0 flex"}
+                  style={
+                    isMobile
+                      ? {
+                          transform: mobileGoogleZoom,
+                          transition: reducedMotion
+                            ? "none"
+                            : "transform 520ms cubic-bezier(0.23, 1, 0.32, 1)",
+                        }
+                      : undefined
+                  }
+                >
+                <div className="w-full bg-[#121412] border border-[#252925] rounded-xl p-3.5 shadow-[0_22px_44px_rgba(0,0,0,0.52)] flex flex-col gap-2.5 min-w-0">
                   <div className="flex items-center justify-between gap-1.5">
                     <div className="flex items-center gap-1.5 min-w-0">
                       <GoogleLogo className="w-3.5 h-3.5 shrink-0" />
@@ -527,11 +574,11 @@ export default function SeoVisibility() {
                     <div className="flex items-center gap-2 min-w-0">
                       <ProjectLogo slug="pisoblox" size={26} />
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1 min-w-0">
+                        <div className="flex items-center gap-1.5 min-w-0">
                           <span className="text-[11px] font-bold text-[#edefed] truncate">
                             pisoBlox
                           </span>
-                          <span className="hidden sm:inline text-[10px] text-[#7dd3fc] truncate">
+                          <span className="text-[10px] text-[#7dd3fc] truncate">
                             pisoblox.com
                           </span>
                         </div>
@@ -545,9 +592,11 @@ export default function SeoVisibility() {
                     </span>
                   </div>
                 </div>
+                </div>
 
                 {/* RIGHT CARD: CHATGPT ANSWER + OFFICIAL LOGO + PISOBLOX CITATION */}
-                <div className="bg-[#121412] border border-[#252925] rounded-xl p-3 sm:p-3.5 shadow-[0_22px_44px_rgba(0,0,0,0.52)] flex flex-col gap-2.5 min-w-0">
+                <div className={isMobile ? "w-1/2 shrink-0 px-3.5" : "min-w-0 flex"}>
+                <div className="w-full bg-[#121412] border border-[#252925] rounded-xl p-3.5 shadow-[0_22px_44px_rgba(0,0,0,0.52)] flex flex-col gap-2.5 min-w-0">
                   <div className="flex items-center justify-between gap-1.5">
                     <div className="flex items-center gap-1.5 min-w-0">
                       <ChatGptLogo className="w-3.5 h-3.5 shrink-0 text-[#edefed]" />
@@ -675,8 +724,10 @@ export default function SeoVisibility() {
                     </div>
                   </div>
                 </div>
+                </div>
 
-                {/* Animated macOS Pointer Cursor */}
+                {/* Animated macOS Pointer Cursor (desktop camera space) */}
+                {!isMobile && (
                 <svg
                   viewBox="0 0 20 24"
                   aria-hidden="true"
@@ -698,6 +749,7 @@ export default function SeoVisibility() {
                     strokeLinejoin="round"
                   />
                 </svg>
+                )}
               </div>
             </div>
 

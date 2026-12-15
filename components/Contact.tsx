@@ -1,15 +1,31 @@
 "use client";
 
-import { ArrowDownToLine, ArrowUpRight, Mail } from "lucide-react";
+import { useState } from "react";
+import { ArrowDownToLine, ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { publicPath } from "@/lib/site-path";
 import { playPress, playTick } from "@/lib/sound";
 
+const EMAIL = "johnkenttblancaflor@gmail.com";
+
 export default function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    playPress();
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
   return (
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="pt-12 sm:pt-16 pb-16"
+      className="scroll-mt-16 lg:scroll-mt-0 pt-12 sm:pt-16 pb-16"
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-10">
         <div className="flex items-baseline justify-between gap-4 mb-6">
@@ -31,7 +47,7 @@ export default function Contact() {
 
         <div className="flex flex-wrap items-center gap-2.5 mb-12">
           <a
-            href="mailto:johnkenttblancaflor@gmail.com"
+            href={`mailto:${EMAIL}`}
             onMouseEnter={() => playTick()}
             onClick={() => playPress()}
             className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-[13px] font-medium text-bg hover:opacity-85"
@@ -39,6 +55,26 @@ export default function Contact() {
             <Mail size={13} strokeWidth={1.9} aria-hidden="true" />
             Email Me
           </a>
+
+          <button
+            type="button"
+            onMouseEnter={() => playTick()}
+            onClick={handleCopy}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-[13px] font-medium text-ink hover:border-gray-400 transition-colors"
+            aria-label="Copy email address"
+          >
+            {copied ? (
+              <>
+                <Check size={13} strokeWidth={2.2} className="text-emerald-500" aria-hidden="true" />
+                <span>Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy size={13} strokeWidth={1.8} aria-hidden="true" />
+                <span>Copy Email</span>
+              </>
+            )}
+          </button>
 
           <a
             href={publicPath("/John-Kent-CV.pdf")}

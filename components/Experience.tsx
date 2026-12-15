@@ -64,7 +64,7 @@ export default function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="py-12 sm:py-16"
+      className="scroll-mt-16 lg:scroll-mt-0 py-12 sm:py-16"
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-10">
         <div className="flex items-baseline justify-between gap-4 mb-6">

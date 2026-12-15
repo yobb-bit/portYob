@@ -1,8 +1,8 @@
 const FOCUS = [
-  { num: "01", title: "IT support" },
-  { num: "02", title: "Networking" },
-  { num: "03", title: "Backend & APIs" },
-  { num: "04", title: "Databases" },
+  { num: "01", title: "Full-Stack & APIs" },
+  { num: "02", title: "SEO & AI Search" },
+  { num: "03", title: "IT & Networking" },
+  { num: "04", title: "Live Ops & DBs" },
 ];
 
 export default function About() {
@@ -10,7 +10,7 @@ export default function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="py-12 sm:py-16"
+      className="scroll-mt-16 lg:scroll-mt-0 py-12 sm:py-16"
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-10">
         <div className="flex items-baseline justify-between gap-4 mb-6">
@@ -25,9 +25,9 @@ export default function About() {
           </span>
         </div>
 
-        {/* Source Serif 4 editorial note (matching bryllim.com's quote/long-form voice) */}
+        {/* Source Serif 4 editorial note */}
         <blockquote className="font-serif text-[17px] sm:text-[18.5px] leading-[1.68] text-gray-700 mb-6">
-          &ldquo;3rd-year BSIT student in the Philippines with hands-on experience in customer support, e-commerce, and time-critical digital order fulfillment — growing toward IT support, networking, troubleshooting, and backend API development.&rdquo;
+          &ldquo;3rd-year BSIT student in the Philippines combining shipped full-stack web apps, technical SEO &amp; AI search visibility (AEO/GEO), and time-critical digital order fulfillment — growing deeper into IT support, networking, and backend API engineering.&rdquo;
         </blockquote>
 
         {/* Divided 4-column career direction strip */}

@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import {
   Award,
   Briefcase,
+  Check,
+  Copy,
   FileDown,
   FolderGit2,
   Layers,
@@ -40,8 +42,18 @@ export default function Header() {
   const [askOpen, setAskOpen] = useState(false);
   const [typingOpen, setTypingOpen] = useState(false);
   const [clocks, setClocks] = useState<{ pht: string; et: string } | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
+
+  const copyEmail = async () => {
+    playPress();
+    try {
+      await navigator.clipboard.writeText("johnkenttblancaflor@gmail.com");
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {}
+  };
 
   useEffect(() => {
     const update = () => {
@@ -268,14 +280,30 @@ export default function Header() {
 
           <div className="space-y-1.5 pt-1">
             <p className="text-[11px] leading-snug text-gray-400">
-              For OJT, roles &amp; collabs
+              For OJT, roles &amp; SEO
             </p>
-            <a
-              href="mailto:johnkenttblancaflor@gmail.com"
-              className="block font-mono text-[10px] tracking-tight text-ink hover:opacity-70"
-            >
-              johnkenttblancaflor@gmail.com
-            </a>
+            <div className="flex items-center justify-between gap-1.5">
+              <a
+                href="mailto:johnkenttblancaflor@gmail.com"
+                className="block font-mono text-[10px] tracking-tight text-ink hover:opacity-70 truncate"
+              >
+                johnkenttblancaflor@gmail.com
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                onMouseEnter={() => playTick()}
+                aria-label="Copy email address"
+                title={copiedEmail ? "Copied!" : "Copy email"}
+                className="shrink-0 grid h-5 w-5 place-items-center rounded border border-gray-200 bg-gray-50 text-gray-500 hover:text-ink hover:border-gray-400 transition-colors"
+              >
+                {copiedEmail ? (
+                  <Check size={10} className="text-emerald-500" aria-hidden="true" />
+                ) : (
+                  <Copy size={10} aria-hidden="true" />
+                )}
+              </button>
+            </div>
             <div className="flex items-center gap-3 pt-1 font-mono text-[11px] text-gray-400">
               <a
                 href="https://github.com/yobb-bit"
@@ -400,9 +428,28 @@ export default function Header() {
               </span>
               <span className="tabular">{clocks ? `${clocks.pht} PHT` : ""}</span>
             </div>
-            <a href="mailto:johnkenttblancaflor@gmail.com" className="block text-ink">
-              johnkenttblancaflor@gmail.com
-            </a>
+            <div className="flex items-center justify-between gap-2">
+              <a href="mailto:johnkenttblancaflor@gmail.com" className="block text-ink truncate">
+                johnkenttblancaflor@gmail.com
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="shrink-0 inline-flex items-center gap-1 rounded border border-gray-200 bg-gray-50 px-2 py-0.5 text-[10.5px] text-ink"
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check size={10} className="text-emerald-500" aria-hidden="true" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy size={10} aria-hidden="true" />
+                    <span>Copy</span>
+                  </>
+                )}
+              </button>
+            </div>
             <div className="flex gap-4 pt-1">
               <a href="https://github.com/yobb-bit" target="_blank" rel="noopener noreferrer">
                 github ↗
