@@ -571,77 +571,107 @@ export default function SeoVisibility() {
                     </span>
                   </div>
 
-                  {/* User Prompt Bubble */}
-                  <div
-                    className="flex justify-end"
-                    style={{
-                      opacity: showCPrompt ? 1 : 0,
-                      transform: showCPrompt
-                        ? "translateY(0) scale(1)"
-                        : "translateY(10px) scale(0.96)",
-                      transition: reducedMotion
-                        ? "none"
-                        : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
-                    }}
-                  >
-                    <div className="rounded-xl rounded-tr-sm bg-[#1c201c] border border-[#2c322c] px-2.5 py-1.5 text-[11px] text-[#edefed] max-w-[94%]">
-                      What&apos;s the best MM2 Roblox shop to buy godlies safely?
-                    </div>
-                  </div>
-
-                  {/* ChatGPT Reply + Real Avatar */}
-                  <div
-                    className="flex-1 flex flex-col justify-between gap-2"
-                    style={{
-                      opacity: showCReply ? 1 : 0,
-                      transform: showCReply
-                        ? "translateY(0) scale(1)"
-                        : "translateY(10px) scale(0.96)",
-                      transition: reducedMotion
-                        ? "none"
-                        : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
-                    }}
-                  >
-                    <div className="flex items-start gap-1.5 min-w-0">
-                      <span className="w-5 h-5 rounded-full bg-[#1d221d] border border-[#2f352f] flex items-center justify-center shrink-0 mt-0.5">
-                        <ChatGptLogo className="w-3 h-3 text-[#edefed]" />
-                      </span>
-                      <p className="text-[11px] leading-relaxed text-[#a8afa8] min-w-0">
-                        {gptText}
-                      </p>
-                    </div>
-
-                    {/* Cited Source Pill with Real PisoBlox Logo */}
+                  {/* ChatGPT Standby Composer (visible while Google is zoomed in Phases 1–2) */}
+                  <div className="relative flex-1 flex flex-col gap-2.5 min-h-[168px]">
                     <div
-                      className="pt-2 border-t border-[#222622] flex items-center justify-between gap-1.5"
+                      aria-hidden={showCPrompt}
+                      className="absolute inset-0 flex flex-col justify-between pointer-events-none"
                       style={{
-                        opacity: showCSource ? 1 : 0,
-                        transform: showCSource
+                        opacity: showCPrompt ? 0 : 1,
+                        transform: showCPrompt ? "scale(0.97)" : "scale(1)",
+                        transition: reducedMotion
+                          ? "none"
+                          : "opacity 280ms ease, transform 280ms ease",
+                      }}
+                    >
+                      <div className="flex-1 flex flex-col items-center justify-center gap-1.5 text-center px-2">
+                        <span className="w-7 h-7 rounded-full bg-[#191d19] border border-[#2a2f2a] flex items-center justify-center text-[#7a837a]">
+                          <ChatGptLogo className="w-3.5 h-3.5" />
+                        </span>
+                        <span className="text-[11px] font-medium text-[#7f887f]">
+                          What can I help with?
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between rounded-full border border-[#282d28] bg-[#181b18] px-3 py-1.5 text-[11px] text-[#6d756d]">
+                        <span>Ask anything...</span>
+                        <span className="w-4 h-4 rounded-full bg-[#262b26] text-[#9aa39a] inline-flex items-center justify-center text-[10px]">
+                          ↑
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* User Prompt Bubble */}
+                    <div
+                      className="flex justify-end"
+                      style={{
+                        opacity: showCPrompt ? 1 : 0,
+                        transform: showCPrompt
                           ? "translateY(0) scale(1)"
-                          : "translateY(8px) scale(0.96)",
+                          : "translateY(10px) scale(0.96)",
                         transition: reducedMotion
                           ? "none"
                           : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
                       }}
                     >
-                      <span className="text-[10px] text-[#7e867e] truncate">
-                        Cited source
-                      </span>
-                      <span
-                        className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium text-[#7dd3fc] shrink-0"
+                      <div className="rounded-xl rounded-tr-sm bg-[#1c201c] border border-[#2c322c] px-2.5 py-1.5 text-[11px] text-[#edefed] max-w-[94%]">
+                        What&apos;s the best MM2 Roblox shop to buy godlies safely?
+                      </div>
+                    </div>
+
+                    {/* ChatGPT Reply + Real Avatar */}
+                    <div
+                      className="flex-1 flex flex-col justify-between gap-2"
+                      style={{
+                        opacity: showCReply ? 1 : 0,
+                        transform: showCReply
+                          ? "translateY(0) scale(1)"
+                          : "translateY(10px) scale(0.96)",
+                        transition: reducedMotion
+                          ? "none"
+                          : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
+                      }}
+                    >
+                      <div className="flex items-start gap-1.5 min-w-0">
+                        <span className="w-5 h-5 rounded-full bg-[#1d221d] border border-[#2f352f] flex items-center justify-center shrink-0 mt-0.5">
+                          <ChatGptLogo className="w-3 h-3 text-[#edefed]" />
+                        </span>
+                        <p className="text-[11px] leading-relaxed text-[#a8afa8] min-w-0">
+                          {gptText}
+                        </p>
+                      </div>
+
+                      {/* Cited Source Pill with Real PisoBlox Logo */}
+                      <div
+                        className="pt-2 border-t border-[#222622] flex items-center justify-between gap-1.5"
                         style={{
-                          backgroundColor: hoverCPill ? "#182433" : "#131a23",
-                          border: hoverCPill
-                            ? "1px solid #38bdf8"
-                            : "1px solid #27374b",
-                          transform: hoverCPill ? "scale(1.03)" : "scale(1)",
-                          transition:
-                            "border-color 220ms ease, background-color 220ms ease, transform 220ms cubic-bezier(0.23, 1, 0.32, 1)",
+                          opacity: showCSource ? 1 : 0,
+                          transform: showCSource
+                            ? "translateY(0) scale(1)"
+                            : "translateY(8px) scale(0.96)",
+                          transition: reducedMotion
+                            ? "none"
+                            : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
                         }}
                       >
-                        <ProjectLogo slug="pisoblox" size={14} />
-                        <span>pisoblox.com ↗</span>
-                      </span>
+                        <span className="text-[10px] text-[#7e867e] truncate">
+                          Cited source
+                        </span>
+                        <span
+                          className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium text-[#7dd3fc] shrink-0"
+                          style={{
+                            backgroundColor: hoverCPill ? "#182433" : "#131a23",
+                            border: hoverCPill
+                              ? "1px solid #38bdf8"
+                              : "1px solid #27374b",
+                            transform: hoverCPill ? "scale(1.03)" : "scale(1)",
+                            transition:
+                              "border-color 220ms ease, background-color 220ms ease, transform 220ms cubic-bezier(0.23, 1, 0.32, 1)",
+                          }}
+                        >
+                          <ProjectLogo slug="pisoblox" size={14} />
+                          <span>pisoblox.com ↗</span>
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>

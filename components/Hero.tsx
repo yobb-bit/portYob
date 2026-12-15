@@ -15,12 +15,47 @@ import {
 import { publicPath } from "@/lib/site-path";
 import { playPress, playTick } from "@/lib/sound";
 
-// Compact tilted tech marks rendered inline inside the bio sentence (bryllim.com signature)
-const STACK_TILES = [
-  { label: "Next.js", short: "N", rotate: "-12deg" },
-  { label: "React", short: "Re", rotate: "9deg" },
-  { label: "TypeScript", short: "TS", rotate: "-7deg" },
-  { label: "Supabase", short: "SB", rotate: "12deg" },
+// Crisp SVG brand tiles rendered inline inside the bio sentence
+function StackBrandIcon({ id }: { id: "next" | "react" | "ts" | "supabase" }) {
+  if (id === "next") {
+    return (
+      <svg className="w-3.5 h-3.5 text-ink" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 7.7 16.4L9.2 7.5v8.8H7.6V5.5h1.9l10.1 10.6A10 10 0 0 0 12 2zm3.2 4.5h1.6v6.2l-1.6-1.7V6.5z" />
+      </svg>
+    );
+  }
+  if (id === "react") {
+    return (
+      <svg className="w-3.5 h-3.5 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r="2" fill="currentColor" />
+        <ellipse cx="12" cy="12" rx="9" ry="3.6" />
+        <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)" />
+        <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)" />
+      </svg>
+    );
+  }
+  if (id === "ts") {
+    return (
+      <svg className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="3.5" fill="currentColor" opacity="0.16" />
+        <text x="5" y="16.5" fontFamily="system-ui, sans-serif" fontWeight="800" fontSize="11" fill="currentColor">
+          TS
+        </text>
+      </svg>
+    );
+  }
+  return (
+    <svg className="w-3.5 h-3.5 text-emerald-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13.3 21.3c-.6.7-1.8.3-1.8-.6v-7.2H5.6c-1 0-1.5-1.1-.9-1.9l7-8.9c.6-.7 1.8-.3 1.8.6v7.2h5.9c1 0 1.5 1.1.9 1.9l-7 8.9z" />
+    </svg>
+  );
+}
+
+const STACK_TILES: { id: "next" | "react" | "ts" | "supabase"; label: string; rotate: string }[] = [
+  { id: "next", label: "Next.js", rotate: "-4deg" },
+  { id: "react", label: "React", rotate: "3deg" },
+  { id: "ts", label: "TypeScript", rotate: "-3deg" },
+  { id: "supabase", label: "Supabase", rotate: "4deg" },
 ];
 
 export default function Hero() {
@@ -66,16 +101,19 @@ export default function Hero() {
                 web apps
               </span>{" "}
               with{" "}
-              <span className="intro-logos" aria-label="Next.js, React, TypeScript, and Supabase">
+              <span
+                className="inline-flex items-center gap-1 align-middle mx-1"
+                aria-label="Next.js, React, TypeScript, and Supabase"
+              >
                 {STACK_TILES.map((tile) => (
                   <span
                     key={tile.label}
                     title={tile.label}
                     onMouseEnter={() => playTick()}
                     style={{ transform: `rotate(${tile.rotate})` }}
-                    className="intro-logo-tile font-mono text-[10px] font-semibold tracking-tight cursor-default"
+                    className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-gray-200 bg-gray-50 shadow-[0_1px_2px_rgba(0,0,0,0.04)] cursor-default transition-transform duration-200 hover:-translate-y-0.5 hover:scale-105"
                   >
-                    {tile.short}
+                    <StackBrandIcon id={tile.id} />
                   </span>
                 ))}
               </span>{" "}

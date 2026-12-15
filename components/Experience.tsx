@@ -96,15 +96,35 @@ export default function Experience() {
                   className="w-full py-4 px-2 -mx-2 rounded-lg flex items-center justify-between gap-4 text-left hover:bg-gray-50 transition-colors"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-ink p-1">
-                      <Image
-                        src={publicPath(item.logo)}
-                        alt=""
-                        fill
-                        sizes="36px"
-                        className="object-contain"
-                      />
-                    </span>
+                    {item.company === "eBay" ? (
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-gray-200 bg-white px-1">
+                        <svg viewBox="0 0 60 24" className="w-7 h-auto" aria-hidden="true">
+                          <text
+                            x="2"
+                            y="18"
+                            fontFamily="system-ui, -apple-system, sans-serif"
+                            fontWeight="800"
+                            fontSize="16"
+                            letterSpacing="-1"
+                          >
+                            <tspan fill="#E53238">e</tspan>
+                            <tspan fill="#0064D2">b</tspan>
+                            <tspan fill="#F5AF02">a</tspan>
+                            <tspan fill="#86B817">y</tspan>
+                          </text>
+                        </svg>
+                      </span>
+                    ) : (
+                      <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-ink p-1">
+                        <Image
+                          src={publicPath(item.logo)}
+                          alt=""
+                          fill
+                          sizes="36px"
+                          className="object-contain"
+                        />
+                      </span>
+                    )}
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-[14.5px] font-medium text-ink">
