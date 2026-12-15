@@ -85,6 +85,19 @@ const COLUMNS: TechGroup[][] = [
           ),
         },
         {
+          name: "Rust",
+          icon: (
+            <svg viewBox="0 0 36 36" className="w-9 h-9" fill="currentColor" aria-hidden="true">
+              {/* Rust gear ring + bold serif R */}
+              <circle cx="18" cy="18" r="12.5" fill="none" stroke="currentColor" strokeWidth="3.2" strokeDasharray="3.2 2.4" />
+              <circle cx="18" cy="18" r="10.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+              <text x="18" y="23.5" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="900" fontSize="15.5" fill="currentColor">
+                R
+              </text>
+            </svg>
+          ),
+        },
+        {
           name: "SQL",
           icon: <DotMonogram text="SQL" />,
         },
@@ -167,6 +180,20 @@ const COLUMNS: TechGroup[][] = [
               <text x="18" y="23.5" textAnchor="middle" fontFamily="system-ui, sans-serif" fontWeight="600" fontSize="16" fill="currentColor" stroke="none">
                 ex
               </text>
+            </svg>
+          ),
+        },
+        {
+          name: "Laravel",
+          icon: (
+            <svg viewBox="0 0 36 36" className="w-9 h-9" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+              {/* Crisp isometric Laravel cube ribbon */}
+              <path d="M5 10l6-3.2L17 10v13.2l6 3.3V19l6-3.2 4 2.2v6.6L23 30.2 5 20.4V10z" />
+              <path d="M5 10l6 3.2 6-3.2" />
+              <path d="M11 13.2V23.6" />
+              <path d="M23 19l6 3.2 4-2.2" />
+              <path d="M29 22.2v6.4" />
+              <path d="M17 23.2l6-3.2" />
             </svg>
           ),
         },
