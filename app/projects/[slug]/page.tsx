@@ -27,9 +27,24 @@ export async function generateMetadata({
     return { title: "Project Not Found" };
   }
 
+  const rawSiteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://yobb-bit.github.io/portYob";
+  const siteUrl = rawSiteUrl.replace(/\/+$/, "");
+  const pageUrl = `${siteUrl}/projects/${project.slug}/`;
+  const coverUrl = project.cover
+    ? `${siteUrl}${project.cover}`
+    : `${siteUrl}/portrait.jpg`;
+
   return {
     title: `${project.title} — ${project.tagline}`,
     description: project.purpose,
+    alternates: { canonical: pageUrl },
+    openGraph: {
+      title: `${project.title} — ${project.tagline}`,
+      description: project.purpose,
+      url: pageUrl,
+      images: [{ url: coverUrl, alt: project.title }],
+    },
   };
 }
 

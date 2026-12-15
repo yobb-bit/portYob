@@ -72,7 +72,7 @@ export default function Experience() {
             id="experience-title"
             className="font-pixel text-sm text-gray-400 lowercase"
           >
-            02 — experience
+            03 — experience
           </h2>
           <span className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400">
             live digital operations

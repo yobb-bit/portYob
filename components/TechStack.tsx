@@ -72,7 +72,7 @@ export default function TechStack() {
             id="stack-title"
             className="font-pixel text-sm text-gray-400 lowercase"
           >
-            03 — stack
+            04 — stack
           </h2>
           <div className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-wider text-gray-400">
             <span className="rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-gray-600">

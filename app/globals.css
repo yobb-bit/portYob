@@ -1,18 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Authentic Vercel Geist Pixel Square — exact display face used on bryllim.com */
-@font-face {
-  font-family: 'Geist Pixel';
-  src: url('https://cdn.jsdelivr.net/gh/vercel/geist-pixel-font@main/fonts/GeistPixel-Square.woff2') format('woff2'),
-       url('https://cdn.jsdelivr.net/npm/@vitali/geist-pixel@1.0.0/GeistPixel-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
 
 :root {
   /* Space-separated RGB tokens so Tailwind /opacity modifiers adapt seamlessly */
@@ -33,10 +21,7 @@
   --sel-bg: #0a0a0a;
   --sel-fg: #ffffff;
 
-  --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, monospace;
-  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-pixel: 'Geist Pixel', 'Geist Mono', ui-monospace, monospace;
+  --font-pixel: var(--font-mono), ui-monospace, monospace;
 }
 
 html.dark {

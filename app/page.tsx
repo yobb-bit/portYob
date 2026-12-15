@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
+import SeoVisibility from "@/components/SeoVisibility";
 import Experience from "@/components/Experience";
 import TechStack from "@/components/TechStack";
 import Skills from "@/components/Skills";
@@ -12,6 +13,7 @@ export default function Home() {
     <>
       <Hero />
       <Projects />
+      <SeoVisibility />
       <Experience />
       <TechStack />
       <Skills />

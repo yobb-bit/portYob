@@ -15,9 +15,12 @@ const SKILL_GROUPS = [
     ],
   },
   {
-    label: "IT & Technical",
-    note: "Practical systems, networking & API foundations",
+    label: "IT, Technical & SEO",
+    note: "Systems, APIs, and Google / AI search visibility",
     skills: [
+      "Technical SEO (AEO / GEO)",
+      "Keyword Clustering",
+      "JSON-LD Schema & llms.txt",
       "Computer Networking",
       "Network Troubleshooting",
       "API Development",
@@ -40,7 +43,7 @@ export default function Skills() {
             id="skills-title"
             className="font-pixel text-sm text-gray-400 lowercase"
           >
-            04 — skills
+            05 — skills
           </h2>
           <span className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400">
             practice &amp; operations

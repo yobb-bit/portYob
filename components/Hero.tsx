@@ -8,6 +8,7 @@ import {
   Database,
   Globe,
   PackageCheck,
+  Search,
   Terminal,
   Trophy,
 } from "lucide-react";
@@ -31,7 +32,7 @@ export default function Hero() {
           <div className="reveal d1 relative mx-auto sm:mx-0 w-52 h-52 sm:w-[14.5rem] sm:h-[14.5rem] select-none">
             <div className="relative h-full w-full overflow-hidden photo-fade-bottom">
               <Image
-                src={publicPath("/portrait.png")}
+                src={publicPath("/portrait.jpg")}
                 alt="John Kent Blancaflor"
                 fill
                 priority
@@ -83,7 +84,12 @@ export default function Hero() {
                 <PackageCheck size={13} strokeWidth={1.9} aria-hidden="true" />
                 live ops
               </span>{" "}
-              at <span className="font-medium text-ink">BloxSupply</span> — growing into{" "}
+              at <span className="font-medium text-ink">BloxSupply</span> — plus engineering{" "}
+              <a href="#seo" className="intro-tag hover:opacity-80" onMouseEnter={() => playTick()} onClick={() => playPress()}>
+                <Search size={13} strokeWidth={1.9} aria-hidden="true" />
+                SEO &amp; AI search
+              </a>{" "}
+              &amp;{" "}
               <span className="intro-tag" onMouseEnter={() => playTick()}>
                 <Database size={13} strokeWidth={1.9} aria-hidden="true" />
                 IT &amp; APIs

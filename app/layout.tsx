@@ -1,32 +1,105 @@
 import type { Metadata } from "next";
+import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Header from "@/components/Header";
-import { publicPath } from "@/lib/site-path";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yobb-bit.github.io/portYob";
+const geistSans = Geist({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://yobb-bit.github.io/portYob";
+const siteUrl = rawSiteUrl.replace(/\/+$/, "");
+const ogImageUrl = `${siteUrl}/portrait.jpg`;
 
 export const metadata: Metadata = {
-  title: "John Kent Blancaflor — Developer & Operations",
+  title: "John Kent Blancaflor — Full-Stack Developer, SEO & Operations",
   description:
-    "Personal portfolio of John Kent Blancaflor — 3rd-year BSIT student in the Philippines shipping web products (PILA, Pisoblox, linkd.design) and running live digital operations.",
-  metadataBase: new URL(siteUrl),
+    "Portfolio of John Kent Blancaflor — BSIT student in the Philippines building Next.js web apps (PILA, Pisoblox, linkd.design), engineering SEO & AI search visibility (AEO/GEO), and running live digital operations.",
+  metadataBase: new URL(`${siteUrl}/`),
+  alternates: {
+    canonical: `${siteUrl}/`,
+  },
   openGraph: {
-    title: "John Kent Blancaflor — Developer & Operations",
+    title: "John Kent Blancaflor — Full-Stack Developer, SEO & Operations",
     description:
-      "3rd-year BSIT student building web apps with Next.js, React, and Supabase while executing live digital operations.",
-    url: siteUrl,
+      "Building Next.js, React, and Supabase web apps engineered to rank on Google and get cited by ChatGPT & Perplexity.",
+    url: `${siteUrl}/`,
     siteName: "John Kent Blancaflor",
     locale: "en_US",
     type: "website",
-    images: [publicPath("/portrait.png")],
+    images: [
+      {
+        url: ogImageUrl,
+        alt: "John Kent Blancaflor",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "John Kent Blancaflor — Developer & Operations",
-    description: "3rd-year BSIT student building for the web.",
-    images: [publicPath("/portrait.png")],
+    title: "John Kent Blancaflor — Full-Stack Developer, SEO & Operations",
+    description:
+      "Full-stack web developer & SEO/AEO/GEO specialist building web apps that rank on Google and get cited by AI search.",
+    images: [ogImageUrl],
   },
+};
+
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "John Kent Blancaflor",
+      url: `${siteUrl}/`,
+      image: ogImageUrl,
+      jobTitle: "Full-Stack Web Developer & Technical SEO Specialist",
+      description:
+        "3rd-year BSIT student in the Philippines shipping Next.js & Supabase web products, engineering SEO/AEO/GEO search visibility, and running live digital operations.",
+      email: "mailto:johnkenttblancaflor@gmail.com",
+      sameAs: [
+        "https://github.com/yobb-bit",
+        "https://www.facebook.com/itsyaboikent",
+      ],
+      knowsAbout: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Supabase",
+        "Technical SEO",
+        "Answer Engine Optimization (AEO)",
+        "Generative Engine Optimization (GEO)",
+        "Structured Data (JSON-LD)",
+        "E-Commerce Operations",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: "John Kent Blancaflor — Portfolio",
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -35,8 +108,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable}`}
+      suppressHydrationWarning
+    >
       <body className="font-sans antialiased bg-bg text-ink" suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+        />
         <ThemeProvider>
           {/* Fixed top-right radial halftone accent matching bryllim.com */}
           <div

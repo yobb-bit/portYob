@@ -31,7 +31,7 @@ export default function Certificates() {
             id="certificates-title"
             className="font-pixel text-sm text-gray-400 lowercase"
           >
-            05 — certifications
+            06 — certifications
           </h2>
           <span className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400">
             verified

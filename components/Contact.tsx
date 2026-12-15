@@ -17,16 +17,16 @@ export default function Contact() {
             id="contact-title"
             className="font-pixel text-sm text-gray-400 lowercase"
           >
-            07 — contact
+            08 — contact
           </h2>
           <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-gray-500">
             <span className="h-1.5 w-1.5 rounded-full bg-ink pulse-dot" aria-hidden="true" />
-            open for ojt &amp; jr it
+            open for ojt, dev &amp; seo
           </span>
         </div>
 
         <p className="text-[15px] leading-relaxed text-gray-600 mb-6 max-w-lg">
-          Looking for an OJT / internship slot, entry-level IT support role, or junior web developer opportunity — or happy to chat about anything I&apos;ve built.
+          Looking for an OJT / internship slot, junior web developer or IT support role, or freelance projects helping websites rank on Google &amp; get cited by AI search.
         </p>
 
         <div className="flex flex-wrap items-center gap-2.5 mb-12">

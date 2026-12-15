@@ -18,7 +18,7 @@ export default function About() {
             id="about-title"
             className="font-pixel text-sm text-gray-400 lowercase"
           >
-            06 — about
+            07 — about
           </h2>
           <span className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400">
             learning by doing

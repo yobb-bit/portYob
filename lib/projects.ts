@@ -25,7 +25,7 @@ export type Project = {
   }[];
   videoUrl?: string;
   learned?: string[];
-  /** e.g. "Won 3rd place at Polytechnic Institute of Tobacco Startup Competition" */
+  /** e.g. "Won 3rd place at Polytechnic Institute of Tabaco Startup Competition" */
   award?: string;
   teamSize?: string;
   timeline?: string;
@@ -60,7 +60,7 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://pila-silk.vercel.app/",
     repoUrl: "https://github.com/yobb-bit/pila",
     status: "active",
-    award: "Won 3rd place at Polytechnic Institute of Tobacco Startup Competition",
+    award: "Won 3rd place at Polytechnic Institute of Tabaco Startup Competition",
     teamSize: "3 people",
     timeline: "Built in 1 week for the competition",
     uiShots: [
@@ -154,7 +154,40 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://pisoblox.vercel.app/",
     repoUrl: "https://github.com/yobb-bit/Pisoblox",
     status: "active",
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/projects/pisoblox-01.jpg",
+        alt: "PisoBlox landing hero with Filipino-language Roblox marketplace search",
+        caption: "Landing hero & search",
+        ratio: "wide",
+        width: 1440,
+        height: 860,
+      },
+      {
+        src: "/projects/pisoblox-02.jpg",
+        alt: "PisoBlox 4-step trading guide and seller onboarding CTA",
+        caption: "How it works & seller CTA",
+        ratio: "wide",
+        width: 1440,
+        height: 860,
+      },
+      {
+        src: "/projects/pisoblox-03.jpg",
+        alt: "PisoBlox Filipino-language sign-in screen",
+        caption: "Sign in flow",
+        ratio: "wide",
+        width: 1440,
+        height: 860,
+      },
+      {
+        src: "/projects/pisoblox-04.jpg",
+        alt: "PisoBlox account registration screen",
+        caption: "Create an account",
+        ratio: "wide",
+        width: 1440,
+        height: 860,
+      },
+    ],
   },
   {
     slug: "linkd-design",

@@ -10,6 +10,7 @@ import {
   FolderGit2,
   Layers,
   Menu,
+  Search,
   X,
   ArrowUpRight,
 } from "lucide-react";
@@ -21,6 +22,7 @@ import { playPress, playTick } from "@/lib/sound";
 
 const PRIMARY_LINKS = [
   { label: "Projects", href: "#projects", icon: FolderGit2 },
+  { label: "SEO & GEO", href: "#seo", icon: Search },
   { label: "Experience", href: "#experience", icon: Briefcase },
   { label: "Stack", href: "#stack", icon: Layers },
   { label: "Certificates", href: "#certificates", icon: Award },
@@ -61,7 +63,7 @@ export default function Header() {
 
   useEffect(() => {
     if (!isHome) return;
-    const allIds = ["hero", "projects", "experience", "stack", "skills", "certificates", "about", "contact"];
+    const allIds = ["hero", "projects", "seo", "experience", "stack", "skills", "certificates", "about", "contact"];
     const onScroll = () => {
       if (window.scrollY < 100) {
         setActiveSection("hero");

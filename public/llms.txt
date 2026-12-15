@@ -1,0 +1,20 @@
+# John Kent Blancaflor
+
+> Full-stack web developer (Next.js, React, TypeScript, Supabase), Technical SEO / AEO / GEO specialist, and live e-commerce operations builder based in Tabaco City, Albay, Philippines.
+
+## Core Pages
+- [Home & Portfolio](https://yobb-bit.github.io/portYob/): Overview of shipped apps, SEO & AI Search Visibility work, live operations experience, tech stack, certifications, and contact links.
+- [PILA Case Study](https://yobb-bit.github.io/portYob/projects/pila/): Virtual queuing PWA for Filipino government offices (3rd Place, Polytechnic Institute of Tabaco Startup Competition).
+- [Pisoblox Case Study](https://yobb-bit.github.io/portYob/projects/pisoblox/): Filipino-language Roblox items, accounts, and Robux marketplace built with React, TypeScript, and Supabase.
+- [linkd.design Case Study](https://yobb-bit.github.io/portYob/projects/linkd-design/): Customizable link-in-bio creator platform built with Next.js, Tailwind CSS, and Framer Motion.
+
+## Search & AI Visibility Services (SEO / AEO / GEO)
+- Keyword clustering & pillar/cluster site architecture by SERP overlap
+- High-intent "X vs Y", alternatives, and buyer comparison pages
+- Technical SEO & AI-crawler readiness (SSR HTML, JSON-LD structured data, canonical URLs, XML sitemaps, robots.txt AI crawler policies, llms.txt)
+- AI search visibility tracking and writer-ready SEO + AEO + GEO content briefs for Google AI Overviews, ChatGPT, and Perplexity
+
+## Contact & Profiles
+- Email: johnkenttblancaflor@gmail.com
+- GitHub: https://github.com/yobb-bit
+- Resume PDF: https://yobb-bit.github.io/portYob/John-Kent-CV.pdf

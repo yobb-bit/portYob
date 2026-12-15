@@ -18,11 +18,21 @@ const QUICK_ANSWERS: QaItem[] = [
     id: "projects",
     question: "What has John Kent built?",
     answer:
-      "Three real shipped web apps: PILA (a virtual queuing PWA for Filipino government offices that won 3rd place at the Polytechnic Institute of Tobacco Startup Competition), Pisoblox (a Filipino-language Roblox items & accounts marketplace), and linkd.design (a customizable link-in-bio builder with audio, custom cursors, and themes).",
+      "Three real shipped web apps: PILA (a virtual queuing PWA for Filipino government offices that won 3rd place at the Polytechnic Institute of Tabaco Startup Competition), Pisoblox (a Filipino-language Roblox items & accounts marketplace), and linkd.design (a customizable link-in-bio builder with audio, custom cursors, and themes).",
     links: [
       { label: "PILA case study", href: "/projects/pila" },
       { label: "Pisoblox case study", href: "/projects/pisoblox" },
       { label: "linkd.design case study", href: "/projects/linkd-design" },
+    ],
+  },
+  {
+    id: "seo",
+    question: "Can John Kent help my website rank on Google & ChatGPT?",
+    answer:
+      "Yes — he combines full-stack Next.js/React engineering with SEO, AEO, and GEO: keyword clustering & site architecture, high-intent X-vs-Y comparison pages, technical AI-crawler readiness (JSON-LD schema, robots.txt, sitemaps, llms.txt), and AI citation audits across Google AI Overviews, ChatGPT, and Perplexity.",
+    links: [
+      { label: "See SEO & AI Visibility", href: "/#seo" },
+      { label: "Request an SEO Audit", href: "mailto:johnkenttblancaflor@gmail.com?subject=SEO%20%26%20AI%20Search%20Visibility%20Inquiry", external: true },
     ],
   },
   {
@@ -57,14 +67,17 @@ function matchAnswer(query: string): QaItem {
   if (q.includes("pila") || q.includes("piso") || q.includes("linkd") || q.includes("project") || q.includes("built") || q.includes("app")) {
     return QUICK_ANSWERS[0];
   }
-  if (q.includes("blox") || q.includes("ebay") || q.includes("work") || q.includes("exp") || q.includes("ops") || q.includes("shopify")) {
+  if (q.includes("seo") || q.includes("geo") || q.includes("aeo") || q.includes("google") || q.includes("chatgpt") || q.includes("rank") || q.includes("visibility")) {
     return QUICK_ANSWERS[1];
   }
-  if (q.includes("stack") || q.includes("skill") || q.includes("tech") || q.includes("react") || q.includes("network") || q.includes("sql")) {
+  if (q.includes("blox") || q.includes("ebay") || q.includes("work") || q.includes("exp") || q.includes("ops") || q.includes("shopify")) {
     return QUICK_ANSWERS[2];
   }
-  if (q.includes("cv") || q.includes("resume") || q.includes("hire") || q.includes("ojt") || q.includes("contact") || q.includes("email")) {
+  if (q.includes("stack") || q.includes("skill") || q.includes("tech") || q.includes("react") || q.includes("network") || q.includes("sql")) {
     return QUICK_ANSWERS[3];
+  }
+  if (q.includes("cv") || q.includes("resume") || q.includes("hire") || q.includes("ojt") || q.includes("contact") || q.includes("email")) {
+    return QUICK_ANSWERS[4];
   }
   return {
     id: "custom",
