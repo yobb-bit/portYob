@@ -1,34 +1,38 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Pixelify_Sans, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Header from "@/components/Header";
 import "./globals.css";
 
-const geistSans = Geist({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const geistSans = localFont({
+  src: "./fonts/geist-sans.woff2",
+  weight: "300 700",
+  style: "normal",
   variable: "--font-sans",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+const geistMono = localFont({
+  src: "./fonts/geist-mono.woff2",
+  weight: "300 600",
+  style: "normal",
   variable: "--font-mono",
   display: "swap",
 });
 
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+const sourceSerif = localFont({
+  src: [
+    { path: "./fonts/source-serif-4.woff2", weight: "400 600", style: "normal" },
+    { path: "./fonts/source-serif-4-italic.woff2", weight: "400 600", style: "italic" },
+  ],
   variable: "--font-serif",
   display: "swap",
 });
 
-const pixelifySans = Pixelify_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const pixelifySans = localFont({
+  src: "./fonts/pixelify-sans.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-pixel",
   display: "swap",
 });
