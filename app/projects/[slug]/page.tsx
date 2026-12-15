@@ -78,8 +78,8 @@ export default async function ProjectDetailPage({
             <ArrowLeft size={13} aria-hidden="true" />
             projects
           </Link>
-          <span className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400 tabular">
-            0{index + 1} / 0{PROJECTS.length}
+          <span className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400">
+            case study
           </span>
         </div>
 
@@ -95,7 +95,7 @@ export default async function ProjectDetailPage({
                 {project.title}
               </h1>
               <p className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400 mt-1.5">
-                case study · track 0{index + 1}
+                case study
               </p>
             </div>
           </div>
@@ -149,8 +149,8 @@ export default async function ProjectDetailPage({
 
         <div className="space-y-10 border-t border-gray-200 pt-8">
           <section>
-            <h2 className="font-pixel text-sm text-gray-400 lowercase mb-3">
-              01 — what is this for?
+            <h2 className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500 mb-3">
+              what is this for?
             </h2>
             <p className="font-serif text-[16.5px] leading-[1.72] text-gray-700">
               {project.purpose}
@@ -159,8 +159,8 @@ export default async function ProjectDetailPage({
 
           {project.features.length > 0 && (
             <section>
-              <h2 className="font-pixel text-sm text-gray-400 lowercase mb-3">
-                02 — features
+              <h2 className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500 mb-3">
+                features
               </h2>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {project.features.map((feature) => (
@@ -178,8 +178,8 @@ export default async function ProjectDetailPage({
 
           {project.tech.length > 0 && (
             <section>
-              <h2 className="font-pixel text-sm text-gray-400 lowercase mb-3">
-                03 — stack
+              <h2 className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500 mb-3">
+                stack
               </h2>
               <div className="flex flex-wrap gap-1.5">
                 {project.tech.map((tech) => (
@@ -196,15 +196,13 @@ export default async function ProjectDetailPage({
 
           {project.learned && project.learned.length > 0 && (
             <section>
-              <h2 className="font-pixel text-sm text-gray-400 lowercase mb-3">
-                04 — what i learned
+              <h2 className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500 mb-3">
+                what i learned
               </h2>
-              <ul className="space-y-2 text-[14px] leading-relaxed text-gray-600">
-                {project.learned.map((item, idx) => (
+              <ul className="space-y-2 text-[14.5px] leading-relaxed text-gray-600">
+                {project.learned.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <span className="font-mono text-[10px] text-gray-400 pt-1 tabular">
-                      0{idx + 1}
-                    </span>
+                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-gray-400 shrink-0" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}

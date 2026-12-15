@@ -67,16 +67,13 @@ export default function Experience() {
       className="scroll-mt-16 lg:scroll-mt-0 py-12 sm:py-16"
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-12">
-        <div className="flex items-baseline justify-between gap-4 mb-6">
+        <div className="mb-6">
           <h2
             id="experience-title"
             className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500"
           >
-            03 — experience
+            experience
           </h2>
-          <span className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400">
-            live digital operations
-          </span>
         </div>
 
         {/* Hairline-divided expandable timeline rows (matches bryllim.com editorial restraint) */}

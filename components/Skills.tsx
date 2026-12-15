@@ -38,16 +38,13 @@ export default function Skills() {
       className="scroll-mt-16 lg:scroll-mt-0 py-12 sm:py-16"
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-12">
-        <div className="flex items-baseline justify-between gap-4 mb-6">
+        <div className="mb-6">
           <h2
             id="skills-title"
             className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500"
           >
-            05 — skills
+            skills
           </h2>
-          <span className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400">
-            practice &amp; operations
-          </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

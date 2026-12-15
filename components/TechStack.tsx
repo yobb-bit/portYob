@@ -333,16 +333,13 @@ export default function TechStack() {
       className="scroll-mt-16 lg:scroll-mt-0 py-12 sm:py-16"
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-12">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-9">
+        <div className="mb-9">
           <h2
             id="stack-title"
             className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500"
           >
-            04 — stack &amp; tools
+            stack &amp; tools
           </h2>
-          <span className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400">
-            hands-on · monochrome
-          </span>
         </div>
 
         {/* 3-Column Monochrome Icon Gallery (inspired by nieladrian.vercel.app/about) */}

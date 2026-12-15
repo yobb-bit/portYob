@@ -39,17 +39,13 @@ export default function Contact() {
       className="scroll-mt-16 lg:scroll-mt-0 pt-12 sm:pt-16 pb-16"
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-12">
-        <div className="flex items-baseline justify-between gap-4 mb-6">
+        <div className="mb-6">
           <h2
             id="contact-title"
             className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500"
           >
-            08 — contact
+            contact
           </h2>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-gray-500">
-            <span className="h-1.5 w-1.5 rounded-full bg-ink pulse-dot" aria-hidden="true" />
-            open for ojt, dev &amp; seo
-          </span>
         </div>
 
         <p className="text-[15px] leading-relaxed text-gray-600 mb-6 max-w-lg">

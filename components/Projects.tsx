@@ -46,16 +46,13 @@ export default function Projects() {
           className="pointer-events-none absolute -left-8 -top-6 h-32 w-32 halftone mask-circle opacity-20 -z-10"
         />
 
-        <div className="flex items-baseline justify-between gap-4 mb-6">
+        <div className="mb-6">
           <h2
             id="projects-title"
             className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500"
           >
-            01 — projects
+            projects
           </h2>
-          <span className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400">
-            click side cards to fan
-          </span>
         </div>
       </div>
 
@@ -81,7 +78,7 @@ export default function Projects() {
                 aria-current={isCenter ? "true" : undefined}
                 className={`deck-card ${role} p-4 sm:p-5 flex flex-col h-[396px] sm:h-[414px]`}
               >
-                {/* Top badge + card index */}
+                {/* Top badge */}
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span
                     className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider ${
@@ -92,9 +89,6 @@ export default function Projects() {
                   >
                     {project.award && <Award size={10} aria-hidden="true" />}
                     {BADGE_LABELS[project.slug] ?? "SHIPPED"}
-                  </span>
-                  <span className="font-mono text-[10px] text-gray-400 tabular">
-                    0{idx + 1}
                   </span>
                 </div>
 
@@ -219,7 +213,7 @@ export default function Projects() {
       {/* Compact scannable directory links right beneath the deck */}
       <div className="mx-auto max-w-4xl px-6 sm:px-12 mt-2">
         <div className="divide-y divide-gray-200 border-y border-gray-200">
-          {PROJECTS.map((project, idx) => (
+          {PROJECTS.map((project) => (
             <Link
               key={project.slug}
               href={`/projects/${project.slug}`}
@@ -228,15 +222,12 @@ export default function Projects() {
               className="group flex items-center justify-between gap-4 py-3 px-2 -mx-2 rounded-lg hover:bg-gray-50 transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <span className="font-mono text-[10.5px] text-gray-400 tabular shrink-0">
-                  0{idx + 1}
-                </span>
                 <ProjectLogo
                   slug={project.slug}
                   size={26}
                   className="transition-transform duration-200 ease-out-expo group-hover:scale-105"
                 />
-                <span className="font-pixel text-[14px] text-ink shrink-0">
+                <span className="text-[14.5px] font-semibold text-ink shrink-0">
                   {project.title}
                 </span>
                 <span className="hidden sm:inline text-[13px] text-gray-500 truncate">

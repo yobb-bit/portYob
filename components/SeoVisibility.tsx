@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Code2, Pause, Play, RotateCcw, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Code2, X } from "lucide-react";
 import { ProjectLogo } from "./ProjectLogo";
 import { publicPath } from "@/lib/site-path";
 import { playPress, playTick } from "@/lib/sound";
@@ -14,25 +14,21 @@ const LOOP_MS = 12400;
 
 const DELIVERABLES = [
   {
-    num: "01",
     title: "Keyword Clustering & Site Architecture",
     detail:
       "Map buyer-intent searches into clean pillar and cluster URLs by SERP overlap so every page targets real demand without cannibalisation.",
   },
   {
-    num: "02",
     title: "Comparison & High-Intent Pages",
     detail:
       "Fact-checked \"X vs. Y\" and alternatives pages structured with answer-first verdicts and dated tables that convert buyers and get cited by AI.",
   },
   {
-    num: "03",
     title: "Technical SEO & AI-Crawler Setup",
     detail:
       "Server-rendered HTML, JSON-LD schema, canonicals, sitemaps, llms.txt, and verified robots.txt access for Googlebot, OAI-SearchBot, and PerplexityBot.",
   },
   {
-    num: "04",
     title: "AI Visibility Audits & Content Briefs",
     detail:
       "Track brand mentions and citations across Google AI Overviews, ChatGPT, and Perplexity — then ship writer-ready SEO + AEO + GEO briefs to close gaps.",
@@ -143,10 +139,10 @@ export default function SeoVisibility() {
   const stageRef = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [t, setT] = useState(0);
+  const [deliverablesOpen, setDeliverablesOpen] = useState(false);
   const [proofOpen, setProofOpen] = useState(false);
   const [proofTab, setProofTab] = useState<ProofTabKey>("jsonld");
 
@@ -187,7 +183,7 @@ export default function SeoVisibility() {
   }, []);
 
   useEffect(() => {
-    if (reducedMotion || paused || !inView) return;
+    if (reducedMotion || !inView) return;
     let rafId = 0;
     let lastTs: number | null = null;
     const step = (ts: number) => {
@@ -200,7 +196,7 @@ export default function SeoVisibility() {
     };
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, [reducedMotion, paused, inView]);
+  }, [reducedMotion, inView]);
 
   const effectiveT = reducedMotion ? 10500 : t;
 
@@ -362,16 +358,6 @@ export default function SeoVisibility() {
     }
   }
 
-  let phaseText = "5. Full visibility — Google #1 + ChatGPT cited";
-  if (!reducedMotion) {
-    if (effectiveT < 2050) phaseText = '1. Typing "best mm2 roblox shop" in Google';
-    else if (effectiveT < 2380) phaseText = "2. Submitting Google search";
-    else if (effectiveT < 4750) phaseText = "2. Zooming out → pisoblox.com Top 1";
-    else if (effectiveT < 6950) phaseText = '3. Typing "best mm2 roblox shop?" in ChatGPT';
-    else if (effectiveT < 7280) phaseText = "3. Sending prompt to ChatGPT";
-    else if (effectiveT < 10100) phaseText = "4. ChatGPT recommends & cites pisoblox.com";
-  }
-
   const boardW = boardRef.current?.clientWidth ?? 600;
   const boardH = boardRef.current?.clientHeight ?? 250;
   const progressPct = reducedMotion ? 100 : Math.min(100, (effectiveT / LOOP_MS) * 100);
@@ -383,69 +369,24 @@ export default function SeoVisibility() {
       className="scroll-mt-16 lg:scroll-mt-0 py-12 sm:py-16"
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-12">
-        <div className="flex items-baseline justify-between gap-4 mb-4">
+        <div className="mb-4">
           <h2
             id="seo-title"
             className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500"
           >
-            02 — seo &amp; ai visibility
+            seo &amp; ai visibility
           </h2>
-          <span className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400">
-            seo · aeo · geo
-          </span>
         </div>
 
-        <p className="text-[15px] leading-relaxed text-gray-600 mb-6">
+        <p className="text-[15.5px] leading-relaxed text-gray-600 mb-6">
           I don&apos;t just build websites — I engineer them to{" "}
           <span className="font-medium text-ink">rank #1 on Google</span> and get{" "}
           <span className="font-medium text-ink">cited by ChatGPT, Perplexity, and AI Overviews</span>{" "}
           so real buyers find your product first.
         </p>
 
-        {/* Animated Option 2 Dark Studio Showcase */}
-        <div className="mb-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <div className="flex items-center gap-2 min-w-0">
-              <span
-                className={`h-1.5 w-1.5 rounded-full bg-ink ${
-                  !paused && !reducedMotion ? "pulse-dot" : "opacity-35"
-                }`}
-                aria-hidden="true"
-              />
-              <span className="font-mono text-[10.5px] text-gray-500 truncate">
-                {phaseText}
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onMouseEnter={() => playTick()}
-                onClick={() => {
-                  playPress();
-                  setPaused((p) => !p);
-                }}
-                className="inline-flex items-center gap-1 rounded-md border border-gray-200 bg-gray-50 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-gray-600 hover:text-ink transition-colors"
-                aria-label={paused ? "Play animation" : "Pause animation"}
-              >
-                {paused ? <Play size={10} /> : <Pause size={10} />}
-                <span>{paused ? "Play" : "Pause"}</span>
-              </button>
-              <button
-                type="button"
-                onMouseEnter={() => playTick()}
-                onClick={() => {
-                  playPress();
-                  setT(0);
-                  setPaused(false);
-                }}
-                className="inline-flex items-center gap-1 rounded-md border border-gray-200 bg-gray-50 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-gray-600 hover:text-ink transition-colors"
-                aria-label="Replay animation"
-              >
-                <RotateCcw size={10} />
-                <span>Replay</span>
-              </button>
-            </div>
-          </div>
+        {/* Clean Dark Studio Showcase */}
+        <div className="mb-6">
 
           <div
             ref={stageRef}
@@ -857,32 +798,55 @@ export default function SeoVisibility() {
               />
             </div>
           </div>
-          <p className="font-mono text-[10px] text-gray-400 mt-2">
-            Illustrative preview — how structured SEO, AEO &amp; GEO turn buyer searches into #1 rankings and AI citations.
-          </p>
         </div>
 
-        {/* Hairline 2x2 capability breakdown matching portYob editorial restraint */}
-        <div className="divide-y divide-gray-200 border-y border-gray-200">
-          {DELIVERABLES.map((item) => (
-            <div
-              key={item.num}
-              onMouseEnter={() => playTick()}
-              className="py-4 grid grid-cols-1 sm:grid-cols-[12.5rem_1fr] gap-1.5 sm:gap-5 items-baseline"
-            >
-              <div className="flex items-baseline gap-2.5">
-                <span className="font-mono text-[10px] text-gray-400 tabular">
-                  {item.num}
-                </span>
-                <h3 className="text-[14.5px] font-semibold text-ink leading-snug">
-                  {item.title}
-                </h3>
-              </div>
-              <p className="text-[13px] leading-relaxed text-gray-500">
-                {item.detail}
-              </p>
+        {/* Compact Collapsible Dropdown for SEO Deliverables */}
+        <div className="border-y border-gray-200">
+          <button
+            type="button"
+            onMouseEnter={() => playTick()}
+            onClick={() => {
+              playPress();
+              setDeliverablesOpen((prev) => !prev);
+            }}
+            aria-expanded={deliverablesOpen}
+            className="w-full py-3.5 px-2 -mx-2 rounded-lg flex items-center justify-between gap-4 text-left hover:bg-gray-50 transition-colors"
+          >
+            <div className="flex items-baseline gap-2.5 min-w-0">
+              <span className="text-[14.5px] font-semibold text-ink">
+                What I help your site with
+              </span>
+              <span className="font-mono text-[11px] text-gray-400">
+                {DELIVERABLES.length} areas
+              </span>
             </div>
-          ))}
+            <ChevronDown
+              size={15}
+              className={`shrink-0 text-gray-500 transition-transform duration-300 ${
+                deliverablesOpen ? "rotate-180 text-ink" : ""
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+
+          {deliverablesOpen && (
+            <div className="divide-y divide-gray-200 border-t border-gray-200 reveal-item">
+              {DELIVERABLES.map((item) => (
+                <div
+                  key={item.title}
+                  onMouseEnter={() => playTick()}
+                  className="py-3.5 grid grid-cols-1 sm:grid-cols-[13rem_1fr] gap-1.5 sm:gap-5 items-baseline"
+                >
+                  <h3 className="text-[14px] font-semibold text-ink leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-[13.5px] leading-relaxed text-gray-600">
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">

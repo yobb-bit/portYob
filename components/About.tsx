@@ -13,16 +13,13 @@ export default function About() {
       className="scroll-mt-16 lg:scroll-mt-0 py-12 sm:py-16"
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-12">
-        <div className="flex items-baseline justify-between gap-4 mb-3">
+        <div className="mb-3">
           <h2
             id="about-title"
             className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500"
           >
-            07 — about
+            about
           </h2>
-          <span className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400">
-            learning by doing
-          </span>
         </div>
 
         <h3 className="text-[1.85rem] sm:text-[2.35rem] font-bold tracking-[-0.025em] text-ink leading-tight mb-6">
@@ -52,9 +49,6 @@ export default function About() {
                 idx >= 2 ? "sm:pl-4" : ""
               }`}
             >
-              <p className="font-mono text-[10px] uppercase tracking-wider text-gray-400 tabular mb-1">
-                {item.num}
-              </p>
               <p className="text-[14.5px] font-semibold text-ink leading-snug">
                 {item.title}
               </p>
