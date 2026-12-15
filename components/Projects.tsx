@@ -40,7 +40,7 @@ export default function Projects() {
       className="scroll-mt-16 lg:scroll-mt-0 relative py-12 sm:py-16 overflow-x-clip"
     >
       {/* Subtle circular halftone glow behind section header (exact bryllim.com flourish) */}
-      <div className="mx-auto max-w-4xl px-6 sm:px-10 relative">
+      <div className="mx-auto max-w-4xl px-6 sm:px-12 relative">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-8 -top-6 h-32 w-32 halftone mask-circle opacity-20 -z-10"
@@ -217,7 +217,7 @@ export default function Projects() {
       </div>
 
       {/* Compact scannable directory links right beneath the deck */}
-      <div className="mx-auto max-w-4xl px-6 sm:px-10 mt-2">
+      <div className="mx-auto max-w-4xl px-6 sm:px-12 mt-2">
         <div className="divide-y divide-gray-200 border-y border-gray-200">
           {PROJECTS.map((project, idx) => (
             <Link

@@ -11,6 +11,7 @@ const config: Config = {
       colors: {
         bg: "rgb(var(--bg) / <alpha-value>)",
         ink: "rgb(var(--ink) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
         "gray-50": "rgb(var(--g50) / <alpha-value>)",
         "gray-100": "rgb(var(--g100) / <alpha-value>)",
         "gray-200": "rgb(var(--g200) / <alpha-value>)",

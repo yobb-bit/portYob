@@ -8,18 +8,10 @@ import Certificates from "@/components/Certificates";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 
-function RailDivider() {
+function SectionRule() {
   return (
-    <div
-      aria-hidden="true"
-      className="relative h-px w-full bg-gray-200/70 select-none"
-    >
-      <span className="hidden xl:block absolute -left-[4.5px] -top-[10px] font-mono text-[11px] leading-none text-gray-300">
-        +
-      </span>
-      <span className="hidden xl:block absolute -right-[4.5px] -top-[10px] font-mono text-[11px] leading-none text-gray-300">
-        +
-      </span>
+    <div className="mx-auto max-w-4xl px-6 sm:px-12" aria-hidden="true">
+      <div className="h-px w-full bg-gray-200" />
     </div>
   );
 }
@@ -28,21 +20,21 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <RailDivider />
+      <SectionRule />
       <Projects />
-      <RailDivider />
+      <SectionRule />
       <SeoVisibility />
-      <RailDivider />
+      <SectionRule />
       <Experience />
-      <RailDivider />
+      <SectionRule />
       <TechStack />
-      <RailDivider />
+      <SectionRule />
       <Skills />
-      <RailDivider />
+      <SectionRule />
       <Certificates />
-      <RailDivider />
+      <SectionRule />
       <About />
-      <RailDivider />
+      <SectionRule />
       <Contact />
     </>
   );

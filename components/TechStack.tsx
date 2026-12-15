@@ -66,7 +66,7 @@ export default function TechStack() {
       aria-labelledby="stack-title"
       className="scroll-mt-16 lg:scroll-mt-0 py-12 sm:py-16"
     >
-      <div className="mx-auto max-w-4xl px-6 sm:px-10">
+      <div className="mx-auto max-w-4xl px-6 sm:px-12">
         <div className="flex flex-wrap items-baseline justify-between gap-3 mb-6">
           <h2
             id="stack-title"

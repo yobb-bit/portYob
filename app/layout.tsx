@@ -29,9 +29,9 @@ const sourceSerif = localFont({
   display: "swap",
 });
 
-const pixelifySans = localFont({
-  src: "./fonts/pixelify-sans.woff2",
-  weight: "400 700",
+const dotoDisplay = localFont({
+  src: "./fonts/doto.woff2",
+  weight: "400 900",
   style: "normal",
   variable: "--font-pixel",
   display: "swap",
@@ -121,7 +121,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable} ${pixelifySans.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable} ${dotoDisplay.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased bg-bg text-ink" suppressHydrationWarning>
@@ -130,17 +130,18 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
         <ThemeProvider>
-          {/* Fixed top-right radial halftone accent matching bryllim.com */}
+          {/* Subtle warm paper grain overlay */}
           <div
             aria-hidden="true"
-            className="pointer-events-none fixed top-0 right-0 h-[55vh] w-[55vw] halftone-wide mask-tr opacity-[0.14] -z-10"
+            className="paper-grain pointer-events-none fixed inset-0 z-0"
           />
-          <Header />
-          <main className="pt-[53px] lg:pt-0 lg:pl-60 min-h-screen overflow-x-clip">
-            <div className="mx-auto max-w-4xl xl:border-x xl:border-gray-200/70 min-h-screen">
+          {/* Centered 2-column editorial layout: sticky sidebar + main content with equal outer breathing room */}
+          <div className="relative z-10 mx-auto max-w-[1220px] lg:grid lg:grid-cols-[264px_1fr] min-h-screen">
+            <Header />
+            <main className="pt-[53px] lg:pt-0 min-w-0 overflow-x-clip">
               {children}
-            </div>
-          </main>
+            </main>
+          </div>
         </ThemeProvider>
       </body>
     </html>

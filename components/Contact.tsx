@@ -27,7 +27,7 @@ export default function Contact() {
       aria-labelledby="contact-title"
       className="scroll-mt-16 lg:scroll-mt-0 pt-12 sm:pt-16 pb-16"
     >
-      <div className="mx-auto max-w-4xl px-6 sm:px-10">
+      <div className="mx-auto max-w-4xl px-6 sm:px-12">
         <div className="flex items-baseline justify-between gap-4 mb-6">
           <h2
             id="contact-title"
@@ -50,10 +50,10 @@ export default function Contact() {
             href={`mailto:${EMAIL}`}
             onMouseEnter={() => playTick()}
             onClick={() => playPress()}
-            className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-[13px] font-medium text-bg hover:opacity-85"
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[13.5px] font-medium text-[#FAF6EE] hover:opacity-90 transition-opacity"
           >
-            <Mail size={13} strokeWidth={1.9} aria-hidden="true" />
-            Email Me
+            <Mail size={14} strokeWidth={1.9} aria-hidden="true" />
+            Say hello
           </a>
 
           <button
@@ -110,11 +110,18 @@ export default function Contact() {
           </a>
         </div>
 
-        {/* bryllim.com signature footerless bottom halftone fade strip */}
-        <div
-          aria-hidden="true"
-          className="h-14 w-full halftone-wide mask-fade-x opacity-35"
-        />
+        {/* Clean stationery footer row */}
+        <div className="pt-6 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider text-gray-400">
+          <span>© 2026 John Kent Blancaflor</span>
+          <a
+            href="#hero"
+            onMouseEnter={() => playTick()}
+            onClick={() => playPress()}
+            className="hover:text-ink transition-colors"
+          >
+            Back to top ↑
+          </a>
+        </div>
       </div>
     </section>
   );

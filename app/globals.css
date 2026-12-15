@@ -3,42 +3,53 @@
 @tailwind utilities;
 
 :root {
-  /* Space-separated RGB tokens so Tailwind /opacity modifiers adapt seamlessly */
-  --bg: 255 255 255;
-  --ink: 10 10 10;
-  --g50: 250 250 250;
-  --g100: 245 245 245;
-  --g200: 233 233 233;
-  --g300: 212 212 212;
-  --g400: 163 163 163;
-  --g500: 115 115 115;
-  --g600: 82 82 82;
-  --g700: 64 64 64;
-  --g800: 38 38 38;
-  --g900: 23 23 23;
-  --g950: 10 10 10;
-  --halftone: rgba(10, 10, 10, 0.9);
-  --sel-bg: #0a0a0a;
-  --sel-fg: #ffffff;
+  /* Warm parchment paper palette inspired by editorial stationery */
+  --bg: 242 235 220;
+  --ink: 22 19 15;
+  --accent: 168 68 24;
+  --g50: 236 228 211;
+  --g100: 229 220 201;
+  --g200: 211 201 183;
+  --g300: 185 174 156;
+  --g400: 132 122 108;
+  --g500: 99 91 80;
+  --g600: 71 65 57;
+  --g700: 51 46 40;
+  --g800: 36 32 27;
+  --g900: 26 23 19;
+  --g950: 22 19 15;
+  --halftone: rgba(22, 19, 15, 0.85);
+  --sel-bg: #a84418;
+  --sel-fg: #f2ebdc;
 }
 
 html.dark {
-  --bg: 12 12 15;
-  --ink: 244 244 245;
-  --g50: 24 24 27;
-  --g100: 30 30 34;
-  --g200: 42 42 48;
-  --g300: 58 58 66;
-  --g400: 138 138 146;
-  --g500: 160 160 168;
-  --g600: 184 184 192;
-  --g700: 206 206 212;
-  --g800: 228 228 232;
-  --g900: 240 240 243;
-  --g950: 250 250 250;
-  --halftone: rgba(244, 244, 245, 0.42);
-  --sel-bg: #fafafa;
-  --sel-fg: #0a0a0a;
+  --bg: 20 18 16;
+  --ink: 242 235 220;
+  --accent: 227 129 78;
+  --g50: 29 26 23;
+  --g100: 37 33 29;
+  --g200: 52 47 41;
+  --g300: 72 65 57;
+  --g400: 146 137 124;
+  --g500: 171 162 149;
+  --g600: 196 188 176;
+  --g700: 218 211 200;
+  --g800: 232 226 216;
+  --g900: 240 234 224;
+  --g950: 247 242 233;
+  --halftone: rgba(242, 235, 220, 0.4);
+  --sel-bg: #e3814e;
+  --sel-fg: #141210;
+}
+
+/* Tactile warm paper grain overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0 0.04 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html.dark .paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.95 0 0 0 0 0.92 0 0 0 0 0.86 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* View Transitions API circular theme wipe */
@@ -77,8 +88,8 @@ html.theme-anim *::after {
     background-color: rgb(var(--bg));
     color: rgb(var(--ink));
     font-family: var(--font-sans);
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.65;
     overflow-x: clip;
   }
 

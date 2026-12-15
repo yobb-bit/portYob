@@ -25,7 +25,7 @@ export default function Certificates() {
       aria-labelledby="certificates-title"
       className="scroll-mt-16 lg:scroll-mt-0 py-12 sm:py-16"
     >
-      <div className="mx-auto max-w-4xl px-6 sm:px-10">
+      <div className="mx-auto max-w-4xl px-6 sm:px-12">
         <div className="flex items-baseline justify-between gap-4 mb-6">
           <h2
             id="certificates-title"
