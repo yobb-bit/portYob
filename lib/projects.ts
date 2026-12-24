@@ -130,6 +130,7 @@ export const PROJECTS: Project[] = [
       "SUNBOLT Design System",
       "Design Tokens",
     ],
+    liveUrl: "https://yobb-bit.github.io/swalts/",
     repoUrl: "https://github.com/yobb-bit/swalts",
     status: "active",
     teamSize: "Solo build",
