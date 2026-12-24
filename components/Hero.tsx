@@ -10,12 +10,13 @@ import {
   Globe,
   PackageCheck,
   Search,
-  Terminal,
   Trophy,
 } from "lucide-react";
+import { PROJECTS } from "@/lib/projects";
 import { publicPath } from "@/lib/site-path";
 import { playPress, playTick } from "@/lib/sound";
 import GithubActivity from "./GithubActivity";
+import { ProjectLogo } from "./ProjectLogo";
 
 // Crisp SVG brand tiles rendered inline inside the bio sentence
 function StackBrandIcon({ id }: { id: "next" | "react" | "ts" | "supabase" }) {
@@ -185,11 +186,28 @@ export default function Hero() {
 
         {/* Divided 3-Column Affiliations & Real Roles Strip */}
         <div className="reveal d3 border-t border-gray-200 grid grid-cols-3 divide-x divide-gray-200 py-5">
+          <Link
+            href="/projects/stockrelay"
+            onMouseEnter={() => playTick()}
+            onClick={() => playPress()}
+            className="group flex flex-col sm:flex-row items-start sm:items-center gap-2.5 pr-3 hover:opacity-80"
+          >
+            <ProjectLogo slug="stockrelay" size={28} />
+            <div className="min-w-0">
+              <p className="text-[13.5px] font-semibold text-ink leading-tight truncate">
+                StockRelay
+              </p>
+              <p className="font-mono text-[10px] uppercase tracking-wider text-gray-400 mt-0.5">
+                Featured SaaS
+              </p>
+            </div>
+          </Link>
+
           <a
             href="#experience"
             onMouseEnter={() => playTick()}
             onClick={() => playPress()}
-            className="group flex flex-col sm:flex-row items-start sm:items-center gap-2.5 pr-3 hover:opacity-80"
+            className="group flex flex-col sm:flex-row items-start sm:items-center gap-2.5 px-3 sm:px-5 hover:opacity-80"
           >
             <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-gray-200 bg-gray-50 overflow-hidden p-0.5">
               <Image
@@ -214,7 +232,7 @@ export default function Hero() {
             href="/projects/pila"
             onMouseEnter={() => playTick()}
             onClick={() => playPress()}
-            className="group flex flex-col sm:flex-row items-start sm:items-center gap-2.5 px-3 sm:px-5 hover:opacity-80"
+            className="group flex flex-col sm:flex-row items-start sm:items-center gap-2.5 pl-3 sm:pl-5 hover:opacity-80"
           >
             <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-gray-200 bg-gray-50 text-ink">
               <Trophy size={14} strokeWidth={1.8} aria-hidden="true" />
@@ -228,25 +246,6 @@ export default function Hero() {
               </p>
             </div>
           </Link>
-
-          <a
-            href="#about"
-            onMouseEnter={() => playTick()}
-            onClick={() => playPress()}
-            className="group flex flex-col sm:flex-row items-start sm:items-center gap-2.5 pl-3 sm:pl-5 hover:opacity-80"
-          >
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-gray-200 bg-gray-50 text-ink">
-              <Terminal size={14} strokeWidth={1.8} aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-[13.5px] font-semibold text-ink leading-tight truncate">
-                BSIT 3rd Yr
-              </p>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-gray-400 mt-0.5">
-                Philippines
-              </p>
-            </div>
-          </a>
         </div>
 
         {/* Divided 3-Column Dot-Matrix Stats Strip */}
@@ -258,7 +257,7 @@ export default function Hero() {
             className="group pr-3 block"
           >
             <p className="font-pixel font-bold text-[1.75rem] sm:text-[2.1rem] leading-none text-ink tabular inline-flex items-baseline gap-1">
-              03
+              {String(PROJECTS.length).padStart(2, "0")}
               <ArrowUpRight
                 size={12}
                 className="text-gray-400 group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"

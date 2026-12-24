@@ -3,27 +3,34 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Award } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Award, Play, Sparkles } from "lucide-react";
 import { PROJECTS } from "@/lib/projects";
 import { publicPath } from "@/lib/site-path";
 import { playCardFan, playPress, playTick } from "@/lib/sound";
 import { ProjectLogo } from "./ProjectLogo";
 
 const BADGE_LABELS: Record<string, string> = {
+  stockrelay: "FEATURED · LIVE SAAS",
+  swalts: "SUNBOLT ARCHITECTURE",
   pila: "3RD PLACE STARTUP",
   pisoblox: "PH MARKETPLACE",
   "linkd-design": "CREATOR PLATFORM",
 };
 
 const DISPLAY_TAGS: Record<string, string[]> = {
+  stockrelay: ["Node.js", "Python", "discord.py", "Vercel", "SEO / AEO"],
+  swalts: ["HTML / CSS", "Vanilla JS", "SUNBOLT"],
   pila: ["Next.js", "Supabase", "PWA", "QR"],
   pisoblox: ["React", "TypeScript", "Supabase", "Radix"],
   "linkd-design": ["Next.js", "Tailwind", "Framer Motion"],
 };
 
 export default function Projects() {
+  const featuredProject = PROJECTS.find((p) => p.featured);
+  const deckProjects = PROJECTS.filter((p) => !p.featured);
+
   const [active, setActive] = useState(0);
-  const count = PROJECTS.length;
+  const count = deckProjects.length;
 
   const goTo = (index: number) => {
     const next = ((index % count) + count) % count;
@@ -46,23 +53,156 @@ export default function Projects() {
           className="pointer-events-none absolute -left-8 -top-6 h-32 w-32 halftone mask-circle opacity-20 -z-10"
         />
 
-        <div className="mb-6">
+        <div className="mb-6 flex items-baseline justify-between gap-4">
           <h2
             id="projects-title"
             className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500"
           >
             projects
           </h2>
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-gray-400 tabular">
+            0{PROJECTS.length} shipped
+          </span>
+        </div>
+
+        {/* Dedicated Featured Project Showcase (StockRelay) */}
+        {featuredProject && (
+          <article
+            aria-label={`Featured project: ${featuredProject.title}`}
+            className="bryl-card group mb-10 overflow-hidden p-4 sm:p-5"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-[1.22fr_1fr] gap-5 sm:gap-6 items-center">
+              {/* Featured preview frame */}
+              <Link
+                href={`/projects/${featuredProject.slug}`}
+                onMouseEnter={() => playTick()}
+                onClick={() => playPress()}
+                className="relative aspect-[16/9.6] w-full overflow-hidden rounded-xl border border-gray-200 bg-gray-100 block"
+              >
+                {featuredProject.cover && (
+                  <Image
+                    src={publicPath(featuredProject.cover)}
+                    alt={`${featuredProject.title} live product preview`}
+                    fill
+                    priority
+                    sizes="(max-width: 768px) 100vw, 460px"
+                    className="object-cover object-top transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]"
+                  />
+                )}
+              </Link>
+
+              {/* Featured editorial copy & actions */}
+              <div className="flex flex-col min-w-0">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-wider text-bg">
+                    <Sparkles size={10} aria-hidden="true" />
+                    {featuredProject.badge ?? BADGE_LABELS[featuredProject.slug] ?? "FEATURED"}
+                  </span>
+                  {featuredProject.liveUrl && (
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-gray-400">
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 pulse-dot"
+                        aria-hidden="true"
+                      />
+                      stockrelay.cc
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2.5 mb-2">
+                  <ProjectLogo slug={featuredProject.slug} size={30} />
+                  <h3 className="font-pixel text-[22px] sm:text-[24px] leading-none text-ink">
+                    {featuredProject.title}
+                  </h3>
+                </div>
+
+                <p className="text-[14px] leading-relaxed text-gray-600 mb-3">
+                  {featuredProject.tagline}
+                </p>
+
+                <p className="text-[12.5px] leading-relaxed text-gray-500 mb-4">
+                  On-site buyer claim portal bridged directly to a private Discord supplier pool with double-claim protection, 2-way live chat, and automatic payout tracking.
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 mb-auto">
+                  {(DISPLAY_TAGS[featuredProject.slug] ?? featuredProject.tech.slice(0, 4)).map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-[2px] font-mono text-[9.5px] uppercase tracking-wider text-gray-500"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="pt-3.5 mt-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">
+                  <Link
+                    href={`/projects/${featuredProject.slug}`}
+                    onMouseEnter={() => playTick()}
+                    onClick={() => playPress()}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-wider text-[#FAF6EE] hover:opacity-90 transition-opacity"
+                  >
+                    case study
+                    <ArrowRight size={11} aria-hidden="true" />
+                  </Link>
+
+                  <div className="flex items-center gap-3.5 font-mono text-[10.5px] uppercase tracking-wider text-gray-500">
+                    {featuredProject.liveUrl && (
+                      <a
+                        href={featuredProject.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onMouseEnter={() => playTick()}
+                        onClick={() => playPress()}
+                        className="inline-flex items-center gap-0.5 hover:text-ink"
+                      >
+                        live
+                        <ArrowUpRight size={11} aria-hidden="true" />
+                      </a>
+                    )}
+                    {featuredProject.videoUrl && (
+                      <a
+                        href={featuredProject.videoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onMouseEnter={() => playTick()}
+                        onClick={() => playPress()}
+                        className="inline-flex items-center gap-1 hover:text-ink"
+                      >
+                        <Play size={10} aria-hidden="true" />
+                        60s demo
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        )}
+
+        <div className="mb-2 flex items-center justify-between gap-4">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-gray-400">
+            more shipped work
+          </p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-gray-400">
+            click side cards or arrows
+          </p>
         </div>
       </div>
 
       {/* 3D Fanned Spotlight Card Deck (bryllim.com signature) */}
       <div className="deck-stage">
-        <div className="relative mx-auto h-[404px] sm:h-[422px] max-w-3xl">
-          {PROJECTS.map((project, idx) => {
+        <div className="relative mx-auto h-[416px] sm:h-[436px] max-w-3xl">
+          {deckProjects.map((project, idx) => {
             const diff = ((idx - active) % count + count) % count;
             const role =
-              diff === 0 ? "is-center" : diff === 1 ? "is-right" : "is-left";
+              diff === 0
+                ? "is-center"
+                : diff === 1
+                  ? "is-right"
+                  : diff === count - 1
+                    ? "is-left"
+                    : "is-back";
             const isCenter = diff === 0;
             const tags = DISPLAY_TAGS[project.slug] ?? project.tech.slice(0, 3);
 
@@ -70,13 +210,14 @@ export default function Projects() {
               <article
                 key={project.slug}
                 onClick={() => {
-                  if (!isCenter) goTo(idx);
+                  if (!isCenter && role !== "is-back") goTo(idx);
                 }}
                 onMouseEnter={() => {
-                  if (!isCenter) playTick();
+                  if (!isCenter && role !== "is-back") playTick();
                 }}
                 aria-current={isCenter ? "true" : undefined}
-                className={`deck-card ${role} p-4 sm:p-5 flex flex-col h-[396px] sm:h-[414px]`}
+                aria-hidden={role === "is-back" ? "true" : undefined}
+                className={`deck-card ${role} p-4 sm:p-5 flex flex-col h-[408px] sm:h-[428px]`}
               >
                 {/* Top badge */}
                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -88,7 +229,7 @@ export default function Projects() {
                     }`}
                   >
                     {project.award && <Award size={10} aria-hidden="true" />}
-                    {BADGE_LABELS[project.slug] ?? "SHIPPED"}
+                    {project.badge ?? BADGE_LABELS[project.slug] ?? "SHIPPED"}
                   </span>
                 </div>
 
@@ -112,7 +253,7 @@ export default function Projects() {
                     {project.title}
                   </h3>
                 </div>
-                <p className="text-[13px] leading-snug text-gray-500 line-clamp-2 mb-3">
+                <p className="text-[13px] leading-snug text-gray-500 line-clamp-2 mb-3 shrink-0">
                   {project.tagline}
                 </p>
 
@@ -183,7 +324,7 @@ export default function Projects() {
           </button>
 
           <div className="flex items-center gap-2">
-            {PROJECTS.map((p, idx) => (
+            {deckProjects.map((p, idx) => (
               <button
                 key={p.slug}
                 type="button"
@@ -230,6 +371,11 @@ export default function Projects() {
                 <span className="text-[14.5px] font-semibold text-ink shrink-0">
                   {project.title}
                 </span>
+                {project.featured && (
+                  <span className="rounded-full bg-ink px-2 py-[1px] font-mono text-[8.5px] uppercase tracking-wider text-bg shrink-0">
+                    featured
+                  </span>
+                )}
                 <span className="hidden sm:inline text-[13px] text-gray-500 truncate">
                   {project.tagline}
                 </span>

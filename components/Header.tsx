@@ -14,12 +14,13 @@ import {
 import { ThemeToggle } from "./ThemeToggle";
 import { AskModal } from "./AskModal";
 import { TypingTestModal } from "./TypingTestModal";
+import { PROJECTS } from "@/lib/projects";
 import { publicPath } from "@/lib/site-path";
 import { playPress, playTick } from "@/lib/sound";
 
 const NAV_LINKS = [
   { label: "Home", href: "#hero", id: "hero" },
-  { label: "Projects", href: "#projects", id: "projects", count: 3 },
+  { label: "Projects", href: "#projects", id: "projects", count: PROJECTS.length },
   { label: "SEO & GEO", href: "#seo", id: "seo" },
   { label: "Experience", href: "#experience", id: "experience", count: 3 },
   { label: "Stack", href: "#stack", id: "stack" },

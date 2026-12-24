@@ -7,12 +7,130 @@ type ProjectLogoProps = {
 };
 
 /**
- * Custom vector app logos for PILA, Pisoblox, and linkd.design.
+ * Custom vector app logos for StockRelay, SWALTS, PILA, Pisoblox, and linkd.design.
  * Uses React's useId() so SVG gradient IDs stay unique when rendered
  * in multiple places on the same page.
  */
 export function ProjectLogo({ slug, size = 26, className = "" }: ProjectLogoProps) {
   const uid = useId().replace(/:/g, "");
+
+  if (slug === "stockrelay") {
+    const srBgId = `sr-bg-${uid}`;
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 64 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className={`shrink-0 ${className}`}
+      >
+        <defs>
+          <linearGradient id={srBgId} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#3F22B8" />
+            <stop offset="100%" stopColor="#141029" />
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="15" fill={`url(#${srBgId})`} />
+        <rect
+          x="1"
+          y="1"
+          width="62"
+          height="62"
+          rx="14"
+          stroke="#C6F432"
+          strokeOpacity="0.35"
+          strokeWidth="2"
+        />
+        {/* Isometric supply crate */}
+        <polygon
+          points="32,14 48,22.5 32,31 16,22.5"
+          fill="#C6F432"
+          stroke="#0D0A22"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        <polygon
+          points="16,22.5 32,31 32,49 16,40.5"
+          fill="#22146E"
+          stroke="#0D0A22"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        <polygon
+          points="48,22.5 32,31 32,49 48,40.5"
+          fill="#18C8E6"
+          stroke="#0D0A22"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        {/* Relay lightning bolt */}
+        <path
+          d="M37 8 L23 31 L31.5 31 L26 54 L44 27 L34.5 27 Z"
+          fill="#FFD21F"
+          stroke="#0D0A22"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  if (slug === "swalts") {
+    const swBgId = `sw-bg-${uid}`;
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 64 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className={`shrink-0 ${className}`}
+      >
+        <defs>
+          <linearGradient id={swBgId} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#165B33" />
+            <stop offset="100%" stopColor="#092917" />
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="15" fill={`url(#${swBgId})`} />
+        <rect
+          x="2"
+          y="2"
+          width="60"
+          height="60"
+          rx="13"
+          stroke="#FFE103"
+          strokeWidth="2.5"
+        />
+        <text
+          x="52"
+          y="18"
+          textAnchor="end"
+          fontFamily="ui-monospace, monospace"
+          fontWeight="700"
+          fontSize="11"
+          fill="#FFE103"
+        >
+          16
+        </text>
+        <text
+          x="32"
+          y="44"
+          textAnchor="middle"
+          fontFamily="system-ui, sans-serif"
+          fontWeight="800"
+          fontSize="24"
+          letterSpacing="-1"
+          fill="#FFFFFF"
+        >
+          SW
+        </text>
+      </svg>
+    );
+  }
 
   if (slug === "pila") {
     const gradId = `pila-bg-${uid}`;

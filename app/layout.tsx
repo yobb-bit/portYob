@@ -45,7 +45,7 @@ const ogImageUrl = `${siteUrl}/portrait.jpg`;
 export const metadata: Metadata = {
   title: "John Kent Blancaflor — Full-Stack Developer, SEO & Operations",
   description:
-    "Portfolio of John Kent Blancaflor — BSIT student in the Philippines building Next.js web apps (PILA, Pisoblox, linkd.design), engineering SEO & AI search visibility (AEO/GEO), and running live digital operations.",
+    "Portfolio of John Kent Blancaflor — BSIT student in the Philippines building StockRelay, SWALTS (SUNBOLT), PILA, Pisoblox, and linkd.design, engineering SEO & AI search visibility (AEO/GEO), and running live digital operations.",
   metadataBase: new URL(`${siteUrl}/`),
   alternates: {
     canonical: `${siteUrl}/`,

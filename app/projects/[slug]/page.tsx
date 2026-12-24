@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Award } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Award, Play, Sparkles } from "lucide-react";
 import ImageGallery from "@/components/ImageGallery";
 import { ProjectLogo } from "@/components/ProjectLogo";
 import { PROJECTS } from "@/lib/projects";
@@ -88,14 +88,22 @@ export default async function ProjectDetailPage({
           <div className="flex items-center gap-4 mb-4">
             <ProjectLogo slug={project.slug} size={48} />
             <div>
-              <h1
-                id="project-title"
-                className="font-pixel text-2xl sm:text-3xl leading-none text-ink"
-              >
-                {project.title}
-              </h1>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1
+                  id="project-title"
+                  className="font-pixel text-2xl sm:text-3xl leading-none text-ink"
+                >
+                  {project.title}
+                </h1>
+                {project.featured && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-ink px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-bg">
+                    <Sparkles size={10} aria-hidden="true" />
+                    featured
+                  </span>
+                )}
+              </div>
               <p className="font-mono text-[10.5px] uppercase tracking-wider text-gray-400 mt-1.5">
-                case study
+                case study{project.teamSize ? ` · ${project.teamSize}` : ""}
               </p>
             </div>
           </div>
@@ -126,24 +134,43 @@ export default async function ProjectDetailPage({
           )}
 
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-[13px] font-medium text-bg hover:opacity-85"
-            >
-              View Live
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2 text-[13px] font-medium text-ink hover:border-gray-400"
-            >
-              View Source
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-[13px] font-medium text-bg hover:opacity-85"
+              >
+                View Live
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            )}
+            {project.videoUrl && (
+              <a
+                href={project.videoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2 text-[13px] font-medium text-ink hover:border-gray-400"
+              >
+                <Play size={12} aria-hidden="true" />
+                Watch 60s Demo
+              </a>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-[13px] font-medium ${
+                  project.liveUrl
+                    ? "border border-gray-200 bg-gray-50 text-ink hover:border-gray-400"
+                    : "bg-ink text-bg hover:opacity-85"
+                }`}
+              >
+                View Source
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            )}
           </div>
         </header>
 

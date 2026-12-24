@@ -88,7 +88,7 @@ Sitemap: https://yobb-bit.github.io/portYob/sitemap.xml`,
 
 ## Core Pages
 - Home & Portfolio: /portYob/
-- Case Studies: PILA, Pisoblox, linkd.design
+- Case Studies: StockRelay (Featured), SWALTS, PILA, Pisoblox, linkd.design
 
 ## Services
 - Keyword Clustering & Pillar/Cluster Site Architecture
