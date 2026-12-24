@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Award, Play, Sparkles } from "lucide-react";
 import ImageGallery from "@/components/ImageGallery";
 import { ProjectLogo } from "@/components/ProjectLogo";
+import StockRelayLaunchReel from "@/components/StockRelayLaunchReel";
 import { PROJECTS } from "@/lib/projects";
 import { publicPath } from "@/lib/site-path";
 
@@ -175,6 +176,23 @@ export default async function ProjectDetailPage({
         </header>
 
         <div className="space-y-10 border-t border-gray-200 pt-8">
+          {project.slug === "stockrelay" && (
+            <section aria-labelledby="reel-heading">
+              <div className="flex items-baseline justify-between gap-4 mb-3">
+                <h2
+                  id="reel-heading"
+                  className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500"
+                >
+                  product launch reel
+                </h2>
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-gray-400">
+                  interactive · 8 scenes
+                </span>
+              </div>
+              <StockRelayLaunchReel />
+            </section>
+          )}
+
           <section>
             <h2 className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500 mb-3">
               what is this for?
