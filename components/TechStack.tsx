@@ -14,16 +14,8 @@ type TechGroup = {
   items: TechItem[];
 };
 
-function DotMonogram({ text }: { text: string }) {
-  return (
-    <span className="font-pixel font-extrabold text-[19px] leading-none tracking-tight text-ink select-none">
-      {text}
-    </span>
-  );
-}
-
 const COLUMNS: TechGroup[][] = [
-  // Column 1: Languages + Frontend
+  // Column 1: Languages (6) + Frontend (5)
   [
     {
       label: "Languages",
@@ -51,6 +43,15 @@ const COLUMNS: TechGroup[][] = [
           ),
         },
         {
+          name: "Python",
+          icon: (
+            <svg viewBox="0 0 36 36" className="w-9 h-9" fill="currentColor" aria-hidden="true">
+              <path d="M17.8 4C11.4 4 11.8 6.8 11.8 6.8v2.9h6.2v.9H9.3S5 10.1 5 16.7c0 6.6 3.7 6.4 3.7 6.4h2.2v-3.1s-.1-3.7 3.7-3.7h6.3s3.5.1 3.5-3.4V7.2S25 4 17.8 4zm-3.4 2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z" />
+              <path d="M18.2 32c6.4 0 6-2.8 6-2.8v-2.9H18v-.9h8.7s4.3.5 4.3-6.1c0-6.6-3.7-6.4-3.7-6.4h-2.2V16s.1 3.7-3.7 3.7h-6.3s-3.5-.1-3.5 3.4v5.7S11 32 18.2 32zm3.4-2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z" />
+            </svg>
+          ),
+        },
+        {
           name: "Java",
           icon: (
             <svg viewBox="0 0 36 36" className="w-9 h-9" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -59,6 +60,18 @@ const COLUMNS: TechGroup[][] = [
               <path d="M8 15h16v7a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-7z" fill="currentColor" fillOpacity="0.12" />
               <path d="M24 17h3a2.5 2.5 0 0 1 0 5h-3" />
               <path d="M7 31h19" />
+            </svg>
+          ),
+        },
+        {
+          name: "Rust",
+          icon: (
+            <svg viewBox="0 0 36 36" className="w-9 h-9" fill="currentColor" aria-hidden="true">
+              <circle cx="18" cy="18" r="12.5" fill="none" stroke="currentColor" strokeWidth="3.2" strokeDasharray="3.2 2.4" />
+              <circle cx="18" cy="18" r="10.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+              <text x="18" y="23.5" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="900" fontSize="15.5" fill="currentColor">
+                R
+              </text>
             </svg>
           ),
         },
@@ -73,33 +86,6 @@ const COLUMNS: TechGroup[][] = [
               </text>
             </svg>
           ),
-        },
-        {
-          name: "Python",
-          level: "learning",
-          icon: (
-            <svg viewBox="0 0 36 36" className="w-9 h-9" fill="currentColor" aria-hidden="true">
-              <path d="M17.8 4C11.4 4 11.8 6.8 11.8 6.8v2.9h6.2v.9H9.3S5 10.1 5 16.7c0 6.6 3.7 6.4 3.7 6.4h2.2v-3.1s-.1-3.7 3.7-3.7h6.3s3.5.1 3.5-3.4V7.2S25 4 17.8 4zm-3.4 2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z" />
-              <path d="M18.2 32c6.4 0 6-2.8 6-2.8v-2.9H18v-.9h8.7s4.3.5 4.3-6.1c0-6.6-3.7-6.4-3.7-6.4h-2.2V16s.1 3.7-3.7 3.7h-6.3s-3.5-.1-3.5 3.4v5.7S11 32 18.2 32zm3.4-2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z" />
-            </svg>
-          ),
-        },
-        {
-          name: "Rust",
-          icon: (
-            <svg viewBox="0 0 36 36" className="w-9 h-9" fill="currentColor" aria-hidden="true">
-              {/* Rust gear ring + bold serif R */}
-              <circle cx="18" cy="18" r="12.5" fill="none" stroke="currentColor" strokeWidth="3.2" strokeDasharray="3.2 2.4" />
-              <circle cx="18" cy="18" r="10.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-              <text x="18" y="23.5" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="900" fontSize="15.5" fill="currentColor">
-                R
-              </text>
-            </svg>
-          ),
-        },
-        {
-          name: "SQL",
-          icon: <DotMonogram text="SQL" />,
         },
       ],
     },
@@ -156,7 +142,7 @@ const COLUMNS: TechGroup[][] = [
     },
   ],
 
-  // Column 2: Backend + Databases
+  // Column 2: Backend (5) + Databases (4)
   [
     {
       label: "Backend",
@@ -187,7 +173,6 @@ const COLUMNS: TechGroup[][] = [
           name: "Laravel",
           icon: (
             <svg viewBox="0 0 36 36" className="w-9 h-9" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-              {/* Crisp isometric Laravel cube ribbon */}
               <path d="M5 10l6-3.2L17 10v13.2l6 3.3V19l6-3.2 4 2.2v6.6L23 30.2 5 20.4V10z" />
               <path d="M5 10l6 3.2 6-3.2" />
               <path d="M11 13.2V23.6" />
@@ -199,7 +184,14 @@ const COLUMNS: TechGroup[][] = [
         },
         {
           name: "REST APIs",
-          icon: <DotMonogram text="{ }" />,
+          icon: (
+            <svg viewBox="0 0 36 36" className="w-9 h-9" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M13 8c-2.5 0-3.5 1.3-3.5 3.5v3c0 1.8-1 3.5-3 3.5 2 0 3 1.7 3 3.5v3c0 2.2 1 3.5 3.5 3.5" />
+              <path d="M23 8c2.5 0 3.5 1.3 3.5 3.5v3c0 1.8 1 3.5 3 3.5-2 0-3 1.7-3 3.5v3c0 2.2-1 3.5-3.5 3.5" />
+              <circle cx="15" cy="18" r="1.4" fill="currentColor" stroke="none" />
+              <circle cx="21" cy="18" r="1.4" fill="currentColor" stroke="none" />
+            </svg>
+          ),
         },
         {
           name: "FastAPI",
@@ -245,28 +237,22 @@ const COLUMNS: TechGroup[][] = [
             </svg>
           ),
         },
-      ],
-    },
-    {
-      label: "SEO & AI Search",
-      items: [
         {
-          name: "Technical SEO",
-          icon: <DotMonogram text="SEO" />,
-        },
-        {
-          name: "AEO / GEO",
-          icon: <DotMonogram text="GEO" />,
-        },
-        {
-          name: "JSON-LD",
-          icon: <DotMonogram text="LD+" />,
+          name: "SQL",
+          icon: (
+            <svg viewBox="0 0 36 36" className="w-9 h-9" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="5" y="6" width="26" height="24" rx="3" />
+              <path d="M5 13h26" />
+              <path d="M5 21h26" />
+              <path d="M14 13v17" />
+            </svg>
+          ),
         },
       ],
     },
   ],
 
-  // Column 3: Deploy & Tools + Networking
+  // Column 3: Deploy & Tools (6) + Networking & IT (3)
   [
     {
       label: "Deploy & Tools",
@@ -297,7 +283,11 @@ const COLUMNS: TechGroup[][] = [
         },
         {
           name: "VS Code",
-          icon: <DotMonogram text="VS" />,
+          icon: (
+            <svg viewBox="0 0 36 36" className="w-9 h-9" fill="currentColor" aria-hidden="true">
+              <path d="M26.8 4.4L14.2 15.8 7.8 11 4.5 12.6v10.8L7.8 25l6.4-4.8 12.6 11.4 4.7-2.2V6.6l-4.7-2.2zm-1.1 8v11.2L18 18l7.7-5.6z" />
+            </svg>
+          ),
         },
         {
           name: "macOS",
@@ -336,7 +326,14 @@ const COLUMNS: TechGroup[][] = [
         },
         {
           name: "CCNA Basics",
-          icon: <DotMonogram text="NET" />,
+          icon: (
+            <svg viewBox="0 0 36 36" className="w-9 h-9" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="18" cy="8" r="3.5" />
+              <circle cx="8" cy="27" r="3.5" />
+              <circle cx="28" cy="27" r="3.5" />
+              <path d="M16 11.2L9.8 23.8M20 11.2l6.2 12.6M11.5 27h13" />
+            </svg>
+          ),
         },
         {
           name: "Troubleshooting",
@@ -369,7 +366,7 @@ export default function TechStack() {
           </h2>
         </div>
 
-        {/* 3-Column Monochrome Icon Gallery (inspired by nieladrian.vercel.app/about) */}
+        {/* 3-Column Monochrome Icon Gallery */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-10">
           {COLUMNS.map((col, cIdx) => (
             <div key={cIdx} className="space-y-9">

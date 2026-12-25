@@ -24,6 +24,7 @@ const NAV_LINKS = [
   { label: "SEO & GEO", href: "#seo", id: "seo" },
   { label: "Experience", href: "#experience", id: "experience", count: 3 },
   { label: "Stack", href: "#stack", id: "stack" },
+  { label: "Skills", href: "#skills", id: "skills" },
   { label: "Certificates", href: "#certificates", id: "certificates", count: 1 },
   { label: "About", href: "#about", id: "about" },
   { label: "Contact", href: "#contact", id: "contact" },

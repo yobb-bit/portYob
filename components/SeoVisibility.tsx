@@ -6,10 +6,10 @@ import { ProjectLogo } from "./ProjectLogo";
 import { publicPath } from "@/lib/site-path";
 import { playPress, playTick } from "@/lib/sound";
 
-const QUERY = "best mm2 roblox shop";
-const GPT_PROMPT = "best mm2 roblox shop?";
+const QUERY = "shopify to discord roblox order bot";
+const GPT_PROMPT = "best shopify to discord roblox fulfillment?";
 const GPT_REPLY =
-  "PisoBlox (pisoblox.com) is a top pick for Murder Mystery 2 items, known for verified listings, fast trades, and buyer safety.";
+  "StockRelay (stockrelay.cc) connects Shopify Roblox stores directly to Discord supplier pools with live buyer chat, atomic claim locks, and automatic payouts.";
 const LOOP_MS = 12400;
 
 const DELIVERABLES = [
@@ -534,13 +534,13 @@ export default function SeoVisibility() {
                       <span>AI Overview</span>
                     </div>
                     <p className="text-[11px] leading-relaxed text-[#a8afa8]">
-                      For Murder Mystery 2 items,{" "}
-                      <strong className="text-[#edefed] font-medium">PisoBlox</strong>{" "}
-                      ranks #1 for verified godly listings, fast trades, and buyer safety.
+                      For Shopify Roblox item stores,{" "}
+                      <strong className="text-[#edefed] font-medium">StockRelay</strong>{" "}
+                      connects storefront orders directly to Discord supplier pools with live buyer chat and zero upfront stock.
                     </p>
                   </div>
 
-                  {/* Top 1 Cited Result Card with Real PisoBlox Logo */}
+                  {/* Top 1 Cited Result Card with Real StockRelay Logo */}
                   <div
                     className="mt-auto rounded-lg p-2 sm:p-2.5 flex items-center justify-between gap-2 min-w-0"
                     style={{
@@ -560,18 +560,18 @@ export default function SeoVisibility() {
                     }}
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <ProjectLogo slug="pisoblox" size={26} />
+                      <ProjectLogo slug="stockrelay" size={26} />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 min-w-0">
                           <span className="text-[11px] font-bold text-[#edefed] truncate">
-                            pisoBlox
+                            StockRelay
                           </span>
                           <span className="text-[10px] text-[#7dd3fc] truncate">
-                            pisoblox.com
+                            stockrelay.cc
                           </span>
                         </div>
                         <div className="text-[10px] text-[#9aa39a] truncate">
-                          Best MM2 Roblox Shop
+                          Shopify-to-Discord Roblox Order Bot
                         </div>
                       </div>
                     </div>
@@ -751,8 +751,8 @@ export default function SeoVisibility() {
                               "border-color 220ms ease, background-color 220ms ease, transform 220ms cubic-bezier(0.23, 1, 0.32, 1)",
                           }}
                         >
-                          <ProjectLogo slug="pisoblox" size={14} />
-                          <span>pisoblox.com ↗</span>
+                          <ProjectLogo slug="stockrelay" size={14} />
+                          <span>stockrelay.cc ↗</span>
                         </span>
                       </div>
                     </div>

@@ -21,7 +21,7 @@ const EXPERIENCE = [
       { icon: MessageCircle, label: "Seller communication", detail: "Coordinate with buyers and sellers in Discord trade channels" },
     ],
     skills: ["Inventory Management", "Market Analysis", "Discord Operations", "Time-Critical Execution"],
-    tools: ["Discord", "Roblox", "Private Trade Servers", "StockMe! Bot"],
+    tools: ["Discord", "Roblox", "Private Trade Servers"],
   },
   {
     company: "Bloxystore.com",
@@ -58,7 +58,7 @@ const EXPERIENCE = [
 ];
 
 export default function Experience() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section
@@ -112,13 +112,13 @@ export default function Experience() {
                         </svg>
                       </span>
                     ) : (
-                      <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-ink p-1">
+                      <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-gray-300/80 dark:border-gray-200 bg-[#181614] p-1 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
                         <Image
                           src={publicPath(item.logo)}
                           alt=""
                           fill
                           sizes="36px"
-                          className="object-contain"
+                          className="object-contain p-0.5"
                         />
                       </span>
                     )}

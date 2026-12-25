@@ -25,7 +25,6 @@ const SKILL_GROUPS: SkillGroup[] = [
         caption: "Helpdesk, Discord & SLA resolution",
         icon: (
           <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            {/* Perforated support ticket with resolution check */}
             <path d="M5 11a2 2 0 0 1 2-2h22a2 2 0 0 1 2 2v4a3 3 0 0 0 0 6v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-4a3 3 0 0 0 0-6v-4z" />
             <path d="M13 9v18" strokeDasharray="2.5 3" />
             <path d="M18 18.5l2.5 2.5 5-5.5" />
@@ -45,32 +44,8 @@ const SKILL_GROUPS: SkillGroup[] = [
         ),
       },
       {
-        title: "E-Commerce Operations",
-        caption: "Shopify orders & store workflows",
-        icon: (
-          <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M6 14l2.5-7h19L30 14" />
-            <path d="M6 14a4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0" />
-            <path d="M8 18v11h20V18" />
-            <path d="M15 29v-6h6v6" />
-          </svg>
-        ),
-      },
-      {
-        title: "Live Customer Care",
-        caption: "Responsive inbox & buyer guidance",
-        icon: (
-          <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M7 18a11 11 0 0 1 22 0" />
-            <rect x="5" y="18" width="5" height="8" rx="2" />
-            <rect x="26" y="18" width="5" height="8" rx="2" />
-            <path d="M28 26v1a4 4 0 0 1-4 4h-4" />
-          </svg>
-        ),
-      },
-      {
-        title: "Inventory & Restocking",
-        caption: "Demand tracking & stock priority",
+        title: "Inventory & E-Commerce Ops",
+        caption: "Shopify orders, restocking & demand triage",
         icon: (
           <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="6" y="20" width="6" height="10" rx="1.5" />
@@ -80,22 +55,11 @@ const SKILL_GROUPS: SkillGroup[] = [
           </svg>
         ),
       },
-      {
-        title: "Issue Triage & VA",
-        caption: "Troubleshooting & online ops",
-        icon: (
-          <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="18" cy="18" r="11" />
-            <path d="M18 11v7l4.5 3" />
-            <path d="M12 5h12" />
-          </svg>
-        ),
-      },
     ],
   },
   {
-    label: "IT, Technical & SEO",
-    note: "Search visibility, backend APIs, databases & networking",
+    label: "Search & AI Visibility",
+    note: "Engineering sites to rank on Google & get cited by AI search",
     items: [
       {
         title: "Technical SEO & GEO",
@@ -109,8 +73,8 @@ const SKILL_GROUPS: SkillGroup[] = [
         ),
       },
       {
-        title: "Keyword Architecture",
-        caption: "Pillar/cluster SERP & X-vs-Y pages",
+        title: "Keyword & X-vs-Y Architecture",
+        caption: "Pillar/cluster SERP & comparison pages",
         icon: (
           <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <circle cx="18" cy="8" r="3" />
@@ -129,41 +93,6 @@ const SKILL_GROUPS: SkillGroup[] = [
             <path d="M12 11l-6 7 6 7" />
             <path d="M24 11l6 7-6 7" />
             <path d="M20 8l-4 20" />
-          </svg>
-        ),
-      },
-      {
-        title: "Backend & REST APIs",
-        caption: "Node.js, Express & integrations",
-        icon: (
-          <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="6" y="7" width="24" height="8" rx="2" />
-            <rect x="6" y="21" width="24" height="8" rx="2" />
-            <circle cx="11" cy="11" r="1" fill="currentColor" />
-            <circle cx="11" cy="25" r="1" fill="currentColor" />
-            <path d="M18 15v6" />
-          </svg>
-        ),
-      },
-      {
-        title: "Database Management",
-        caption: "PostgreSQL, MySQL & Supabase",
-        icon: (
-          <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <ellipse cx="18" cy="9" rx="10" ry="4" />
-            <path d="M8 9v18c0 2.2 4.5 4 10 4s10-1.8 10-4V9" />
-            <path d="M8 18c0 2.2 4.5 4 10 4s10-1.8 10-4" />
-          </svg>
-        ),
-      },
-      {
-        title: "Computer Networking",
-        caption: "CCNA basics & diagnostics",
-        icon: (
-          <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="18" cy="18" r="11" />
-            <path d="M7 18h22" />
-            <ellipse cx="18" cy="18" rx="5.5" ry="11" />
           </svg>
         ),
       },
@@ -188,7 +117,7 @@ export default function Skills() {
           </h2>
         </div>
 
-        <div className="space-y-10">
+        <div className="space-y-9">
           {SKILL_GROUPS.map((group) => (
             <div key={group.label}>
               <div className="mb-4 pb-2.5 border-b border-gray-200 flex flex-wrap items-baseline justify-between gap-2">
@@ -205,7 +134,6 @@ export default function Skills() {
                     onMouseEnter={() => playTick()}
                     className="group flex items-start gap-3.5 rounded-xl border border-gray-200 bg-gray-50/75 p-3.5 transition-all duration-200 hover:border-accent/50 hover:bg-gray-50 hover:-translate-y-0.5 cursor-default"
                   >
-                    {/* Tactile Monochrome Emblem Badge */}
                     <div className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-gray-200 bg-bg text-ink shadow-[0_1px_2px_rgba(22,19,15,0.06)] transition-colors duration-200 group-hover:border-accent/50 group-hover:text-accent">
                       <span
                         aria-hidden="true"

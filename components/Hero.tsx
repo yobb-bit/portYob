@@ -6,11 +6,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Code2,
-  Database,
-  Globe,
-  PackageCheck,
   Search,
-  Trophy,
 } from "lucide-react";
 import { PROJECTS } from "@/lib/projects";
 import { publicPath } from "@/lib/site-path";
@@ -63,7 +59,11 @@ const STACK_TILES: { id: "next" | "react" | "ts" | "supabase"; label: string; ro
 
 export default function Hero() {
   return (
-    <section id="hero" aria-labelledby="hero-title" className="pt-10 sm:pt-14 pb-8">
+    <section
+      id="hero"
+      aria-labelledby="hero-title"
+      className="scroll-mt-16 lg:scroll-mt-0 pt-10 sm:pt-14 pb-8"
+    >
       <div className="mx-auto max-w-4xl px-6 sm:px-12">
         {/* Top Editorial Split: Bold Dot-Matrix Name + Statement (left) & Polaroid Portrait (right) */}
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_13.5rem] gap-8 sm:gap-10 items-start pb-8">
@@ -85,11 +85,7 @@ export default function Hero() {
               3rd-year BSIT student building{" "}
               <span className="intro-tag" onMouseEnter={() => playTick()}>
                 <Code2 size={13} strokeWidth={1.9} aria-hidden="true" />
-                full-stack
-              </span>{" "}
-              <span className="intro-tag" onMouseEnter={() => playTick()}>
-                <Globe size={13} strokeWidth={1.9} aria-hidden="true" />
-                web apps
+                full-stack web apps
               </span>{" "}
               with{" "}
               <span
@@ -107,13 +103,8 @@ export default function Hero() {
                     <StackBrandIcon id={tile.id} />
                   </span>
                 ))}
-              </span>{" "}
-              and running{" "}
-              <span className="intro-tag" onMouseEnter={() => playTick()}>
-                <PackageCheck size={13} strokeWidth={1.9} aria-hidden="true" />
-                live ops
-              </span>{" "}
-              at <span className="font-medium text-ink">BloxSupply</span> — plus{" "}
+              </span>, running <span className="font-medium text-ink">live digital ops</span> at{" "}
+              <span className="font-medium text-ink">BloxSupply</span>, and engineering{" "}
               <a
                 href="#seo"
                 className="intro-tag hover:opacity-80"
@@ -122,12 +113,7 @@ export default function Hero() {
               >
                 <Search size={13} strokeWidth={1.9} aria-hidden="true" />
                 SEO &amp; AI search
-              </a>{" "}
-              &amp;{" "}
-              <span className="intro-tag" onMouseEnter={() => playTick()}>
-                <Database size={13} strokeWidth={1.9} aria-hidden="true" />
-                IT &amp; APIs
-              </span>
+              </a>
               .
             </p>
 
@@ -234,9 +220,7 @@ export default function Hero() {
             onClick={() => playPress()}
             className="group flex flex-col sm:flex-row items-start sm:items-center gap-2.5 pl-3 sm:pl-5 hover:opacity-80"
           >
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-gray-200 bg-gray-50 text-ink">
-              <Trophy size={14} strokeWidth={1.8} aria-hidden="true" />
-            </span>
+            <ProjectLogo slug="pila" size={28} />
             <div className="min-w-0">
               <p className="text-[13.5px] font-semibold text-ink leading-tight truncate">
                 PILA PWA
