@@ -277,7 +277,7 @@ export const PROJECTS: Project[] = [
     slug: "pisoblox",
     title: "Pisoblox",
     tagline: "Roblox items, accounts, and robux marketplace with Filipino-language UI.",
-    cover: "/projects/pisoblox-cover.png",
+    cover: "/projects/pisoblox-cover.jpg",
     purpose:
       "A marketplace platform for Roblox-related items and accounts, designed with a Filipino-first experience.",
     features: [
@@ -336,7 +336,7 @@ export const PROJECTS: Project[] = [
     slug: "linkd-design",
     title: "linkd.design",
     tagline: "Your link, your vibe.",
-    cover: "/projects/linkd-cover.png",
+    cover: "/projects/linkd-cover.jpg",
     purpose:
       "A customizable link-in-bio platform with animated effects, custom cursors, and background music to match your personal vibe.",
     features: [
