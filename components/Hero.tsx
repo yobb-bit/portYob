@@ -78,7 +78,7 @@ export default function Hero() {
             </h1>
 
             <p className="text-[20px] sm:text-[24px] font-semibold leading-[1.3] tracking-[-0.015em] text-ink mb-4 max-w-lg">
-              I build web apps, run live ops, and engineer sites to rank on Google &amp; ChatGPT.
+              I run end-to-end e-commerce ops, ship full-stack web apps, and rank sites on Google &amp; ChatGPT.
             </p>
 
             <p className="intro-copy text-[15.5px] text-gray-600 max-w-xl mb-6">
