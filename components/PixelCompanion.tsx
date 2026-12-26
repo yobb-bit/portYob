@@ -364,14 +364,14 @@ export default function PixelCompanion() {
     };
   }, [reducedMotion, dismissed]);
 
-  // Continuous 60fps chill stroll along bottom-right edge (relaxed pace, never freezes)
+  // Continuous 60fps natural stroll along bottom-right edge (confident pace, never freezes)
   useEffect(() => {
     if (reducedMotion || dismissed) return;
     let raf = 0;
     let last: number | null = null;
     const minX = -240;
     const maxX = 0;
-    const speedPxPerSec = 17;
+    const speedPxPerSec = 27;
 
     const tick = (now: number) => {
       if (last !== null) {
@@ -395,7 +395,7 @@ export default function PixelCompanion() {
     raf = requestAnimationFrame(tick);
     const frameTimer = window.setInterval(() => {
       setWalkFrame((f) => (f === 0 ? 1 : 0));
-    }, 360);
+    }, 260);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -591,8 +591,8 @@ export function WaltSidebarAcrobat() {
       return { wallX, dividerY, ctaY, ctaX, ctaMinX, ctaMaxX, brandY };
     };
 
-    // Chill 34-second continuous parkour cycle (unhurried, zero DEA chase!)
-    const CYCLE_MS = 34000;
+    // Natural 23.5-second parkour cycle (readable climbs/walks + crisp gravity jumps)
+    const CYCLE_MS = 23500;
     let raf = 0;
     const startTs = performance.now();
 
@@ -608,41 +608,41 @@ export function WaltSidebarAcrobat() {
       let pose: WaltPose = "climb";
       let facingLeft = false;
 
-      if (t < 6500) {
-        // 1. Chill climb UP the vertical right border wall (divider -> near John Kent header)
-        const p = easeInOut(t / 6500);
+      if (t < 4400) {
+        // 1. Climb UP the vertical right border wall (divider -> near John Kent header)
+        const p = easeInOut(t / 4400);
         x = m.wallX;
         y = lerp(m.dividerY - SPRITE_H, m.brandY - 12, p);
         pose = "climb";
         facingLeft = false;
-      } else if (t < 8400) {
-        // 2. Smooth arc leap off the top wall across to the left side of the divider ledge
-        const p = (t - 6500) / 1900;
+      } else if (t < 5550) {
+        // 2. Crisp gravity leap off the top wall across to the left side of the divider ledge
+        const p = (t - 4400) / 1150;
         const fromX = m.wallX;
         const fromY = m.brandY - 12;
         const toX = 32;
         const toY = m.dividerY - SPRITE_H + 2;
         x = lerp(fromX, toX, p);
-        y = lerp(fromY, toY, p) - 4 * 50 * p * (1 - p);
+        y = lerp(fromY, toY, p) - 4 * 48 * p * (1 - p);
         pose = "jump";
         facingLeft = true;
-      } else if (t < 13600) {
-        // 3. Relaxed stroll across the horizontal divider bar holding his blue baggie
-        const p = (t - 8400) / 5200;
+      } else if (t < 9200) {
+        // 3. Natural stroll across the horizontal divider bar holding his blue baggie
+        const p = (t - 5550) / 3650;
         x = lerp(32, 150, p);
         y = m.dividerY - SPRITE_H + 2;
         pose = "walk";
         facingLeft = false;
-      } else if (t < 19600) {
-        // 4. Drop & HANG lazily by his hands on the horizontal divider bar, swinging feet
-        const p = (t - 13600) / 6000;
+      } else if (t < 13400) {
+        // 4. Drop & HANG by his hands on the horizontal divider bar, swinging feet
+        const p = (t - 9200) / 4200;
         x = 150 - Math.sin(p * Math.PI) * 34;
         y = m.dividerY;
         pose = "hang";
         facingLeft = false;
-      } else if (t < 21500) {
-        // 5. Let go & smooth jump down onto the top of the "Say hello" button
-        const p = (t - 19600) / 1900;
+      } else if (t < 14550) {
+        // 5. Crisp gravity jump down onto the top of the "Say hello" button
+        const p = (t - 13400) / 1150;
         const fromX = 150;
         const fromY = m.dividerY;
         const toX = m.ctaX;
@@ -651,29 +651,29 @@ export function WaltSidebarAcrobat() {
         y = lerp(fromY, toY, p) - 4 * 34 * p * (1 - p);
         pose = "jump";
         facingLeft = toX < fromX;
-      } else if (t < 26500) {
-        // 6. Chill pace back and forth on top of the "Say hello" pill
-        const p = (t - 21500) / 5000;
+      } else if (t < 18200) {
+        // 6. Natural pace back and forth on top of the "Say hello" pill
+        const p = (t - 14550) / 3650;
         const halfSpan = Math.max(10, (m.ctaMaxX - m.ctaMinX) / 2);
         const wave = Math.sin(p * Math.PI * 2);
         x = m.ctaX + wave * halfSpan;
         y = m.ctaY - SPRITE_H + 3;
         pose = "walk";
         facingLeft = Math.cos(p * Math.PI * 2) < 0;
-      } else if (t < 28400) {
-        // 7. Smooth leap from "Say hello" button onto the right vertical sidebar rail
-        const p = (t - 26500) / 1900;
+      } else if (t < 19350) {
+        // 7. Crisp leap from "Say hello" button onto the right vertical sidebar rail
+        const p = (t - 18200) / 1150;
         const fromX = m.ctaX;
         const fromY = m.ctaY - SPRITE_H + 3;
         const toX = m.wallX;
         const toY = m.ctaY - SPRITE_H - 22;
         x = lerp(fromX, toX, p);
-        y = lerp(fromY, toY, p) - 4 * 44 * p * (1 - p);
+        y = lerp(fromY, toY, p) - 4 * 42 * p * (1 - p);
         pose = "jump";
         facingLeft = false;
       } else {
-        // 8. Relaxed climb back UP the right wall from CTA height to the divider
-        const p = easeInOut((t - 28400) / 5600);
+        // 8. Climb back UP the right wall from CTA height to the divider
+        const p = easeInOut((t - 19350) / 4150);
         x = m.wallX;
         y = lerp(m.ctaY - SPRITE_H - 22, m.dividerY - SPRITE_H, p);
         pose = "climb";
@@ -687,7 +687,7 @@ export function WaltSidebarAcrobat() {
     raf = requestAnimationFrame(loop);
     const frameTimer = window.setInterval(() => {
       setFrame((f) => (f === 0 ? 1 : 0));
-    }, 320);
+    }, 230);
 
     return () => {
       cancelAnimationFrame(raf);
