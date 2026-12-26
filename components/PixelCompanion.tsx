@@ -105,6 +105,23 @@ function SaulSprite({ frame, blink }: { frame: 0 | 1; blink: boolean }) {
   );
 }
 
+function BlueZiplockBag({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      {/* Clear top lip + white zip-seal strip */}
+      <rect x={x} y={y} width="4" height="1" fill="#E0F2FE" />
+      <rect x={x + 1} y={y} width="2" height="1" fill="#FFFFFF" />
+      {/* Baggie pouch outline */}
+      <rect x={x} y={y + 1} width="4" height="4" fill="#0284C7" />
+      {/* Bright blue crystal cluster inside */}
+      <rect x={x} y={y + 2} width="4" height="3" fill="#38BDF8" />
+      <rect x={x + 1} y={y + 2} width="2" height="2" fill="#7DD3FC" />
+      <rect x={x + 2} y={y + 1} width="1" height="1" fill="#BAE6FD" />
+      <rect x={x + 1} y={y + 3} width="1" height="1" fill="#E0F2FE" />
+    </g>
+  );
+}
+
 function WaltActionSprite({
   pose,
   frame,
@@ -118,41 +135,44 @@ function WaltActionSprite({
     const sway = frame === 1 ? 1 : -1;
     return (
       <svg
-        width="36"
+        width="40"
         height="48"
-        viewBox="0 0 16 21"
+        viewBox="0 0 18 21"
         shapeRendering="crispEdges"
         aria-hidden="true"
         className="block drop-shadow-[0_3px_4px_rgba(0,0,0,0.4)]"
       >
         {/* Hands gripping the bar at y=0 */}
-        <rect x="3" y="0" width="2" height="2" fill="#F0C49B" />
-        <rect x="11" y="0" width="2" height="2" fill="#F0C49B" />
+        <rect x="4" y="0" width="2" height="2" fill="#F0C49B" />
+        <rect x="12" y="0" width="2" height="2" fill="#F0C49B" />
         {/* Raised sleeves */}
-        <rect x="3" y="2" width="2" height="9" fill="#1F4D36" />
-        <rect x="11" y="2" width="2" height="9" fill="#1F4D36" />
+        <rect x="4" y="2" width="2" height="9" fill="#1F4D36" />
+        <rect x="12" y="2" width="2" height="9" fill="#1F4D36" />
 
         {/* Porkpie hat slightly lowered while hanging */}
-        <rect x="5" y="2" width="6" height="1" fill="#171514" />
-        <rect x="4" y="3" width="8" height="2" fill="#23201E" />
-        <rect x="3" y="5" width="10" height="1" fill="#171514" />
+        <rect x="6" y="2" width="6" height="1" fill="#171514" />
+        <rect x="5" y="3" width="8" height="2" fill="#23201E" />
+        <rect x="4" y="5" width="10" height="1" fill="#171514" />
 
         {/* Face */}
-        <rect x="5" y="6" width="6" height="5" fill="#F0C49B" />
-        <rect x="5" y="7" width="2" height="2" fill="#161412" />
-        <rect x="9" y="7" width="2" height="2" fill="#161412" />
-        <rect x="7" y="7" width="2" height="1" fill="#3A3532" />
-        <rect x="6" y="10" width="4" height="1" fill="#5C3B24" />
+        <rect x="6" y="6" width="6" height="5" fill="#F0C49B" />
+        <rect x="6" y="7" width="2" height="2" fill="#161412" />
+        <rect x="10" y="7" width="2" height="2" fill="#161412" />
+        <rect x="8" y="7" width="2" height="1" fill="#3A3532" />
+        <rect x="7" y="10" width="4" height="1" fill="#5C3B24" />
 
         {/* Torso */}
-        <rect x="4" y="11" width="8" height="5" fill="#1F4D36" />
-        <rect x="7" y="11" width="2" height="4" fill="#F2C94C" />
+        <rect x="5" y="11" width="8" height="5" fill="#1F4D36" />
+        <rect x="8" y="11" width="2" height="4" fill="#F2C94C" />
+
+        {/* Blue ziplock bag clipped at hip while hanging */}
+        <BlueZiplockBag x={13 + (frame === 1 ? 1 : 0)} y={13} />
 
         {/* Dangling swaying legs */}
-        <rect x={4 + sway} y="16" width="3" height="3" fill="#3C3632" />
-        <rect x={9 + sway} y="16" width="3" height="3" fill="#3C3632" />
-        <rect x={4 + sway} y="19" width="3" height="1" fill="#161412" />
-        <rect x={9 + sway} y="19" width="3" height="1" fill="#161412" />
+        <rect x={5 + sway} y="16" width="3" height="3" fill="#3C3632" />
+        <rect x={10 + sway} y="16" width="3" height="3" fill="#3C3632" />
+        <rect x={5 + sway} y="19" width="3" height="1" fill="#161412" />
+        <rect x={10 + sway} y="19" width="3" height="1" fill="#161412" />
       </svg>
     );
   }
@@ -161,39 +181,43 @@ function WaltActionSprite({
     const reachTop = frame === 0;
     return (
       <svg
-        width="36"
+        width="40"
         height="48"
-        viewBox="0 0 16 21"
+        viewBox="0 0 18 21"
         shapeRendering="crispEdges"
         aria-hidden="true"
         className="block drop-shadow-[0_3px_4px_rgba(0,0,0,0.4)]"
       >
         {/* Hat */}
-        <rect x="4" y="1" width="8" height="1" fill="#171514" />
-        <rect x="3" y="2" width="10" height="2" fill="#23201E" />
-        <rect x="2" y="4" width="12" height="1" fill="#171514" />
+        <rect x="6" y="1" width="8" height="1" fill="#171514" />
+        <rect x="5" y="2" width="10" height="2" fill="#23201E" />
+        <rect x="4" y="4" width="12" height="1" fill="#171514" />
 
         {/* Head looking toward the wall */}
-        <rect x="4" y="5" width="8" height="6" fill="#F0C49B" />
-        <rect x="8" y="6" width="3" height="2" fill="#161412" />
-        <rect x="7" y="9" width="4" height="1" fill="#5C3B24" />
-        <rect x="8" y="10" width="3" height="1" fill="#5C3B24" />
+        <rect x="6" y="5" width="8" height="6" fill="#F0C49B" />
+        <rect x="10" y="6" width="3" height="2" fill="#161412" />
+        <rect x="9" y="9" width="4" height="1" fill="#5C3B24" />
+        <rect x="10" y="10" width="3" height="1" fill="#5C3B24" />
 
-        {/* Climbing Arms gripping right wall */}
-        <rect x="12" y={reachTop ? 6 : 10} width="3" height="2" fill="#1F4D36" />
-        <rect x="14" y={reachTop ? 6 : 10} width="2" height="2" fill="#F0C49B" />
-        <rect x="12" y={reachTop ? 13 : 9} width="3" height="2" fill="#143524" />
-        <rect x="14" y={reachTop ? 13 : 9} width="2" height="2" fill="#E3B186" />
+        {/* Climbing Arms gripping right wall (x=18 edge) */}
+        <rect x="14" y={reachTop ? 6 : 10} width="3" height="2" fill="#1F4D36" />
+        <rect x="16" y={reachTop ? 6 : 10} width="2" height="2" fill="#F0C49B" />
+        <rect x="14" y={reachTop ? 13 : 9} width="3" height="2" fill="#143524" />
+        <rect x="16" y={reachTop ? 13 : 9} width="2" height="2" fill="#E3B186" />
+
+        {/* Back hand carrying the blue ziplock bag while climbing */}
+        <rect x="4" y={reachTop ? 12 : 13} width="2" height="2" fill="#F0C49B" />
+        <BlueZiplockBag x={1} y={reachTop ? 13 : 14} />
 
         {/* Jacket */}
-        <rect x="4" y="11" width="8" height="6" fill="#1F4D36" />
-        <rect x="9" y="11" width="2" height="4" fill="#F2C94C" />
+        <rect x="6" y="11" width="8" height="6" fill="#1F4D36" />
+        <rect x="11" y="11" width="2" height="4" fill="#F2C94C" />
 
         {/* Stepping Legs */}
-        <rect x="5" y={reachTop ? 17 : 15} width="3" height="3" fill="#3C3632" />
-        <rect x="9" y={reachTop ? 15 : 17} width="3" height="3" fill="#2A2623" />
-        <rect x="5" y={reachTop ? 20 : 18} width="4" height="1" fill="#161412" />
-        <rect x="9" y={reachTop ? 18 : 20} width="4" height="1" fill="#161412" />
+        <rect x="7" y={reachTop ? 17 : 15} width="3" height="3" fill="#3C3632" />
+        <rect x="11" y={reachTop ? 15 : 17} width="3" height="3" fill="#2A2623" />
+        <rect x="7" y={reachTop ? 20 : 18} width="4" height="1" fill="#161412" />
+        <rect x="11" y={reachTop ? 18 : 20} width="4" height="1" fill="#161412" />
       </svg>
     );
   }
@@ -201,9 +225,9 @@ function WaltActionSprite({
   if (pose === "jump") {
     return (
       <svg
-        width="36"
+        width="40"
         height="48"
-        viewBox="0 0 16 21"
+        viewBox="0 0 18 21"
         shapeRendering="crispEdges"
         aria-hidden="true"
         className="block drop-shadow-[0_6px_8px_rgba(0,0,0,0.45)]"
@@ -221,11 +245,12 @@ function WaltActionSprite({
         <rect x="6" y="9" width="4" height="1" fill="#5C3B24" />
         <rect x="6" y="10" width="4" height="1" fill="#5C3B24" />
 
-        {/* Arms thrown out for balance */}
+        {/* Arms thrown out + blue ziplock bag in front hand */}
         <rect x="1" y="11" width="2" height="2" fill="#1F4D36" />
         <rect x="0" y="10" width="2" height="2" fill="#F0C49B" />
         <rect x="13" y="11" width="2" height="2" fill="#1F4D36" />
         <rect x="14" y="10" width="2" height="2" fill="#F0C49B" />
+        <BlueZiplockBag x={14} y={12} />
 
         {/* Jacket */}
         <rect x="3" y="11" width="10" height="5" fill="#1F4D36" />
@@ -240,14 +265,15 @@ function WaltActionSprite({
     );
   }
 
-  // Default: Walk pose
+  // Default: Walk pose holding the blue ziplock bag in his front hand
   const legOffsetL = frame === 1 ? -1 : 0;
   const legOffsetR = frame === 1 ? 0 : -1;
+  const bagBob = frame === 0 ? 1 : 0;
   return (
     <svg
-      width="36"
+      width="40"
       height="48"
-      viewBox="0 0 16 21"
+      viewBox="0 0 18 21"
       shapeRendering="crispEdges"
       aria-hidden="true"
       className="block drop-shadow-[0_3px_4px_rgba(0,0,0,0.35)]"
@@ -286,7 +312,8 @@ function WaltActionSprite({
       <rect x="6" y="12" width="1" height="4" fill="#143524" />
       <rect x="9" y="12" width="1" height="4" fill="#143524" />
       <rect x="2" y={14 + (frame === 1 ? 1 : 0)} width="1" height="2" fill="#F0C49B" />
-      <rect x="13" y={14 + (frame === 0 ? 1 : 0)} width="1" height="2" fill="#F0C49B" />
+      <rect x="13" y={13 + bagBob} width="2" height="2" fill="#F0C49B" />
+      <BlueZiplockBag x={14} y={14 + bagBob} />
 
       <rect x="4" y="17" width="8" height="1" fill="#2A2623" />
       <rect x="4" y={18 + legOffsetL} width="3" height="2" fill="#3C3632" />
@@ -337,14 +364,14 @@ export default function PixelCompanion() {
     };
   }, [reducedMotion, dismissed]);
 
-  // Continuous 60fps smooth patrol along bottom-right edge (never freezes!)
+  // Continuous 60fps chill stroll along bottom-right edge (relaxed pace, never freezes)
   useEffect(() => {
     if (reducedMotion || dismissed) return;
     let raf = 0;
     let last: number | null = null;
     const minX = -240;
     const maxX = 0;
-    const speedPxPerSec = 42;
+    const speedPxPerSec = 17;
 
     const tick = (now: number) => {
       if (last !== null) {
@@ -368,7 +395,7 @@ export default function PixelCompanion() {
     raf = requestAnimationFrame(tick);
     const frameTimer = window.setInterval(() => {
       setWalkFrame((f) => (f === 0 ? 1 : 0));
-    }, 200);
+    }, 360);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -536,7 +563,7 @@ export function WaltSidebarAcrobat() {
     if (!aside) return;
 
     const SPRITE_H = 48;
-    const SPRITE_W = 36;
+    const SPRITE_W = 40;
 
     const measure = () => {
       const aRect = aside.getBoundingClientRect();
@@ -564,8 +591,8 @@ export function WaltSidebarAcrobat() {
       return { wallX, dividerY, ctaY, ctaX, ctaMinX, ctaMaxX, brandY };
     };
 
-    // Total seamless 16.5-second continuous parkour cycle (ZERO dead stops!)
-    const CYCLE_MS = 16500;
+    // Chill 34-second continuous parkour cycle (unhurried, zero DEA chase!)
+    const CYCLE_MS = 34000;
     let raf = 0;
     const startTs = performance.now();
 
@@ -581,73 +608,72 @@ export function WaltSidebarAcrobat() {
       let pose: WaltPose = "climb";
       let facingLeft = false;
 
-      if (t < 3000) {
-        // 1. Climb UP the vertical right border wall (divider -> near John Kent header)
-        const p = easeInOut(t / 3000);
+      if (t < 6500) {
+        // 1. Chill climb UP the vertical right border wall (divider -> near John Kent header)
+        const p = easeInOut(t / 6500);
         x = m.wallX;
         y = lerp(m.dividerY - SPRITE_H, m.brandY - 12, p);
         pose = "climb";
         facingLeft = false;
-      } else if (t < 4200) {
-        // 2. Leap off the top wall across to the left side of the divider ledge
-        const p = (t - 3000) / 1200;
+      } else if (t < 8400) {
+        // 2. Smooth arc leap off the top wall across to the left side of the divider ledge
+        const p = (t - 6500) / 1900;
         const fromX = m.wallX;
         const fromY = m.brandY - 12;
-        const toX = 34;
+        const toX = 32;
         const toY = m.dividerY - SPRITE_H + 2;
         x = lerp(fromX, toX, p);
-        y = lerp(fromY, toY, p) - 4 * 52 * p * (1 - p);
+        y = lerp(fromY, toY, p) - 4 * 50 * p * (1 - p);
         pose = "jump";
         facingLeft = true;
-      } else if (t < 6400) {
-        // 3. Walk briskly across the horizontal divider bar left -> middle-right
-        const p = (t - 4200) / 2200;
-        x = lerp(34, 152, p);
+      } else if (t < 13600) {
+        // 3. Relaxed stroll across the horizontal divider bar holding his blue baggie
+        const p = (t - 8400) / 5200;
+        x = lerp(32, 150, p);
         y = m.dividerY - SPRITE_H + 2;
         pose = "walk";
         facingLeft = false;
-      } else if (t < 9200) {
-        // 4. Drop & HANG by his hands directly on the horizontal divider bar, swinging feet!
-        const p = (t - 6400) / 2800;
-        // Shimmy slightly hand-over-hand while hanging!
-        x = 152 - Math.sin(p * Math.PI) * 34;
+      } else if (t < 19600) {
+        // 4. Drop & HANG lazily by his hands on the horizontal divider bar, swinging feet
+        const p = (t - 13600) / 6000;
+        x = 150 - Math.sin(p * Math.PI) * 34;
         y = m.dividerY;
         pose = "hang";
         facingLeft = false;
-      } else if (t < 10400) {
-        // 5. Let go & jump down in an arc onto the top of the "Say hello" button!
-        const p = (t - 9200) / 1200;
-        const fromX = 152;
+      } else if (t < 21500) {
+        // 5. Let go & smooth jump down onto the top of the "Say hello" button
+        const p = (t - 19600) / 1900;
+        const fromX = 150;
         const fromY = m.dividerY;
         const toX = m.ctaX;
         const toY = m.ctaY - SPRITE_H + 3;
         x = lerp(fromX, toX, p);
-        y = lerp(fromY, toY, p) - 4 * 36 * p * (1 - p);
+        y = lerp(fromY, toY, p) - 4 * 34 * p * (1 - p);
         pose = "jump";
         facingLeft = toX < fromX;
-      } else if (t < 12600) {
-        // 6. Walk back and forth across the top of the "Say hello" pill
-        const p = (t - 10400) / 2200;
+      } else if (t < 26500) {
+        // 6. Chill pace back and forth on top of the "Say hello" pill
+        const p = (t - 21500) / 5000;
         const halfSpan = Math.max(10, (m.ctaMaxX - m.ctaMinX) / 2);
         const wave = Math.sin(p * Math.PI * 2);
         x = m.ctaX + wave * halfSpan;
         y = m.ctaY - SPRITE_H + 3;
         pose = "walk";
         facingLeft = Math.cos(p * Math.PI * 2) < 0;
-      } else if (t < 13800) {
-        // 7. Leap from "Say hello" button onto the right vertical sidebar rail
-        const p = (t - 12600) / 1200;
+      } else if (t < 28400) {
+        // 7. Smooth leap from "Say hello" button onto the right vertical sidebar rail
+        const p = (t - 26500) / 1900;
         const fromX = m.ctaX;
         const fromY = m.ctaY - SPRITE_H + 3;
         const toX = m.wallX;
         const toY = m.ctaY - SPRITE_H - 22;
         x = lerp(fromX, toX, p);
-        y = lerp(fromY, toY, p) - 4 * 46 * p * (1 - p);
+        y = lerp(fromY, toY, p) - 4 * 44 * p * (1 - p);
         pose = "jump";
         facingLeft = false;
       } else {
-        // 8. Climb back UP the right wall from CTA height to the divider to complete loop
-        const p = easeInOut((t - 13800) / 2700);
+        // 8. Relaxed climb back UP the right wall from CTA height to the divider
+        const p = easeInOut((t - 28400) / 5600);
         x = m.wallX;
         y = lerp(m.ctaY - SPRITE_H - 22, m.dividerY - SPRITE_H, p);
         pose = "climb";
@@ -661,7 +687,7 @@ export function WaltSidebarAcrobat() {
     raf = requestAnimationFrame(loop);
     const frameTimer = window.setInterval(() => {
       setFrame((f) => (f === 0 ? 1 : 0));
-    }, 185);
+    }, 320);
 
     return () => {
       cancelAnimationFrame(raf);
