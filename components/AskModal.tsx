@@ -18,9 +18,10 @@ const QUICK_ANSWERS: QaItem[] = [
     id: "projects",
     question: "What has John Kent built?",
     answer:
-      "Five shipped web products led by StockRelay (featured live SaaS connecting Shopify storefronts to Discord supplier pools at stockrelay.cc), plus SWALTS (a SUNBOLT Editorial Neo-Pop candy storefront with 17 character bags and a custom Mix-5 builder), PILA (3rd place government queuing PWA), Pisoblox (Filipino-language Roblox marketplace), and linkd.design (customizable link-in-bio platform).",
+      "Six shipped web products led by StockRelay (featured live SaaS connecting Shopify storefronts to Discord supplier pools at stockrelay.cc), ShiftDesk (unified multi-platform support desk stitching Discord, Gmail, Shopify, and eBay into one inbox), SWALTS (a SUNBOLT Editorial Neo-Pop candy storefront with 17 character bags and a custom Mix-5 builder), PILA (3rd place government queuing PWA), Pisoblox (Filipino-language Roblox marketplace), and linkd.design (customizable link-in-bio platform).",
     links: [
       { label: "StockRelay (Featured)", href: "/projects/stockrelay" },
+      { label: "ShiftDesk (Support SaaS)", href: "/projects/shiftdesk" },
       { label: "SWALTS (SUNBOLT)", href: "/projects/swalts" },
       { label: "PILA case study", href: "/projects/pila" },
       { label: "Pisoblox", href: "/projects/pisoblox" },
@@ -66,7 +67,7 @@ const QUICK_ANSWERS: QaItem[] = [
 
 function matchAnswer(query: string): QaItem {
   const q = query.toLowerCase();
-  if (q.includes("stockrelay") || q.includes("swalts") || q.includes("sunbolt") || q.includes("saas") || q.includes("pila") || q.includes("piso") || q.includes("linkd") || q.includes("project") || q.includes("built") || q.includes("app")) {
+  if (q.includes("stockrelay") || q.includes("shiftdesk") || q.includes("swalts") || q.includes("sunbolt") || q.includes("saas") || q.includes("pila") || q.includes("piso") || q.includes("linkd") || q.includes("project") || q.includes("built") || q.includes("app")) {
     return QUICK_ANSWERS[0];
   }
   if (q.includes("seo") || q.includes("geo") || q.includes("aeo") || q.includes("google") || q.includes("chatgpt") || q.includes("rank") || q.includes("visibility")) {
@@ -85,7 +86,7 @@ function matchAnswer(query: string): QaItem {
     id: "custom",
     question: query,
     answer:
-      "John Kent Blancaflor is a 3rd-year BSIT student in the Philippines combining shipped web apps (StockRelay, SWALTS, PILA, Pisoblox, linkd.design) with live digital operations (BloxSupply, Bloxystore.com, eBay). Pick a link below to inspect his work or download his CV.",
+      "John Kent Blancaflor is a 3rd-year BSIT student in the Philippines combining shipped web apps (StockRelay, ShiftDesk, SWALTS, PILA, Pisoblox, linkd.design) with live digital operations (BloxSupply, Bloxystore.com, eBay). Pick a link below to inspect his work or download his CV.",
     links: [
       { label: "Projects", href: "/#projects" },
       { label: "Experience", href: "/#experience" },

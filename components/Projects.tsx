@@ -11,6 +11,7 @@ import { ProjectLogo } from "./ProjectLogo";
 
 const BADGE_LABELS: Record<string, string> = {
   stockrelay: "FEATURED · LIVE SAAS",
+  shiftdesk: "UNIFIED SUPPORT SAAS",
   swalts: "SUNBOLT ARCHITECTURE",
   pila: "3RD PLACE STARTUP",
   pisoblox: "PH MARKETPLACE",
@@ -19,6 +20,7 @@ const BADGE_LABELS: Record<string, string> = {
 
 const DISPLAY_TAGS: Record<string, string[]> = {
   stockrelay: ["Node.js", "Python", "discord.py", "Vercel", "SEO / AEO"],
+  shiftdesk: ["Next.js", "TypeScript", "Supabase", "discord.py"],
   swalts: ["HTML / CSS", "Vanilla JS", "SUNBOLT"],
   pila: ["Next.js", "Supabase", "PWA", "QR"],
   pisoblox: ["React", "TypeScript", "Supabase", "Radix"],

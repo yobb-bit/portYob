@@ -7,7 +7,12 @@
   </url>
   <url>
     <loc>https://yobb-bit.github.io/portYob/projects/stockrelay/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yobb-bit.github.io/portYob/projects/shiftdesk/</loc>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>

@@ -7,7 +7,7 @@ type ProjectLogoProps = {
 };
 
 /**
- * Custom vector app logos for StockRelay, SWALTS, PILA, Pisoblox, and linkd.design.
+ * Custom vector app logos for StockRelay, ShiftDesk, SWALTS, PILA, Pisoblox, and linkd.design.
  * Uses React's useId() so SVG gradient IDs stay unique when rendered
  * in multiple places on the same page.
  */
@@ -73,6 +73,35 @@ export function ProjectLogo({ slug, size = 26, className = "" }: ProjectLogoProp
           strokeWidth="2.4"
           strokeLinejoin="round"
         />
+      </svg>
+    );
+  }
+
+  if (slug === "shiftdesk") {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 64 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className={`shrink-0 ${className}`}
+      >
+        <rect
+          x="2"
+          y="2"
+          width="60"
+          height="60"
+          rx="14"
+          fill="#F3ECE0"
+          stroke="#16130F"
+          strokeWidth="3"
+        />
+        <g transform="translate(8 8) scale(0.75)">
+          <path d="M16 7H56V17H26V22H56V30H16V7Z" fill="#D7552C" />
+          <path d="M8 34H48V57H8V47H38V42H8V34Z" fill="#16130F" />
+        </g>
       </svg>
     );
   }
