@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Award, Play, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Award, Play } from "lucide-react";
 import { PROJECTS } from "@/lib/projects";
 import { publicPath } from "@/lib/site-path";
 import { playCardFan, playPress, playTick } from "@/lib/sound";
@@ -93,23 +93,7 @@ export default function Projects() {
 
               {/* Featured editorial copy & actions */}
               <div className="flex flex-col min-w-0">
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-wider text-bg">
-                    <Sparkles size={10} aria-hidden="true" />
-                    {featuredProject.badge ?? BADGE_LABELS[featuredProject.slug] ?? "FEATURED"}
-                  </span>
-                  {featuredProject.liveUrl && (
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-gray-400">
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 pulse-dot"
-                        aria-hidden="true"
-                      />
-                      stockrelay.cc
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-2.5 mb-2">
+                <div className="flex items-center gap-2.5 mb-2.5">
                   <ProjectLogo slug={featuredProject.slug} size={30} />
                   <h3 className="font-pixel text-[22px] sm:text-[24px] leading-none text-ink">
                     {featuredProject.title}
@@ -136,30 +120,30 @@ export default function Projects() {
                 </div>
 
                 <div className="pt-3.5 mt-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">
-                  <Link
-                    href={`/projects/${featuredProject.slug}`}
-                    onMouseEnter={() => playTick()}
-                    onClick={() => playPress()}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-wider text-[#FAF6EE] hover:opacity-90 transition-opacity"
-                  >
-                    case study
-                    <ArrowRight size={11} aria-hidden="true" />
-                  </Link>
+                  {featuredProject.liveUrl && (
+                    <a
+                      href={featuredProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => playTick()}
+                      onClick={() => playPress()}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-wider text-[#FAF6EE] hover:opacity-90 transition-opacity"
+                    >
+                      live
+                      <ArrowUpRight size={11} aria-hidden="true" />
+                    </a>
+                  )}
 
                   <div className="flex items-center gap-3.5 font-mono text-[10.5px] uppercase tracking-wider text-gray-500">
-                    {featuredProject.liveUrl && (
-                      <a
-                        href={featuredProject.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onMouseEnter={() => playTick()}
-                        onClick={() => playPress()}
-                        className="inline-flex items-center gap-0.5 hover:text-ink"
-                      >
-                        live
-                        <ArrowUpRight size={11} aria-hidden="true" />
-                      </a>
-                    )}
+                    <Link
+                      href={`/projects/${featuredProject.slug}`}
+                      onMouseEnter={() => playTick()}
+                      onClick={() => playPress()}
+                      className="inline-flex items-center gap-1 hover:text-ink"
+                    >
+                      case study
+                      <ArrowRight size={11} aria-hidden="true" />
+                    </Link>
                     {featuredProject.videoUrl && (
                       <a
                         href={featuredProject.videoUrl}
