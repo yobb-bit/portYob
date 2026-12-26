@@ -21,8 +21,12 @@ const BADGE_LABELS: Record<string, string> = {
 export default function Projects() {
   const featuredProject = PROJECTS.find((p) => p.featured);
   const deckProjects = PROJECTS.filter((p) => !p.featured);
+  const defaultActive = Math.max(
+    0,
+    deckProjects.findIndex((p) => p.slug === "swalts")
+  );
 
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(defaultActive);
   const count = deckProjects.length;
 
   const goTo = (index: number) => {
