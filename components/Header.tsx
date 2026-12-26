@@ -14,7 +14,6 @@ import {
 import { ThemeToggle } from "./ThemeToggle";
 import { AskModal } from "./AskModal";
 import { TypingTestModal } from "./TypingTestModal";
-import { WaltSidebarAcrobat } from "./PixelCompanion";
 import { PROJECTS } from "@/lib/projects";
 import { publicPath } from "@/lib/site-path";
 import { playPress, playTick } from "@/lib/sound";
@@ -156,12 +155,10 @@ export default function Header() {
       {/* Sticky left sidebar inside centered 2-column layout (not glued to viewport edge) */}
       <aside
         aria-label="Primary sidebar"
-        className="relative hidden lg:flex lg:sticky lg:top-0 lg:h-screen flex-col border-r border-gray-200 px-7 py-10 select-none overflow-y-auto overflow-x-clip"
+        className="hidden lg:flex lg:sticky lg:top-0 lg:h-screen flex-col border-r border-gray-200 px-7 py-10 select-none overflow-y-auto"
       >
-        <WaltSidebarAcrobat />
-
         {/* Stacked dot-matrix brand lockup */}
-        <div data-walt-ledge="brand">
+        <div>
           <Link
             href="/"
             onMouseEnter={() => playTick()}
@@ -213,7 +210,7 @@ export default function Header() {
         </ul>
 
         {/* Interactive command triggers (⌘+K & ⌘+J) */}
-        <div data-walt-ledge="divider" className="mt-7 pt-5 border-t border-gray-200 space-y-2">
+        <div className="mt-7 pt-5 border-t border-gray-200 space-y-2">
           <button
             type="button"
             onMouseEnter={() => playTick()}
@@ -340,7 +337,6 @@ export default function Header() {
 
           <div className="space-y-3 pt-0.5">
             <a
-              data-walt-ledge="cta"
               href="#contact"
               onMouseEnter={() => playTick()}
               onClick={() => playPress()}
