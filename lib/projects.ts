@@ -178,7 +178,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "swalts",
     title: "SWALTS",
-    badge: "SUNBOLT ARCHITECTURE",
+    badge: "E-COMMERCE STOREFRONT",
     tagline:
       "Editorial Neo-Pop candy storefront with 17 character bags and a custom Mix-5 builder.",
     cover: "/projects/swalts-cover.jpg",
