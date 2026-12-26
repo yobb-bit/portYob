@@ -18,15 +18,6 @@ const BADGE_LABELS: Record<string, string> = {
   "linkd-design": "CREATOR PLATFORM",
 };
 
-const DISPLAY_TAGS: Record<string, string[]> = {
-  stockrelay: ["Node.js", "Python", "discord.py", "Vercel", "SEO / AEO"],
-  shiftdesk: ["Next.js", "TypeScript", "Supabase", "discord.py"],
-  swalts: ["HTML / CSS", "Vanilla JS", "SUNBOLT"],
-  pila: ["Next.js", "Supabase", "PWA", "QR"],
-  pisoblox: ["React", "TypeScript", "Supabase", "Radix"],
-  "linkd-design": ["Next.js", "Tailwind", "Framer Motion"],
-};
-
 export default function Projects() {
   const featuredProject = PROJECTS.find((p) => p.featured);
   const deckProjects = PROJECTS.filter((p) => !p.featured);
@@ -106,20 +97,9 @@ export default function Projects() {
                   {featuredProject.tagline}
                 </p>
 
-                <p className="text-[12.5px] leading-relaxed text-gray-500 mb-4">
+                <p className="text-[12.5px] leading-relaxed text-gray-500 mb-auto">
                   On-site buyer claim portal bridged directly to a private Discord supplier pool with double-claim protection, 2-way live chat, and automatic payout tracking.
                 </p>
-
-                <div className="flex flex-wrap gap-1.5 mb-auto">
-                  {(DISPLAY_TAGS[featuredProject.slug] ?? featuredProject.tech.slice(0, 4)).map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-gray-200 bg-gray-50 px-2.5 py-[2px] font-mono text-[9.5px] uppercase tracking-wider text-gray-500"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
 
                 <div className="pt-3.5 mt-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">
                   {featuredProject.liveUrl && (
@@ -178,7 +158,7 @@ export default function Projects() {
 
       {/* 3D Fanned Spotlight Card Deck (bryllim.com signature) */}
       <div className="deck-stage">
-        <div className="relative mx-auto h-[416px] sm:h-[436px] max-w-3xl">
+        <div className="relative mx-auto h-[382px] sm:h-[400px] max-w-3xl">
           {deckProjects.map((project, idx) => {
             const diff = ((idx - active) % count + count) % count;
             const role =
@@ -190,7 +170,6 @@ export default function Projects() {
                     ? "is-left"
                     : "is-back";
             const isCenter = diff === 0;
-            const tags = DISPLAY_TAGS[project.slug] ?? project.tech.slice(0, 3);
 
             return (
               <article
@@ -203,7 +182,7 @@ export default function Projects() {
                 }}
                 aria-current={isCenter ? "true" : undefined}
                 aria-hidden={role === "is-back" ? "true" : undefined}
-                className={`deck-card ${role} p-4 sm:p-5 flex flex-col h-[408px] sm:h-[428px]`}
+                className={`deck-card ${role} p-4 sm:p-5 flex flex-col h-[374px] sm:h-[392px]`}
               >
                 {/* Top badge */}
                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -239,21 +218,9 @@ export default function Projects() {
                     {project.title}
                   </h3>
                 </div>
-                <p className="text-[13px] leading-snug text-gray-500 line-clamp-2 mb-3 shrink-0">
+                <p className="text-[13px] leading-snug text-gray-500 line-clamp-2 mb-auto">
                   {project.tagline}
                 </p>
-
-                {/* Tech pills */}
-                <div className="flex flex-wrap gap-1 mb-auto">
-                  {tags.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-gray-200 bg-gray-50 px-2 py-[1px] font-mono text-[9px] uppercase tracking-wider text-gray-500"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
 
                 {/* Card footer actions */}
                 <div className="pt-3 mt-3 border-t border-gray-200 flex items-center justify-between gap-2">
