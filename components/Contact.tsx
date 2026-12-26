@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowDownToLine, ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { publicPath } from "@/lib/site-path";
 import { playPress, playTick } from "@/lib/sound";
+import { FooterPixelHorizon } from "./FooterPixelHorizon";
 
 const EMAIL = "johnkenttblancaflor@gmail.com";
 const DISCORD = "1.10649";
@@ -36,7 +37,7 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="scroll-mt-16 lg:scroll-mt-0 pt-12 sm:pt-16 pb-16"
+      className="scroll-mt-16 lg:scroll-mt-0 pt-12 sm:pt-16 pb-20"
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-12">
         <div className="mb-6">
@@ -52,7 +53,7 @@ export default function Contact() {
           Available for end-to-end e-commerce ops, custom storefront &amp; SaaS builds, Google/AI search visibility projects, and OJT / junior developer or IT support roles.
         </p>
 
-        <div className="flex flex-wrap items-center gap-2.5 mb-12">
+        <div className="flex flex-wrap items-center gap-2.5 mb-20">
           <a
             href={`mailto:${EMAIL}`}
             onMouseEnter={() => playTick()}
@@ -133,6 +134,9 @@ export default function Contact() {
             )}
           </button>
         </div>
+
+        {/* Footer horizon easter egg: Walt & Saul live strictly on this bottom hairline */}
+        <FooterPixelHorizon />
 
         {/* Clean stationery footer row */}
         <div className="pt-6 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider text-gray-400">
