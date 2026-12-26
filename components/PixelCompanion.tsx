@@ -22,6 +22,24 @@ const WALT_QUIPS = [
 ];
 
 type WaltPose = "walk" | "climb" | "hang" | "jump";
+type SpeakerId = "walt" | "saul";
+
+// Lightweight coordinator so Walt & Saul NEVER display dialogue at the same time
+// (whether triggered by auto-chatter or manual click).
+const speakerListeners = new Set<(speaker: SpeakerId) => void>();
+let lastSpeakAt = 0;
+
+function claimSpeech(speaker: SpeakerId) {
+  lastSpeakAt = Date.now();
+  speakerListeners.forEach((fn) => fn(speaker));
+}
+
+function subscribeSpeech(fn: (speaker: SpeakerId) => void) {
+  speakerListeners.add(fn);
+  return () => {
+    speakerListeners.delete(fn);
+  };
+}
 
 function SaulSprite({ frame, blink }: { frame: 0 | 1; blink: boolean }) {
   const legOffsetL = frame === 1 ? -1 : 0;
@@ -358,17 +376,55 @@ export default function PixelCompanion() {
     };
   }, [reducedMotion, dismissed]);
 
-  if (dismissed) return null;
-
-  const handleClick = () => {
-    playTick();
-    setHop(true);
-    window.setTimeout(() => setHop(false), 260);
+  const showNextQuip = (fromClick: boolean) => {
+    if (fromClick) {
+      playTick();
+      setHop(true);
+      window.setTimeout(() => setHop(false), 260);
+    }
+    claimSpeech("saul");
     const idx = quipIdxRef.current % SAUL_QUIPS.length;
     quipIdxRef.current = idx + 1;
     setQuip(SAUL_QUIPS[idx]);
     if (quipTimerRef.current) window.clearTimeout(quipTimerRef.current);
-    quipTimerRef.current = window.setTimeout(() => setQuip(null), 3400);
+    quipTimerRef.current = window.setTimeout(() => setQuip(null), 3200);
+  };
+
+  // Clear Saul's bubble immediately whenever Walt starts speaking
+  useEffect(() => {
+    return subscribeSpeech((speaker) => {
+      if (speaker !== "saul") {
+        if (quipTimerRef.current) window.clearTimeout(quipTimerRef.current);
+        setQuip(null);
+      }
+    });
+  }, []);
+
+  // Auto-dialogue staggered 5s behind Walt (speaks at ~7s, 17s, 27s... never overlapping)
+  useEffect(() => {
+    if (reducedMotion || dismissed) return;
+    let intervalId: number | null = null;
+    const triggerAuto = () => {
+      // Skip this beat if someone just spoke manually within the last 3.8s
+      if (Date.now() - lastSpeakAt < 3800) return;
+      showNextQuip(false);
+    };
+    const startTimer = window.setTimeout(() => {
+      triggerAuto();
+      intervalId = window.setInterval(triggerAuto, 10000);
+    }, 7000);
+
+    return () => {
+      window.clearTimeout(startTimer);
+      if (intervalId !== null) window.clearInterval(intervalId);
+      if (quipTimerRef.current) window.clearTimeout(quipTimerRef.current);
+    };
+  }, [reducedMotion, dismissed]);
+
+  if (dismissed) return null;
+
+  const handleClick = () => {
+    showNextQuip(true);
   };
 
   return (
@@ -613,15 +669,53 @@ export function WaltSidebarAcrobat() {
     };
   }, [reducedMotion, dismissed]);
 
-  if (dismissed) return null;
-
-  const handleClick = () => {
-    playPress();
+  const showNextQuip = (fromClick: boolean) => {
+    if (fromClick) {
+      playPress();
+    }
+    claimSpeech("walt");
     const idx = quipIdxRef.current % WALT_QUIPS.length;
     quipIdxRef.current = idx + 1;
     setQuip(WALT_QUIPS[idx]);
     if (quipTimerRef.current) window.clearTimeout(quipTimerRef.current);
     quipTimerRef.current = window.setTimeout(() => setQuip(null), 3200);
+  };
+
+  // Clear Walt's bubble immediately whenever Saul starts speaking
+  useEffect(() => {
+    return subscribeSpeech((speaker) => {
+      if (speaker !== "walt") {
+        if (quipTimerRef.current) window.clearTimeout(quipTimerRef.current);
+        setQuip(null);
+      }
+    });
+  }, []);
+
+  // Auto-dialogue staggered 5s ahead of Saul (speaks at ~2s, 12s, 22s... never overlapping)
+  useEffect(() => {
+    if (reducedMotion || dismissed) return;
+    let intervalId: number | null = null;
+    const triggerAuto = () => {
+      // Skip this beat if someone just spoke manually within the last 3.8s
+      if (Date.now() - lastSpeakAt < 3800) return;
+      showNextQuip(false);
+    };
+    const startTimer = window.setTimeout(() => {
+      triggerAuto();
+      intervalId = window.setInterval(triggerAuto, 10000);
+    }, 2000);
+
+    return () => {
+      window.clearTimeout(startTimer);
+      if (intervalId !== null) window.clearInterval(intervalId);
+      if (quipTimerRef.current) window.clearTimeout(quipTimerRef.current);
+    };
+  }, [reducedMotion, dismissed]);
+
+  if (dismissed) return null;
+
+  const handleClick = () => {
+    showNextQuip(true);
   };
 
   return (
