@@ -259,30 +259,11 @@ export default function Hero() {
             </p>
           </a>
 
-          <Link
-            href="/projects/pila"
-            onMouseEnter={() => playTick()}
-            onClick={() => playPress()}
-            className="group px-3 sm:px-5 block"
-          >
-            <p className="font-pixel font-bold text-[1.75rem] sm:text-[2.1rem] leading-none text-ink tabular inline-flex items-baseline gap-1">
-              3rd
-              <ArrowUpRight
-                size={12}
-                className="text-gray-400 group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                aria-hidden="true"
-              />
-            </p>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-gray-400 mt-1.5">
-              Startup Comp
-            </p>
-          </Link>
-
           <a
             href="#experience"
             onMouseEnter={() => playTick()}
             onClick={() => playPress()}
-            className="group pl-3 sm:pl-5 block"
+            className="group px-3 sm:px-5 block"
           >
             <p className="font-pixel font-bold text-[1.75rem] sm:text-[2.1rem] leading-none text-ink tabular inline-flex items-baseline gap-1">
               03
@@ -296,6 +277,25 @@ export default function Hero() {
               Live Ops Roles
             </p>
           </a>
+
+          <Link
+            href="/projects/pila"
+            onMouseEnter={() => playTick()}
+            onClick={() => playPress()}
+            className="group pl-3 sm:pl-5 block"
+          >
+            <p className="font-pixel font-bold text-[1.75rem] sm:text-[2.1rem] leading-none text-ink tabular inline-flex items-baseline gap-1">
+              3rd
+              <ArrowUpRight
+                size={12}
+                className="text-gray-400 group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                aria-hidden="true"
+              />
+            </p>
+            <p className="font-mono text-[10px] uppercase tracking-wider text-gray-400 mt-1.5">
+              Startup Comp
+            </p>
+          </Link>
         </div>
       </div>
     </section>
