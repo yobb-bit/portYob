@@ -3,20 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Award, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { PROJECTS } from "@/lib/projects";
 import { publicPath } from "@/lib/site-path";
 import { playCardFan, playPress, playTick } from "@/lib/sound";
 import { ProjectLogo } from "./ProjectLogo";
-
-const BADGE_LABELS: Record<string, string> = {
-  stockrelay: "FEATURED · LIVE SAAS",
-  shiftdesk: "UNIFIED SUPPORT SAAS",
-  swalts: "SUNBOLT ARCHITECTURE",
-  pila: "3RD PLACE STARTUP",
-  pisoblox: "PH MARKETPLACE",
-  "linkd-design": "CREATOR PLATFORM",
-};
 
 export default function Projects() {
   const featuredProject = PROJECTS.find((p) => p.featured);
@@ -162,7 +153,7 @@ export default function Projects() {
 
       {/* 3D Fanned Spotlight Card Deck (bryllim.com signature) */}
       <div className="deck-stage">
-        <div className="relative mx-auto h-[382px] sm:h-[400px] max-w-3xl">
+        <div className="relative mx-auto h-[354px] sm:h-[372px] max-w-3xl">
           {deckProjects.map((project, idx) => {
             const diff = ((idx - active) % count + count) % count;
             const role =
@@ -186,22 +177,8 @@ export default function Projects() {
                 }}
                 aria-current={isCenter ? "true" : undefined}
                 aria-hidden={role === "is-back" ? "true" : undefined}
-                className={`deck-card ${role} p-4 sm:p-5 flex flex-col h-[374px] sm:h-[392px]`}
+                className={`deck-card ${role} p-4 sm:p-5 flex flex-col h-[346px] sm:h-[364px]`}
               >
-                {/* Top badge */}
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider ${
-                      project.award
-                        ? "bg-ink text-bg font-medium"
-                        : "border border-gray-200 bg-gray-50 text-gray-500"
-                    }`}
-                  >
-                    {project.award && <Award size={10} aria-hidden="true" />}
-                    {project.badge ?? BADGE_LABELS[project.slug] ?? "SHIPPED"}
-                  </span>
-                </div>
-
                 {/* Cover preview */}
                 <div className="relative aspect-[16/9.5] w-full overflow-hidden rounded-xl border border-gray-200 bg-gray-100 mb-3.5 shrink-0">
                   {project.cover && (
