@@ -72,6 +72,7 @@ export default function Projects() {
               {/* Featured preview frame */}
               <Link
                 href={`/projects/${featuredProject.slug}`}
+                aria-label={`Read ${featuredProject.title} case study`}
                 onMouseEnter={() => playTick()}
                 onClick={() => playPress()}
                 className="relative aspect-[16/9.6] w-full overflow-hidden rounded-xl border border-gray-200 bg-gray-100 block"
@@ -113,7 +114,7 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       onMouseEnter={() => playTick()}
                       onClick={() => playPress()}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-wider text-[#FAF6EE] hover:opacity-90 transition-opacity"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#FAF6EE] dark:text-[#141210] hover:opacity-90 transition-opacity"
                     >
                       live
                       <ArrowUpRight size={11} aria-hidden="true" />

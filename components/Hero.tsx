@@ -88,33 +88,39 @@ export default function Hero() {
                 full-stack web apps
               </span>{" "}
               with{" "}
-              <span
-                className="inline-flex items-center gap-1 align-middle mx-1"
-                aria-label="Next.js, React, TypeScript, and Supabase"
-              >
-                {STACK_TILES.map((tile) => (
-                  <span
-                    key={tile.label}
-                    title={tile.label}
-                    onMouseEnter={() => playTick()}
-                    style={{ transform: `rotate(${tile.rotate})` }}
-                    className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-gray-200 bg-gray-50 shadow-[0_1px_2px_rgba(0,0,0,0.05)] cursor-default transition-transform duration-200 hover:-translate-y-0.5 hover:scale-105"
-                  >
-                    <StackBrandIcon id={tile.id} />
-                  </span>
-                ))}
-              </span>, running <span className="font-medium text-ink">live digital ops</span> at{" "}
+              <span className="inline-flex items-center whitespace-nowrap align-middle">
+                <span
+                  className="inline-flex items-center gap-1 ml-0.5"
+                  aria-label="Next.js, React, TypeScript, and Supabase"
+                >
+                  {STACK_TILES.map((tile) => (
+                    <span
+                      key={tile.label}
+                      title={tile.label}
+                      onMouseEnter={() => playTick()}
+                      style={{ transform: `rotate(${tile.rotate})` }}
+                      className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-gray-200 bg-gray-50 shadow-[0_1px_2px_rgba(0,0,0,0.05)] cursor-default transition-transform duration-200 hover:-translate-y-0.5 hover:scale-105"
+                    >
+                      <StackBrandIcon id={tile.id} />
+                    </span>
+                  ))}
+                </span>
+                <span>,</span>
+              </span>{" "}
+              running <span className="font-medium text-ink">live digital ops</span> at{" "}
               <span className="font-medium text-ink">BloxSupply</span>, and engineering{" "}
-              <a
-                href="#seo"
-                className="intro-tag hover:opacity-80"
-                onMouseEnter={() => playTick()}
-                onClick={() => playPress()}
-              >
-                <Search size={13} strokeWidth={1.9} aria-hidden="true" />
-                SEO &amp; AI search
-              </a>
-              .
+              <span className="whitespace-nowrap">
+                <a
+                  href="#seo"
+                  className="intro-tag hover:opacity-80"
+                  onMouseEnter={() => playTick()}
+                  onClick={() => playPress()}
+                >
+                  <Search size={13} strokeWidth={1.9} aria-hidden="true" />
+                  SEO &amp; AI search
+                </a>
+                .
+              </span>
             </p>
 
             {/* Terracotta Primary CTA + Underlined Jump Link */}
@@ -123,7 +129,7 @@ export default function Hero() {
                 href="#projects"
                 onMouseEnter={() => playTick()}
                 onClick={() => playPress()}
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[14px] font-medium text-[#FAF6EE] shadow-sm hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[14px] font-semibold text-[#FAF6EE] dark:text-[#141210] shadow-sm hover:opacity-90 transition-opacity"
               >
                 <span>Explore projects</span>
                 <ArrowRight size={14} aria-hidden="true" />
@@ -148,14 +154,14 @@ export default function Hero() {
                 aria-hidden="true"
                 className="absolute right-4 -top-1.5 h-3 w-3 rounded-full bg-[#1a1714] dark:bg-accent shadow-[0_2px_4px_rgba(0,0,0,0.4)] ring-2 ring-[#faf7f0] dark:ring-[#231f1b] z-10"
               />
-              <div className="relative aspect-[4/4.5] w-full overflow-hidden bg-gray-100">
+              <div className="relative aspect-[4/4.5] w-full overflow-hidden bg-gray-100 dark:bg-[#1a1714]">
                 <Image
                   src={publicPath("/portrait.jpg")}
                   alt="John Kent Blancaflor"
                   fill
                   priority
                   sizes="(max-width: 640px) 192px, 212px"
-                  className="object-cover object-top grayscale contrast-[1.05] transition-all duration-500 hover:grayscale-0"
+                  className="object-cover object-top grayscale contrast-[1.05] dark:brightness-[0.86] dark:contrast-[1.08] transition-all duration-500 hover:grayscale-0 dark:hover:brightness-95"
                 />
               </div>
               <p className="mt-2.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-gray-400 text-center">

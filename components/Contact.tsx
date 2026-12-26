@@ -49,7 +49,7 @@ export default function Contact() {
         </div>
 
         <p className="text-[15px] leading-relaxed text-gray-600 mb-6 max-w-lg">
-          Looking for an OJT / internship slot, junior web developer or IT support role, or freelance projects helping websites rank on Google &amp; get cited by AI search.
+          Available for end-to-end e-commerce ops, custom storefront &amp; SaaS builds, Google/AI search visibility projects, and OJT / junior developer or IT support roles.
         </p>
 
         <div className="flex flex-wrap items-center gap-2.5 mb-12">
@@ -57,7 +57,7 @@ export default function Contact() {
             href={`mailto:${EMAIL}`}
             onMouseEnter={() => playTick()}
             onClick={() => playPress()}
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[13.5px] font-medium text-[#FAF6EE] hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[13.5px] font-semibold text-[#FAF6EE] dark:text-[#141210] hover:opacity-90 transition-opacity"
           >
             <Mail size={14} strokeWidth={1.9} aria-hidden="true" />
             Say hello

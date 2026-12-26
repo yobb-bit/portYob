@@ -176,7 +176,7 @@ export default async function ProjectDetailPage({
         </header>
 
         <div className="space-y-10 border-t border-gray-200 pt-8">
-          {project.slug === "stockrelay" && (
+          {project.slug === "stockrelay" ? (
             <section aria-labelledby="reel-heading">
               <div className="flex items-baseline justify-between gap-4 mb-3">
                 <h2
@@ -191,7 +191,20 @@ export default async function ProjectDetailPage({
               </div>
               <StockRelayLaunchReel />
             </section>
-          )}
+          ) : project.cover ? (
+            <div className="bryl-card overflow-hidden">
+              <div className="relative aspect-[16/9.55] w-full bg-gray-100">
+                <Image
+                  src={publicPath(project.cover)}
+                  alt={`${project.title} overview showcase`}
+                  fill
+                  priority
+                  sizes="(max-width: 896px) 100vw, 820px"
+                  className="object-cover object-center"
+                />
+              </div>
+            </div>
+          ) : null}
 
           <section>
             <h2 className="font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-gray-500 mb-3">

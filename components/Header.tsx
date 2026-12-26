@@ -340,7 +340,7 @@ export default function Header() {
               href="#contact"
               onMouseEnter={() => playTick()}
               onClick={() => playPress()}
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-accent px-5 py-2 text-[13px] font-medium text-[#FAF6EE] hover:opacity-90 transition-opacity"
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-accent px-5 py-2 text-[13px] font-semibold text-[#FAF6EE] dark:text-[#141210] hover:opacity-90 transition-opacity"
             >
               Say hello
             </a>
@@ -430,7 +430,7 @@ export default function Header() {
               <a
                 href={publicPath("/John-Kent-CV.pdf")}
                 download
-                className="rounded-full bg-accent px-4 py-1.5 font-mono text-[12px] text-[#FAF6EE]"
+                className="rounded-full bg-accent px-4 py-1.5 font-mono text-[12px] font-semibold text-[#FAF6EE] dark:text-[#141210]"
               >
                 Download CV
               </a>

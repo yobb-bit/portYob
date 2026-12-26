@@ -28,16 +28,16 @@ export default function About() {
 
         {/* Bold high-contrast editorial statement with warm terracotta highlights */}
         <p className="text-[20px] sm:text-[25px] font-medium leading-[1.42] tracking-[-0.015em] text-ink mb-9 max-w-2xl">
-          I&apos;m a 3rd-year BSIT student in the Philippines focused on building{" "}
+          I&apos;m a 3rd-year BSIT student in the Philippines running{" "}
+          <span className="text-accent font-semibold">end-to-end e-commerce ops</span>,
+          shipping{" "}
           <span className="text-accent font-semibold">full-stack web apps</span>,
-          engineering{" "}
-          <span className="text-accent font-semibold">search &amp; AI visibility</span>,
-          and executing{" "}
-          <span className="text-accent font-semibold">live digital operations</span>.
-          I learn fastest by shipping{" "}
-          <span className="text-accent font-semibold">hands-on projects</span> — growing
-          deeper into IT support, networking, and{" "}
-          <span className="text-accent font-semibold">backend API engineering</span>.
+          and engineering{" "}
+          <span className="text-accent font-semibold">Google &amp; AI search visibility</span>.
+          I learn fastest by building{" "}
+          <span className="text-accent font-semibold">real systems</span> — from
+          fulfillment platforms and unified support desks to{" "}
+          <span className="text-accent font-semibold">backend APIs &amp; IT operations</span>.
         </p>
 
         {/* Divided 4-column career direction strip */}
