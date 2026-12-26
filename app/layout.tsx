@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Header from "@/components/Header";
+import PixelCompanion from "@/components/PixelCompanion";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -142,6 +143,7 @@ export default function RootLayout({
               {children}
             </main>
           </div>
+          <PixelCompanion />
         </ThemeProvider>
       </body>
     </html>
