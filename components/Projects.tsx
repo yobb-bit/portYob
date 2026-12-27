@@ -175,19 +175,22 @@ export default function Projects() {
                     ? "is-left"
                     : "is-back";
             const isCenter = diff === 0;
+            const isBack = role === "is-back";
 
             return (
               <article
                 key={project.slug}
                 onClick={() => {
-                  if (!isCenter && role !== "is-back") goTo(idx);
+                  if (!isCenter && !isBack) goTo(idx);
                 }}
                 onMouseEnter={() => {
-                  if (!isCenter && role !== "is-back") playTick();
+                  if (!isCenter && !isBack) playTick();
                 }}
                 aria-current={isCenter ? "true" : undefined}
-                aria-hidden={role === "is-back" ? "true" : undefined}
-                className={`deck-card ${role} p-4 sm:p-5 flex flex-col h-[374px] sm:h-[392px]`}
+                aria-hidden={isBack ? "true" : undefined}
+                className={`deck-card ${role} p-4 sm:p-5 flex flex-col h-[374px] sm:h-[392px] ${
+                  isBack ? "opacity-0 pointer-events-none select-none" : !isCenter ? "select-none" : ""
+                }`}
               >
                 {/* Top badge */}
                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -223,14 +226,24 @@ export default function Projects() {
                     {project.title}
                   </h3>
                 </div>
-                <p className="text-[13px] leading-snug text-gray-500 line-clamp-2 mb-auto">
+                <p
+                  className={`text-[13px] leading-snug text-gray-500 line-clamp-2 mb-auto transition-opacity duration-300 ${
+                    isCenter ? "opacity-100" : "opacity-60"
+                  }`}
+                >
                   {project.tagline}
                 </p>
 
                 {/* Card footer actions */}
-                <div className="pt-3 mt-3 border-t border-gray-200 flex items-center justify-between gap-2">
+                <div
+                  aria-hidden={!isCenter || undefined}
+                  className={`pt-3 mt-3 border-t border-gray-200 flex items-center justify-between gap-2 transition-opacity duration-300 ${
+                    isCenter ? "opacity-100" : "opacity-0 pointer-events-none"
+                  }`}
+                >
                   <Link
                     href={`/projects/${project.slug}`}
+                    tabIndex={isCenter ? undefined : -1}
                     onClick={() => playPress()}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-wider text-bg hover:opacity-85"
                   >
@@ -244,6 +257,7 @@ export default function Projects() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        tabIndex={isCenter ? undefined : -1}
                         onClick={() => playPress()}
                         className="inline-flex items-center gap-0.5 hover:text-ink"
                       >
@@ -256,6 +270,7 @@ export default function Projects() {
                         href={project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        tabIndex={isCenter ? undefined : -1}
                         onClick={() => playPress()}
                         className="inline-flex items-center gap-0.5 hover:text-ink"
                       >

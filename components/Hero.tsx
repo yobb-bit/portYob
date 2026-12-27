@@ -62,35 +62,35 @@ export default function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="scroll-mt-16 lg:scroll-mt-0 pt-10 sm:pt-14 pb-8"
+      className="scroll-mt-16 lg:scroll-mt-0 pt-8 sm:pt-10 pb-5"
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-12">
         {/* Top Editorial Split: Bold Dot-Matrix Name + Statement (left) & Polaroid Portrait (right) */}
-        <div className="grid grid-cols-1 sm:grid-cols-[1fr_13.5rem] gap-8 sm:gap-10 items-start pb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-[1fr_13.5rem] gap-8 sm:gap-10 items-start pb-6">
           <div className="reveal d1 min-w-0">
             <h1
               id="hero-title"
-              className="font-pixel font-bold text-[3.4rem] sm:text-[4.85rem] leading-[0.88] tracking-[-0.02em] text-ink mb-6"
+              className="font-pixel font-bold text-[3.4rem] sm:text-[4.85rem] leading-[0.88] tracking-[-0.02em] text-ink mb-4"
             >
               John
               <br />
               Kent
             </h1>
 
-            <p className="text-[20px] sm:text-[24px] font-semibold leading-[1.3] tracking-[-0.015em] text-ink mb-4 max-w-lg">
+            <p className="text-[20px] sm:text-[24px] font-semibold leading-[1.3] tracking-[-0.015em] text-ink mb-3 max-w-lg">
               I run end-to-end e-commerce ops, ship full-stack web apps, and rank sites on Google &amp; ChatGPT.
             </p>
 
-            <p className="intro-copy text-[15.5px] text-gray-600 max-w-xl mb-6">
+            <p className="intro-copy text-[15.5px] text-gray-600 max-w-xl mb-5">
               3rd-year BSIT student building{" "}
               <span className="intro-tag" onMouseEnter={() => playTick()}>
                 <Code2 size={13} strokeWidth={1.9} aria-hidden="true" />
                 full-stack web apps
               </span>{" "}
               with{" "}
-              <span className="inline-flex items-center whitespace-nowrap align-middle">
+              <span className="whitespace-nowrap">
                 <span
-                  className="inline-flex items-center gap-1 ml-0.5"
+                  className="inline-flex items-center gap-1 align-middle ml-0.5"
                   aria-label="Next.js, React, TypeScript, and Supabase"
                 >
                   {STACK_TILES.map((tile) => (
@@ -105,7 +105,7 @@ export default function Hero() {
                     </span>
                   ))}
                 </span>
-                <span>,</span>
+                <span className="-ml-0.5">,</span>
               </span>{" "}
               running <span className="font-medium text-ink">live digital ops</span> at{" "}
               <span className="font-medium text-ink">BloxSupply</span>, and engineering{" "}
@@ -119,7 +119,7 @@ export default function Hero() {
                   <Search size={13} strokeWidth={1.9} aria-hidden="true" />
                   SEO &amp; AI search
                 </a>
-                .
+                <span className="-ml-0.5">.</span>
               </span>
             </p>
 
@@ -177,7 +177,7 @@ export default function Hero() {
         </div>
 
         {/* Divided 3-Column Affiliations & Real Roles Strip */}
-        <div className="reveal d3 border-t border-gray-200 grid grid-cols-3 divide-x divide-gray-200 py-5">
+        <div className="reveal d3 border-t border-gray-200 grid grid-cols-3 divide-x divide-gray-200 py-4">
           <Link
             href="/projects/stockrelay"
             onMouseEnter={() => playTick()}
@@ -239,7 +239,7 @@ export default function Hero() {
         </div>
 
         {/* Divided 3-Column Dot-Matrix Stats Strip */}
-        <div className="reveal d4 border-t border-gray-200 grid grid-cols-3 divide-x divide-gray-200 py-5">
+        <div className="reveal d4 border-t border-gray-200 grid grid-cols-3 divide-x divide-gray-200 py-4">
           <a
             href="#projects"
             onMouseEnter={() => playTick()}

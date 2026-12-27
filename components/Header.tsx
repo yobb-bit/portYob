@@ -352,7 +352,7 @@ export default function Header() {
       </aside>
 
       {/* Mobile top bar (53px tall) */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 h-[53px] border-b border-gray-200 bg-bg/92 backdrop-blur-md">
+      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 h-[53px] border-b border-gray-200 bg-bg/95 backdrop-blur-sm">
         <div className="flex h-full items-center justify-between px-6">
           <Link
             href="/"
@@ -384,7 +384,7 @@ export default function Header() {
       {isMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="lg:hidden fixed inset-0 z-40 bg-bg/96 backdrop-blur-md pt-[74px] px-6 pb-8 flex flex-col justify-between overflow-y-auto reveal-item"
+          className="lg:hidden fixed inset-0 z-40 bg-bg pt-[74px] px-6 pb-8 flex flex-col justify-between overflow-y-auto reveal-item"
         >
           <div className="space-y-6">
             <ul className="space-y-3 border-b border-gray-200 pb-6">

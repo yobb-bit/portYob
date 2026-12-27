@@ -487,8 +487,8 @@ export function FooterPixelHorizon() {
         className="absolute top-0 left-0 z-20 will-change-transform"
       >
         {activeDialogue?.speaker === "walt" && (
-          <div className="pointer-events-auto absolute bottom-full left-0 mb-1.5 rounded-xl border border-gray-200 bg-bg/95 backdrop-blur-sm px-2.5 py-1 shadow-card reveal-item">
-            <span className="font-mono text-[10px] leading-snug text-ink whitespace-nowrap">
+          <div className="pointer-events-auto absolute bottom-full left-0 mb-1.5 rounded-xl border border-gray-300 dark:border-gray-200 bg-[#FAF6EE] dark:bg-[#1C1916] px-2.5 py-1 shadow-[0_4px_12px_-4px_rgba(22,19,15,0.18)] dark:shadow-[0_6px_16px_-4px_rgba(0,0,0,0.55)]">
+            <span className="block font-mono text-[10px] font-medium leading-snug text-ink whitespace-nowrap">
               {activeDialogue.text}
             </span>
           </div>
@@ -524,8 +524,8 @@ export function FooterPixelHorizon() {
         className="absolute top-0 left-0 z-20 will-change-transform"
       >
         {activeDialogue?.speaker === "saul" && (
-          <div className="pointer-events-auto absolute bottom-full right-0 mb-1.5 rounded-xl border border-gray-200 bg-bg/95 backdrop-blur-sm px-2.5 py-1 shadow-card reveal-item">
-            <span className="font-mono text-[10px] leading-snug text-ink whitespace-nowrap">
+          <div className="pointer-events-auto absolute bottom-full right-0 mb-1.5 rounded-xl border border-gray-300 dark:border-gray-200 bg-[#FAF6EE] dark:bg-[#1C1916] px-2.5 py-1 shadow-[0_4px_12px_-4px_rgba(22,19,15,0.18)] dark:shadow-[0_6px_16px_-4px_rgba(0,0,0,0.55)]">
+            <span className="block font-mono text-[10px] font-medium leading-snug text-ink whitespace-nowrap">
               {activeDialogue.text}
             </span>
           </div>
