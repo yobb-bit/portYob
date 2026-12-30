@@ -32,7 +32,7 @@ const SKILL_GROUPS: SkillGroup[] = [
         icon: "/skills/order-fulfillment.jpg",
       },
       {
-        title: "Inventory & E-Commerce Ops",
+        title: "Inventory & Store Ops",
         caption: "Shopify orders, restocking & demand triage",
         icon: "/skills/inventory-ops.jpg",
       },
@@ -48,7 +48,7 @@ const SKILL_GROUPS: SkillGroup[] = [
         icon: "/skills/technical-seo.jpg",
       },
       {
-        title: "Keyword & X-vs-Y Architecture",
+        title: "Keyword & SERP Clusters",
         caption: "Pillar/cluster SERP & comparison pages",
         icon: "/skills/keyword-architecture.jpg",
       },

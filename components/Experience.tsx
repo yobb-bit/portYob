@@ -27,7 +27,7 @@ const EXPERIENCE = [
     company: "Bloxystore.com",
     logo: "/experience/bloxystore.avif",
     role: "Shopify order fulfillment",
-    duration: "< 5 mos",
+    duration: "~5 mos",
     isCurrent: false,
     summary:
       "Order handling and customer-facing communication for an online digital and Roblox-related storefront.",
@@ -43,7 +43,7 @@ const EXPERIENCE = [
     company: "eBay",
     logo: "/experience/ebay.webp",
     role: "Digital product delivery & order fulfillment",
-    duration: "< 4 mos",
+    duration: "~4 mos",
     isCurrent: false,
     summary:
       "Accurate digital order fulfillment with customer support built directly into the delivery process.",
@@ -94,7 +94,7 @@ export default function Experience() {
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     {item.company === "eBay" ? (
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-gray-200 bg-white px-1">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-gray-200 bg-white dark:bg-[#231f1b] dark:border-gray-200 px-1">
                         <svg viewBox="0 0 60 24" className="w-7 h-auto" aria-hidden="true">
                           <text
                             x="2"
@@ -104,10 +104,10 @@ export default function Experience() {
                             fontSize="16"
                             letterSpacing="-1"
                           >
-                            <tspan fill="#E53238">e</tspan>
-                            <tspan fill="#0064D2">b</tspan>
-                            <tspan fill="#F5AF02">a</tspan>
-                            <tspan fill="#86B817">y</tspan>
+                            <tspan className="fill-[#E53238] dark:fill-[#FF5258]">e</tspan>
+                            <tspan className="fill-[#0064D2] dark:fill-[#4D9CFF]">b</tspan>
+                            <tspan className="fill-[#F5AF02] dark:fill-[#FFC32B]">a</tspan>
+                            <tspan className="fill-[#86B817] dark:fill-[#9ED328]">y</tspan>
                           </text>
                         </svg>
                       </span>
@@ -134,7 +134,7 @@ export default function Experience() {
                           </span>
                         )}
                       </div>
-                      <p className="text-[13px] text-gray-500 truncate mt-0.5">
+                      <p className="text-[13px] leading-snug text-gray-500 line-clamp-2 sm:truncate mt-0.5">
                         {item.role}
                       </p>
                     </div>

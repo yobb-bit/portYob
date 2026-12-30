@@ -53,86 +53,90 @@ export default function Contact() {
           Available for end-to-end e-commerce ops, custom storefront &amp; SaaS builds, Google/AI search visibility projects, and OJT / junior developer or IT support roles.
         </p>
 
-        <div className="flex flex-wrap items-center gap-2.5 mb-20">
-          <a
-            href={`mailto:${EMAIL}`}
-            onMouseEnter={() => playTick()}
-            onClick={() => playPress()}
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[13.5px] font-semibold text-[#FAF6EE] dark:text-[#141210] hover:opacity-90 transition-opacity"
-          >
-            <Mail size={14} strokeWidth={1.9} aria-hidden="true" />
-            Say hello
-          </a>
+        <div className="mb-12 sm:mb-24">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={`mailto:${EMAIL}`}
+              onMouseEnter={() => playTick()}
+              onClick={() => playPress()}
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[13.5px] font-semibold text-[#FAF6EE] dark:text-[#141210] hover:opacity-90 transition-opacity"
+            >
+              <Mail size={14} strokeWidth={1.9} aria-hidden="true" />
+              Say hello
+            </a>
 
-          <button
-            type="button"
-            onMouseEnter={() => playTick()}
-            onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-[13px] font-medium text-ink hover:border-gray-400 transition-colors"
-            aria-label="Copy email address"
-          >
-            {copied ? (
-              <>
-                <Check size={13} strokeWidth={2.2} className="text-emerald-500" aria-hidden="true" />
-                <span>Copied</span>
-              </>
-            ) : (
-              <>
-                <Copy size={13} strokeWidth={1.8} aria-hidden="true" />
-                <span>Copy Email</span>
-              </>
-            )}
-          </button>
+            <button
+              type="button"
+              onMouseEnter={() => playTick()}
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-[13px] font-medium text-ink hover:border-gray-400 transition-colors"
+              aria-label="Copy email address"
+            >
+              {copied ? (
+                <>
+                  <Check size={13} strokeWidth={2.2} className="text-emerald-500" aria-hidden="true" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy size={13} strokeWidth={1.8} aria-hidden="true" />
+                  <span>Copy Email</span>
+                </>
+              )}
+            </button>
 
-          <a
-            href={publicPath("/John-Kent-CV.pdf")}
-            download
-            onMouseEnter={() => playTick()}
-            onClick={() => playPress()}
-            className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2 text-[13px] font-medium text-ink hover:border-gray-400"
-          >
-            <ArrowDownToLine size={13} strokeWidth={1.9} aria-hidden="true" />
-            Download CV
-          </a>
+            <a
+              href={publicPath("/John-Kent-CV.pdf")}
+              download
+              onMouseEnter={() => playTick()}
+              onClick={() => playPress()}
+              className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2 text-[13px] font-medium text-ink hover:border-gray-400 transition-colors"
+            >
+              <ArrowDownToLine size={13} strokeWidth={1.9} aria-hidden="true" />
+              Download CV
+            </a>
+          </div>
 
-          <a
-            href="https://github.com/yobb-bit"
-            target="_blank"
-            rel="noopener noreferrer"
-            onMouseEnter={() => playTick()}
-            className="inline-flex items-center gap-1 rounded-lg px-3 py-2 font-mono text-[12px] text-gray-500 hover:text-ink"
-          >
-            github
-            <ArrowUpRight size={12} aria-hidden="true" />
-          </a>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a
+              href="https://github.com/yobb-bit"
+              target="_blank"
+              rel="noopener noreferrer"
+              onMouseEnter={() => playTick()}
+              className="inline-flex items-center gap-1 py-1 font-mono text-[12px] text-gray-500 hover:text-ink transition-colors"
+            >
+              github
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
 
-          <a
-            href="https://www.facebook.com/itsyaboikent"
-            target="_blank"
-            rel="noopener noreferrer"
-            onMouseEnter={() => playTick()}
-            className="inline-flex items-center gap-1 rounded-lg px-3 py-2 font-mono text-[12px] text-gray-500 hover:text-ink"
-          >
-            facebook
-            <ArrowUpRight size={12} aria-hidden="true" />
-          </a>
+            <a
+              href="https://www.facebook.com/itsyaboikent"
+              target="_blank"
+              rel="noopener noreferrer"
+              onMouseEnter={() => playTick()}
+              className="inline-flex items-center gap-1 py-1 font-mono text-[12px] text-gray-500 hover:text-ink transition-colors"
+            >
+              facebook
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
 
-          <button
-            type="button"
-            onMouseEnter={() => playTick()}
-            onClick={handleCopyDiscord}
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-mono text-[12px] text-gray-500 hover:text-ink transition-colors"
-            title="Click to copy Discord username"
-          >
-            {copiedDiscord ? (
-              <>
-                <Check size={12} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                <span className="text-ink">copied 1.10649</span>
-              </>
-            ) : (
-              <span>discord: 1.10649</span>
-            )}
-          </button>
+            <button
+              type="button"
+              onMouseEnter={() => playTick()}
+              onClick={handleCopyDiscord}
+              className="inline-flex items-center gap-1.5 py-1 font-mono text-[12px] text-gray-500 hover:text-ink transition-colors"
+              title="Click to copy Discord username"
+            >
+              {copiedDiscord ? (
+                <>
+                  <Check size={12} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                  <span className="text-ink">copied 1.10649</span>
+                </>
+              ) : (
+                <span>discord: 1.10649</span>
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Footer horizon easter egg: Walt & Saul live strictly on this bottom hairline */}

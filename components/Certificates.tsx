@@ -48,8 +48,8 @@ export default function Certificates() {
                 className="pointer-events-none absolute inset-[5px] rounded-lg border border-gray-200/70"
               />
 
-              <div className="relative grid grid-cols-1 sm:grid-cols-[12.5rem_1fr] gap-5 items-center">
-                <div className="aspect-[16/10] overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
+              <div className="relative grid grid-cols-1 sm:grid-cols-[17rem_1fr] gap-6 items-center">
+                <div className="aspect-[16/10] overflow-hidden rounded-lg border border-gray-200 bg-gray-100 shadow-sm">
                   <Image
                     src={publicPath(cert.image)}
                     alt={`${cert.title} certificate`}
@@ -59,18 +59,18 @@ export default function Certificates() {
                   />
                 </div>
 
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-gray-400 mb-1.5">
+                <div className="flex flex-col justify-center min-w-0">
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-gray-500 mb-2">
                     {cert.issuer} · {cert.date}
                   </p>
-                  <h3 className="text-[15px] font-semibold text-ink mb-1.5">
+                  <h3 className="text-[17px] sm:text-[18px] font-semibold tracking-[-0.01em] text-ink mb-2">
                     {cert.title}
                   </h3>
-                  <p className="text-[13px] leading-relaxed text-gray-500 mb-4">
+                  <p className="text-[13.5px] leading-relaxed text-gray-500 mb-4">
                     {cert.description}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-4 font-mono text-[10.5px] uppercase tracking-wider">
+                  <div className="pt-3.5 border-t border-gray-200/70 flex flex-wrap items-center gap-5 font-mono text-[10.5px] uppercase tracking-wider">
                     <a
                       href={cert.verifyUrl}
                       target="_blank"

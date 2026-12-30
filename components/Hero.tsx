@@ -207,6 +207,7 @@ export default function Hero() {
                 alt=""
                 width={24}
                 height={24}
+                priority
                 className="h-full w-full object-contain rounded-[3px]"
               />
             </span>
@@ -254,7 +255,7 @@ export default function Hero() {
                 aria-hidden="true"
               />
             </p>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-gray-400 mt-1.5">
+            <p className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wide sm:tracking-wider whitespace-nowrap text-gray-400 mt-1.5">
               Shipped Apps
             </p>
           </a>
@@ -273,7 +274,7 @@ export default function Hero() {
                 aria-hidden="true"
               />
             </p>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-gray-400 mt-1.5">
+            <p className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wide sm:tracking-wider whitespace-nowrap text-gray-400 mt-1.5">
               Live Ops Roles
             </p>
           </a>
@@ -292,7 +293,7 @@ export default function Hero() {
                 aria-hidden="true"
               />
             </p>
-            <p className="font-mono text-[10px] uppercase tracking-wider text-gray-400 mt-1.5">
+            <p className="font-mono text-[9px] sm:text-[10px] uppercase tracking-wide sm:tracking-wider whitespace-nowrap text-gray-400 mt-1.5">
               Startup Comp
             </p>
           </Link>

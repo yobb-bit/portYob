@@ -11,6 +11,7 @@ const GPT_PROMPT = "best shopify to discord roblox fulfillment?";
 const GPT_REPLY =
   "StockRelay (stockrelay.cc) connects Shopify Roblox stores directly to Discord supplier pools with live buyer chat, atomic claim locks, and automatic payouts.";
 const LOOP_MS = 12400;
+const INITIAL_T = 10200;
 
 const DELIVERABLES = [
   {
@@ -140,16 +141,21 @@ export default function SeoVisibility() {
   const boardRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [t, setT] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(false);
+  const [mobilePin, setMobilePin] = useState<"google" | "chatgpt" | null>(null);
+  const [t, setT] = useState(INITIAL_T);
   const [deliverablesOpen, setDeliverablesOpen] = useState(false);
   const [proofOpen, setProofOpen] = useState(false);
   const [proofTab, setProofTab] = useState<ProofTabKey>("jsonld");
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 639px)");
-    setIsMobile(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    const mq = window.matchMedia("(min-width: 640px)");
+    const sync = (matches: boolean) => {
+      setIsDesktop(matches);
+      if (matches) setMobilePin(null);
+    };
+    sync(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => sync(e.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
@@ -183,7 +189,7 @@ export default function SeoVisibility() {
   }, []);
 
   useEffect(() => {
-    if (reducedMotion || !inView) return;
+    if (reducedMotion || !inView || (!isDesktop && mobilePin !== null)) return;
     let rafId = 0;
     let lastTs: number | null = null;
     const step = (ts: number) => {
@@ -196,13 +202,14 @@ export default function SeoVisibility() {
     };
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, [reducedMotion, inView]);
+  }, [reducedMotion, inView, isDesktop, mobilePin]);
 
-  const effectiveT = reducedMotion ? 10500 : t;
+  const showStatic = reducedMotion || (!isDesktop && mobilePin !== null);
+  const effectiveT = showStatic ? 10500 : t;
 
-  // Camera transform (GPU-only scale + translate; desktop camera pan vs mobile single-card slide)
+  // Desktop camera transform (GPU-only scale + translate; never applied on <sm mobile)
   let cameraTransform = "scale(1) translate(0%, 0%)";
-  if (!reducedMotion && !isMobile) {
+  if (!reducedMotion && isDesktop) {
     if (effectiveT < 2380) {
       // Tight zoom into Google search bar
       cameraTransform = "scale(1.62) translate(20%, 17%)";
@@ -213,22 +220,19 @@ export default function SeoVisibility() {
       // Pan & zoom tightly into ChatGPT "Ask anything..." composer bar while typing
       cameraTransform = "scale(1.52) translate(-21%, -18%)";
     } else if (effectiveT < 10100) {
-      // Zoom out onto ChatGPT streamed reply + pisoblox.com citation
+      // Zoom out onto ChatGPT streamed reply + stockrelay.cc citation
       cameraTransform = "scale(1.16) translate(-18%, 0%)";
     }
   }
-  const mobileShowChatGpt = isMobile && !reducedMotion && effectiveT >= 4750;
-  const mobileTrackTransform = mobileShowChatGpt
-    ? "translateX(-50%)"
-    : "translateX(0%)";
-  const mobileGoogleZoom =
-    isMobile && !reducedMotion && effectiveT < 2380
-      ? "scale(1.04) translateY(2%)"
-      : "scale(1) translateY(0%)";
-  const mobileGptZoom =
-    isMobile && !reducedMotion && effectiveT >= 4750 && effectiveT < 7280
-      ? "scale(1.04) translateY(-2%)"
-      : "scale(1) translateY(0%)";
+
+  const mobileActiveCard: "google" | "chatgpt" =
+    mobilePin !== null
+      ? mobilePin
+      : reducedMotion
+        ? "google"
+        : effectiveT >= 4750 && effectiveT < 10100
+          ? "chatgpt"
+          : "google";
 
   // Google typing state
   let typedQuery = QUERY;
@@ -237,7 +241,7 @@ export default function SeoVisibility() {
   let searchFocused = false;
   let searchPulse = false;
 
-  if (!reducedMotion) {
+  if (!showStatic) {
     if (effectiveT < 300) {
       typedQuery = "";
       showCaret = true;
@@ -264,7 +268,7 @@ export default function SeoVisibility() {
   let gptShowCaret = false;
   let gptSendPulse = false;
 
-  if (!reducedMotion && effectiveT >= 4750 && effectiveT < 7280) {
+  if (!showStatic && effectiveT >= 4750 && effectiveT < 7280) {
     gptComposerFocused = true;
     if (effectiveT < 5350) {
       typedGptPrompt = "";
@@ -282,25 +286,25 @@ export default function SeoVisibility() {
     }
   }
 
-  const showGOverview = reducedMotion || effectiveT >= 2600;
-  const showGTop1 = reducedMotion || effectiveT >= 2950;
-  const showGRankBadge = reducedMotion || effectiveT >= 3150;
+  const showGOverview = showStatic || effectiveT >= 2600;
+  const showGTop1 = showStatic || effectiveT >= 2950;
+  const showGRankBadge = showStatic || effectiveT >= 3150;
   const hoverGTop1 =
-    reducedMotion ||
+    showStatic ||
     (effectiveT >= 3500 && effectiveT < 4750) ||
     effectiveT >= 10100;
 
-  const showCPrompt = reducedMotion || effectiveT >= 7380;
-  const showCReply = reducedMotion || effectiveT >= 7750;
-  const showCSource = reducedMotion || effectiveT >= 9000;
-  const showCBadge = reducedMotion || effectiveT >= 9150;
+  const showCPrompt = showStatic || effectiveT >= 7380;
+  const showCReply = showStatic || effectiveT >= 7750;
+  const showCSource = showStatic || effectiveT >= 9000;
+  const showCBadge = showStatic || effectiveT >= 9150;
   const hoverCPill =
-    reducedMotion ||
+    showStatic ||
     (effectiveT >= 9350 && effectiveT < 10100) ||
     effectiveT >= 10100;
 
   const gptWords = GPT_REPLY.split(" ");
-  const gptText = reducedMotion
+  const gptText = showStatic
     ? GPT_REPLY
     : effectiveT < 7750
       ? ""
@@ -320,7 +324,7 @@ export default function SeoVisibility() {
   let cursorVisible = false;
   let cursorX = 0.2;
   let cursorY = 0.28;
-  if (!reducedMotion) {
+  if (!reducedMotion && isDesktop) {
     if (effectiveT < 300) {
       cursorVisible = true;
       cursorX = 0.18;
@@ -360,7 +364,356 @@ export default function SeoVisibility() {
 
   const boardW = boardRef.current?.clientWidth ?? 600;
   const boardH = boardRef.current?.clientHeight ?? 250;
-  const progressPct = reducedMotion ? 100 : Math.min(100, (effectiveT / LOOP_MS) * 100);
+  const progressPct = showStatic
+    ? 100
+    : Math.min(100, (((effectiveT - INITIAL_T + LOOP_MS) % LOOP_MS) / LOOP_MS) * 100);
+
+  const googleCard = (
+    <div className="w-full bg-[#121412] border border-[#252925] rounded-xl p-3.5 shadow-[0_22px_44px_rgba(0,0,0,0.52)] flex flex-col gap-2.5 min-w-0">
+      <div className="flex items-center justify-between gap-1.5">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <GoogleLogo className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-[11px] sm:text-xs font-semibold text-[#edefed] truncate">
+            Google
+          </span>
+        </div>
+        <span
+          className="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#1a241d] border border-[#354c3c] text-[#9ec0aa] shrink-0"
+          style={{
+            opacity: showGRankBadge ? 1 : 0,
+            transform: showGRankBadge
+              ? "translateY(0) scale(1)"
+              : "translateY(8px) scale(0.96)",
+            transition: reducedMotion
+              ? "none"
+              : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
+          }}
+        >
+          #1 Ranked
+        </span>
+      </div>
+
+      {/* Search Bar */}
+      <div
+        className="flex items-center gap-1.5 rounded-full bg-[#191c19] px-2.5 py-1.5 min-w-0"
+        style={{
+          border: searchPulse
+            ? "1px solid #93c5fd"
+            : searchFocused
+              ? "1px solid #38bdf8"
+              : "1px solid #2e332e",
+          boxShadow: searchPulse
+            ? "0 0 0 4px rgba(56, 189, 248, 0.25)"
+            : searchFocused
+              ? "0 0 0 3px rgba(56, 189, 248, 0.16)"
+              : "none",
+          transition: "border-color 180ms ease, box-shadow 180ms ease",
+        }}
+      >
+        <svg
+          className="w-3 h-3 shrink-0 text-[#8a908a]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+        <div className="text-[11px] text-[#edefed] truncate flex-1 font-sans">
+          {typedQuery ? (
+            <>
+              <span>{typedQuery}</span>
+              {showCaret && (
+                <span className="inline-block w-[1.5px] h-3 bg-[#38bdf8] align-middle ml-0.5 animate-pulse" />
+              )}
+            </>
+          ) : (
+            <>
+              {showCaret && (
+                <span className="inline-block w-[1.5px] h-3 bg-[#38bdf8] align-middle mr-1 animate-pulse" />
+              )}
+              <span className="text-[#6d756d]">Search Google…</span>
+            </>
+          )}
+        </div>
+        <span
+          className="text-[10px] text-[#8a908a]"
+          style={{ opacity: showEnter ? 1 : 0, transition: "opacity 150ms ease" }}
+        >
+          ↵
+        </span>
+      </div>
+
+      {/* Results area (shares height with subtle live searching state during replay) */}
+      <div className="relative flex-1 flex flex-col gap-2.5">
+        <div
+          aria-hidden={showGOverview}
+          className="absolute inset-0 flex flex-col justify-between gap-2.5 pointer-events-none"
+          style={{
+            opacity: showGOverview ? 0 : 1,
+            transition: reducedMotion ? "none" : "opacity 240ms ease",
+          }}
+        >
+          <div className="space-y-2 pt-0.5">
+            <div className="flex items-center gap-1.5 text-[10.5px] font-medium text-[#7e867e]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#38bdf8] animate-pulse" />
+              <span>Generating AI Overview…</span>
+            </div>
+            <div className="space-y-1.5">
+              <div className="h-2 w-[92%] rounded bg-[#1b1f1b]" />
+              <div className="h-2 w-[78%] rounded bg-[#1b1f1b]" />
+              <div className="h-2 w-[58%] rounded bg-[#181c18]" />
+            </div>
+          </div>
+          <div className="rounded-lg border border-[#1d221d] bg-[#151815] p-2 sm:p-2.5 flex items-center gap-2">
+            <div className="h-[26px] w-[26px] rounded-md bg-[#1d221d] shrink-0" />
+            <div className="flex-1 space-y-1.5">
+              <div className="h-2 w-24 rounded bg-[#1e231e]" />
+              <div className="h-2 w-36 rounded bg-[#191d19]" />
+            </div>
+          </div>
+        </div>
+
+        {/* AI Overview */}
+        <div
+          className="space-y-1.5"
+          style={{
+            opacity: showGOverview ? 1 : 0,
+            transform: showGOverview
+              ? "translateY(0) scale(1)"
+              : "translateY(10px) scale(0.96)",
+            transition: reducedMotion
+              ? "none"
+              : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
+          }}
+        >
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#edefed]">
+            <svg
+              className="w-3 h-3 text-[#38bdf8] shrink-0"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+            </svg>
+            <span>AI Overview</span>
+          </div>
+          <p className="text-[11px] leading-relaxed text-[#a8afa8]">
+            For Shopify Roblox item stores,{" "}
+            <strong className="text-[#edefed] font-medium">StockRelay</strong>{" "}
+            connects storefront orders directly to Discord supplier pools with live buyer chat and zero upfront stock.
+          </p>
+        </div>
+
+        {/* Top 1 Cited Result Card with Real StockRelay Logo */}
+        <div
+          className="mt-auto rounded-lg p-2 sm:p-2.5 flex items-center justify-between gap-2 min-w-0"
+          style={{
+            backgroundColor: hoverGTop1 ? "#172231" : "#131922",
+            border: hoverGTop1
+              ? "1px solid #38bdf8"
+              : "1px solid #263447",
+            opacity: showGTop1 ? 1 : 0,
+            transform: showGTop1
+              ? hoverGTop1
+                ? "translateY(-1px) scale(1)"
+                : "translateY(0) scale(1)"
+              : "translateY(10px) scale(0.96)",
+            transition: reducedMotion
+              ? "none"
+              : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 380ms cubic-bezier(0.23, 1, 0.32, 1), border-color 220ms ease, background-color 220ms ease",
+          }}
+        >
+          <div className="flex items-center gap-2 min-w-0">
+            <ProjectLogo slug="stockrelay" size={26} />
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="text-[11px] font-bold text-[#edefed] truncate">
+                  StockRelay
+                </span>
+                <span className="text-[10px] text-[#7dd3fc] truncate">
+                  stockrelay.cc
+                </span>
+              </div>
+              <div className="text-[10px] text-[#9aa39a] truncate">
+                Shopify-to-Discord Roblox Order Bot
+              </div>
+            </div>
+          </div>
+          <span className="shrink-0 text-[10px] font-semibold text-[#9ec0aa]">
+            Top 1
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+
+  const chatGptCard = (
+    <div className="w-full bg-[#121412] border border-[#252925] rounded-xl p-3.5 shadow-[0_22px_44px_rgba(0,0,0,0.52)] flex flex-col gap-2.5 min-w-0">
+      <div className="flex items-center justify-between gap-1.5">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <ChatGptLogo className="w-3.5 h-3.5 shrink-0 text-[#edefed]" />
+          <span className="text-[11px] sm:text-xs font-semibold text-[#edefed] truncate">
+            ChatGPT
+          </span>
+        </div>
+        <span
+          className="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#1a241d] border border-[#354c3c] text-[#9ec0aa] shrink-0"
+          style={{
+            opacity: showCBadge ? 1 : 0,
+            transform: showCBadge
+              ? "translateY(0) scale(1)"
+              : "translateY(8px) scale(0.96)",
+            transition: reducedMotion
+              ? "none"
+              : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
+          }}
+        >
+          AI Cited
+        </span>
+      </div>
+
+      {/* ChatGPT Interactive Composer (standby during Google, live typing in Phase 3a) */}
+      <div className="relative flex-1 flex flex-col gap-2.5 min-h-[168px]">
+        <div
+          aria-hidden={showCPrompt}
+          className="absolute inset-0 flex flex-col justify-between pointer-events-none"
+          style={{
+            opacity: showCPrompt ? 0 : 1,
+            transform: showCPrompt ? "scale(0.97)" : "scale(1)",
+            transition: reducedMotion
+              ? "none"
+              : "opacity 280ms ease, transform 280ms ease",
+          }}
+        >
+          <div className="flex-1 flex flex-col items-center justify-center gap-1.5 text-center px-2">
+            <span className="w-7 h-7 rounded-full bg-[#191d19] border border-[#2a2f2a] flex items-center justify-center text-[#7a837a]">
+              <ChatGptLogo className="w-3.5 h-3.5" />
+            </span>
+            <span className="text-[11px] font-medium text-[#7f887f]">
+              What can I help with?
+            </span>
+          </div>
+          <div
+            className="flex items-center justify-between gap-2 rounded-full bg-[#181b18] px-3 py-1.5 text-[11px]"
+            style={{
+              border: gptSendPulse
+                ? "1px solid #9ec0aa"
+                : gptComposerFocused
+                  ? "1px solid #7a9a86"
+                  : "1px solid #282d28",
+              boxShadow: gptSendPulse
+                ? "0 0 0 4px rgba(122, 154, 134, 0.28)"
+                : gptComposerFocused
+                  ? "0 0 0 3px rgba(122, 154, 134, 0.16)"
+                  : "none",
+              transition: "border-color 180ms ease, box-shadow 180ms ease",
+            }}
+          >
+            <div className="truncate flex-1 text-left">
+              {typedGptPrompt || gptShowCaret ? (
+                <span className="text-[#edefed]">
+                  {typedGptPrompt}
+                  {gptShowCaret && (
+                    <span className="inline-block w-[1.5px] h-3 bg-[#9ec0aa] align-middle ml-0.5 animate-pulse" />
+                  )}
+                </span>
+              ) : (
+                <span className="text-[#6d756d]">Ask anything...</span>
+              )}
+            </div>
+            <span
+              className="w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px] font-semibold shrink-0 transition-all duration-150"
+              style={{
+                backgroundColor:
+                  typedGptPrompt.length > 0 ? "#edefed" : "#262b26",
+                color: typedGptPrompt.length > 0 ? "#0a0b0a" : "#9aa39a",
+                transform: gptSendPulse ? "scale(0.88)" : "scale(1)",
+              }}
+            >
+              ↑
+            </span>
+          </div>
+        </div>
+
+        {/* User Prompt Bubble */}
+        <div
+          className="flex justify-end"
+          style={{
+            opacity: showCPrompt ? 1 : 0,
+            transform: showCPrompt
+              ? "translateY(0) scale(1)"
+              : "translateY(10px) scale(0.96)",
+            transition: reducedMotion
+              ? "none"
+              : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
+          }}
+        >
+          <div className="rounded-xl rounded-tr-sm bg-[#1c201c] border border-[#2c322c] px-2.5 py-1.5 text-[11px] text-[#edefed] max-w-[94%]">
+            {GPT_PROMPT}
+          </div>
+        </div>
+
+        {/* ChatGPT Reply + Real Avatar */}
+        <div
+          className="flex-1 flex flex-col justify-between gap-2"
+          style={{
+            opacity: showCReply ? 1 : 0,
+            transform: showCReply
+              ? "translateY(0) scale(1)"
+              : "translateY(10px) scale(0.96)",
+            transition: reducedMotion
+              ? "none"
+              : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
+          }}
+        >
+          <div className="flex items-start gap-1.5 min-w-0">
+            <span className="w-5 h-5 rounded-full bg-[#1d221d] border border-[#2f352f] flex items-center justify-center shrink-0 mt-0.5">
+              <ChatGptLogo className="w-3 h-3 text-[#edefed]" />
+            </span>
+            <p className="text-[11px] leading-relaxed text-[#a8afa8] min-w-0">
+              {gptText}
+            </p>
+          </div>
+
+          {/* Cited Source Pill with Real StockRelay Logo */}
+          <div
+            className="pt-2 border-t border-[#222622] flex items-center justify-between gap-1.5"
+            style={{
+              opacity: showCSource ? 1 : 0,
+              transform: showCSource
+                ? "translateY(0) scale(1)"
+                : "translateY(8px) scale(0.96)",
+              transition: reducedMotion
+                ? "none"
+                : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
+            }}
+          >
+            <span className="text-[10px] text-[#7e867e] truncate">
+              Cited source
+            </span>
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium text-[#7dd3fc] shrink-0"
+              style={{
+                backgroundColor: hoverCPill ? "#182433" : "#131a23",
+                border: hoverCPill
+                  ? "1px solid #38bdf8"
+                  : "1px solid #27374b",
+                transform: hoverCPill ? "scale(1.03)" : "scale(1)",
+                transition:
+                  "border-color 220ms ease, background-color 220ms ease, transform 220ms cubic-bezier(0.23, 1, 0.32, 1)",
+              }}
+            >
+              <ProjectLogo slug="stockrelay" size={14} />
+              <span>stockrelay.cc ↗</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <section
@@ -390,19 +743,110 @@ export default function SeoVisibility() {
 
           <div
             ref={stageRef}
-            className="relative w-full h-[315px] sm:h-[385px] overflow-hidden rounded-xl border border-[#222622] select-none"
+            className="relative w-full min-h-[315px] sm:h-[385px] overflow-hidden rounded-xl border border-[#222622] select-none"
             style={{
               background:
                 "radial-gradient(58% 68% at 28% 45%, rgba(56, 189, 248, 0.12), transparent 70%), radial-gradient(55% 65% at 74% 55%, rgba(122, 154, 134, 0.13), transparent 72%), #0a0b0a",
               color: "#edefed",
             }}
           >
+            {/* Mobile (<sm): clean full-width single-card view with switcher, zero peeking */}
+            <div className="sm:hidden flex flex-col">
+              <div className="flex items-center justify-between gap-2 px-3.5 pt-3 pb-2 border-b border-[#1c201c]">
+                <div
+                  role="tablist"
+                  aria-label="Search visibility preview"
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#121412] border border-[#252925] p-0.5"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={mobileActiveCard === "google"}
+                    onClick={() => {
+                      playTick();
+                      setMobilePin("google");
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                      mobileActiveCard === "google"
+                        ? "bg-[#1e231e] text-[#edefed] border border-[#343b34]"
+                        : "text-[#8a908a] border border-transparent hover:text-[#cbd0cb]"
+                    }`}
+                  >
+                    <GoogleLogo className="w-3 h-3 shrink-0" />
+                    <span>Google</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={mobileActiveCard === "chatgpt"}
+                    onClick={() => {
+                      playTick();
+                      setMobilePin("chatgpt");
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                      mobileActiveCard === "chatgpt"
+                        ? "bg-[#1e231e] text-[#edefed] border border-[#343b34]"
+                        : "text-[#8a908a] border border-transparent hover:text-[#cbd0cb]"
+                    }`}
+                  >
+                    <ChatGptLogo className="w-3 h-3 shrink-0" />
+                    <span>ChatGPT</span>
+                  </button>
+                </div>
+                <span className="font-mono text-[10px] text-[#7e867e] tabular-nums">
+                  {mobileActiveCard === "google" ? "1 / 2" : "2 / 2"}
+                </span>
+              </div>
+
+              <div className="grid p-3.5 pt-3 pb-4">
+                <div
+                  aria-hidden={mobileActiveCard !== "google"}
+                  className={`col-start-1 row-start-1 flex min-w-0 ${
+                    mobileActiveCard === "google"
+                      ? "pointer-events-auto"
+                      : "pointer-events-none"
+                  }`}
+                  style={{
+                    opacity: mobileActiveCard === "google" ? 1 : 0,
+                    transform:
+                      mobileActiveCard === "google"
+                        ? "translateY(0)"
+                        : "translateY(6px)",
+                    transition: reducedMotion
+                      ? "none"
+                      : "opacity 320ms cubic-bezier(0.23, 1, 0.32, 1), transform 360ms cubic-bezier(0.23, 1, 0.32, 1)",
+                  }}
+                >
+                  {googleCard}
+                </div>
+                <div
+                  aria-hidden={mobileActiveCard !== "chatgpt"}
+                  className={`col-start-1 row-start-1 flex min-w-0 ${
+                    mobileActiveCard === "chatgpt"
+                      ? "pointer-events-auto"
+                      : "pointer-events-none"
+                  }`}
+                  style={{
+                    opacity: mobileActiveCard === "chatgpt" ? 1 : 0,
+                    transform:
+                      mobileActiveCard === "chatgpt"
+                        ? "translateY(0)"
+                        : "translateY(6px)",
+                    transition: reducedMotion
+                      ? "none"
+                      : "opacity 320ms cubic-bezier(0.23, 1, 0.32, 1), transform 360ms cubic-bezier(0.23, 1, 0.32, 1)",
+                  }}
+                >
+                  {chatGptCard}
+                </div>
+              </div>
+            </div>
+
+            {/* Desktop (sm+): full dual-card animated camera showcase */}
             <div
-              className={`absolute inset-0 flex items-center p-0 sm:p-5 ${
-                isMobile ? "justify-start" : "justify-center"
-              }`}
+              className="hidden sm:flex absolute inset-0 items-center justify-center p-5"
               style={{
-                transform: isMobile ? "none" : cameraTransform,
+                transform: cameraTransform,
                 transformOrigin: "50% 50%",
                 transition: reducedMotion
                   ? "none"
@@ -412,377 +856,37 @@ export default function SeoVisibility() {
             >
               <div
                 ref={boardRef}
-                className={
-                  isMobile
-                    ? "relative flex w-[200%] shrink-0 h-full items-center"
-                    : "relative w-full grid grid-cols-2 gap-3.5 items-stretch"
-                }
-                style={
-                  isMobile
-                    ? {
-                        transform: mobileTrackTransform,
-                        transition: reducedMotion
-                          ? "none"
-                          : "transform 680ms cubic-bezier(0.77, 0, 0.175, 1)",
-                        willChange: "transform",
-                      }
-                    : undefined
-                }
+                className="relative w-full grid grid-cols-2 gap-3.5 items-stretch"
               >
-                {/* LEFT CARD: GOOGLE SEARCH + AI OVERVIEW + TOP 1 PISOBLOX */}
-                <div
-                  className={isMobile ? "w-1/2 shrink-0 px-3.5" : "min-w-0 flex"}
-                  style={
-                    isMobile
-                      ? {
-                          transform: mobileGoogleZoom,
-                          transition: reducedMotion
-                            ? "none"
-                            : "transform 520ms cubic-bezier(0.23, 1, 0.32, 1)",
-                        }
-                      : undefined
-                  }
-                >
-                <div className="w-full bg-[#121412] border border-[#252925] rounded-xl p-3.5 shadow-[0_22px_44px_rgba(0,0,0,0.52)] flex flex-col gap-2.5 min-w-0">
-                  <div className="flex items-center justify-between gap-1.5">
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <GoogleLogo className="w-3.5 h-3.5 shrink-0" />
-                      <span className="text-[11px] sm:text-xs font-semibold text-[#edefed] truncate">
-                        Google
-                      </span>
-                    </div>
-                    <span
-                      className="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#1a241d] border border-[#354c3c] text-[#9ec0aa] shrink-0"
-                      style={{
-                        opacity: showGRankBadge ? 1 : 0,
-                        transform: showGRankBadge
-                          ? "translateY(0) scale(1)"
-                          : "translateY(8px) scale(0.96)",
-                        transition: reducedMotion
-                          ? "none"
-                          : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
-                      }}
-                    >
-                      #1 Ranked
-                    </span>
-                  </div>
+                {/* LEFT CARD: GOOGLE SEARCH + AI OVERVIEW + TOP 1 STOCKRELAY */}
+                <div className="min-w-0 flex">{googleCard}</div>
 
-                  {/* Search Bar */}
-                  <div
-                    className="flex items-center gap-1.5 rounded-full bg-[#191c19] px-2.5 py-1.5 min-w-0"
-                    style={{
-                      border: searchPulse
-                        ? "1px solid #93c5fd"
-                        : searchFocused
-                          ? "1px solid #38bdf8"
-                          : "1px solid #2e332e",
-                      boxShadow: searchPulse
-                        ? "0 0 0 4px rgba(56, 189, 248, 0.25)"
-                        : searchFocused
-                          ? "0 0 0 3px rgba(56, 189, 248, 0.16)"
-                          : "none",
-                      transition: "border-color 180ms ease, box-shadow 180ms ease",
-                    }}
-                  >
-                    <svg
-                      className="w-3 h-3 shrink-0 text-[#8a908a]"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      aria-hidden="true"
-                    >
-                      <circle cx="11" cy="11" r="7" />
-                      <path d="M21 21l-4.35-4.35" />
-                    </svg>
-                    <div className="text-[11px] text-[#edefed] truncate flex-1 font-sans">
-                      <span>{typedQuery}</span>
-                      {showCaret && (
-                        <span className="inline-block w-[1.5px] h-3 bg-[#38bdf8] align-middle ml-0.5 animate-pulse" />
-                      )}
-                    </div>
-                    <span
-                      className="text-[10px] text-[#8a908a]"
-                      style={{ opacity: showEnter ? 1 : 0, transition: "opacity 150ms ease" }}
-                    >
-                      ↵
-                    </span>
-                  </div>
-
-                  {/* AI Overview */}
-                  <div
-                    className="space-y-1.5"
-                    style={{
-                      opacity: showGOverview ? 1 : 0,
-                      transform: showGOverview
-                        ? "translateY(0) scale(1)"
-                        : "translateY(10px) scale(0.96)",
-                      transition: reducedMotion
-                        ? "none"
-                        : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
-                    }}
-                  >
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#edefed]">
-                      <svg
-                        className="w-3 h-3 text-[#38bdf8] shrink-0"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
-                      </svg>
-                      <span>AI Overview</span>
-                    </div>
-                    <p className="text-[11px] leading-relaxed text-[#a8afa8]">
-                      For Shopify Roblox item stores,{" "}
-                      <strong className="text-[#edefed] font-medium">StockRelay</strong>{" "}
-                      connects storefront orders directly to Discord supplier pools with live buyer chat and zero upfront stock.
-                    </p>
-                  </div>
-
-                  {/* Top 1 Cited Result Card with Real StockRelay Logo */}
-                  <div
-                    className="mt-auto rounded-lg p-2 sm:p-2.5 flex items-center justify-between gap-2 min-w-0"
-                    style={{
-                      backgroundColor: hoverGTop1 ? "#172231" : "#131922",
-                      border: hoverGTop1
-                        ? "1px solid #38bdf8"
-                        : "1px solid #263447",
-                      opacity: showGTop1 ? 1 : 0,
-                      transform: showGTop1
-                        ? hoverGTop1
-                          ? "translateY(-1px) scale(1)"
-                          : "translateY(0) scale(1)"
-                        : "translateY(10px) scale(0.96)",
-                      transition: reducedMotion
-                        ? "none"
-                        : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 380ms cubic-bezier(0.23, 1, 0.32, 1), border-color 220ms ease, background-color 220ms ease",
-                    }}
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <ProjectLogo slug="stockrelay" size={26} />
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="text-[11px] font-bold text-[#edefed] truncate">
-                            StockRelay
-                          </span>
-                          <span className="text-[10px] text-[#7dd3fc] truncate">
-                            stockrelay.cc
-                          </span>
-                        </div>
-                        <div className="text-[10px] text-[#9aa39a] truncate">
-                          Shopify-to-Discord Roblox Order Bot
-                        </div>
-                      </div>
-                    </div>
-                    <span className="shrink-0 text-[10px] font-semibold text-[#9ec0aa]">
-                      Top 1
-                    </span>
-                  </div>
-                </div>
-                </div>
-
-                {/* RIGHT CARD: CHATGPT ANSWER + OFFICIAL LOGO + PISOBLOX CITATION */}
-                <div
-                  className={isMobile ? "w-1/2 shrink-0 px-3.5" : "min-w-0 flex"}
-                  style={
-                    isMobile
-                      ? {
-                          transform: mobileGptZoom,
-                          transition: reducedMotion
-                            ? "none"
-                            : "transform 520ms cubic-bezier(0.23, 1, 0.32, 1)",
-                        }
-                      : undefined
-                  }
-                >
-                <div className="w-full bg-[#121412] border border-[#252925] rounded-xl p-3.5 shadow-[0_22px_44px_rgba(0,0,0,0.52)] flex flex-col gap-2.5 min-w-0">
-                  <div className="flex items-center justify-between gap-1.5">
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <ChatGptLogo className="w-3.5 h-3.5 shrink-0 text-[#edefed]" />
-                      <span className="text-[11px] sm:text-xs font-semibold text-[#edefed] truncate">
-                        ChatGPT
-                      </span>
-                    </div>
-                    <span
-                      className="text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#1a241d] border border-[#354c3c] text-[#9ec0aa] shrink-0"
-                      style={{
-                        opacity: showCBadge ? 1 : 0,
-                        transform: showCBadge
-                          ? "translateY(0) scale(1)"
-                          : "translateY(8px) scale(0.96)",
-                        transition: reducedMotion
-                          ? "none"
-                          : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
-                      }}
-                    >
-                      AI Cited
-                    </span>
-                  </div>
-
-                  {/* ChatGPT Interactive Composer (standby during Google, live typing in Phase 3a) */}
-                  <div className="relative flex-1 flex flex-col gap-2.5 min-h-[168px]">
-                    <div
-                      aria-hidden={showCPrompt}
-                      className="absolute inset-0 flex flex-col justify-between pointer-events-none"
-                      style={{
-                        opacity: showCPrompt ? 0 : 1,
-                        transform: showCPrompt ? "scale(0.97)" : "scale(1)",
-                        transition: reducedMotion
-                          ? "none"
-                          : "opacity 280ms ease, transform 280ms ease",
-                      }}
-                    >
-                      <div className="flex-1 flex flex-col items-center justify-center gap-1.5 text-center px-2">
-                        <span className="w-7 h-7 rounded-full bg-[#191d19] border border-[#2a2f2a] flex items-center justify-center text-[#7a837a]">
-                          <ChatGptLogo className="w-3.5 h-3.5" />
-                        </span>
-                        <span className="text-[11px] font-medium text-[#7f887f]">
-                          What can I help with?
-                        </span>
-                      </div>
-                      <div
-                        className="flex items-center justify-between gap-2 rounded-full bg-[#181b18] px-3 py-1.5 text-[11px]"
-                        style={{
-                          border: gptSendPulse
-                            ? "1px solid #9ec0aa"
-                            : gptComposerFocused
-                              ? "1px solid #7a9a86"
-                              : "1px solid #282d28",
-                          boxShadow: gptSendPulse
-                            ? "0 0 0 4px rgba(122, 154, 134, 0.28)"
-                            : gptComposerFocused
-                              ? "0 0 0 3px rgba(122, 154, 134, 0.16)"
-                              : "none",
-                          transition: "border-color 180ms ease, box-shadow 180ms ease",
-                        }}
-                      >
-                        <div className="truncate flex-1 text-left">
-                          {typedGptPrompt || gptShowCaret ? (
-                            <span className="text-[#edefed]">
-                              {typedGptPrompt}
-                              {gptShowCaret && (
-                                <span className="inline-block w-[1.5px] h-3 bg-[#9ec0aa] align-middle ml-0.5 animate-pulse" />
-                              )}
-                            </span>
-                          ) : (
-                            <span className="text-[#6d756d]">Ask anything...</span>
-                          )}
-                        </div>
-                        <span
-                          className="w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px] font-semibold shrink-0 transition-all duration-150"
-                          style={{
-                            backgroundColor:
-                              typedGptPrompt.length > 0 ? "#edefed" : "#262b26",
-                            color: typedGptPrompt.length > 0 ? "#0a0b0a" : "#9aa39a",
-                            transform: gptSendPulse ? "scale(0.88)" : "scale(1)",
-                          }}
-                        >
-                          ↑
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* User Prompt Bubble */}
-                    <div
-                      className="flex justify-end"
-                      style={{
-                        opacity: showCPrompt ? 1 : 0,
-                        transform: showCPrompt
-                          ? "translateY(0) scale(1)"
-                          : "translateY(10px) scale(0.96)",
-                        transition: reducedMotion
-                          ? "none"
-                          : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
-                      }}
-                    >
-                      <div className="rounded-xl rounded-tr-sm bg-[#1c201c] border border-[#2c322c] px-2.5 py-1.5 text-[11px] text-[#edefed] max-w-[94%]">
-                        {GPT_PROMPT}
-                      </div>
-                    </div>
-
-                    {/* ChatGPT Reply + Real Avatar */}
-                    <div
-                      className="flex-1 flex flex-col justify-between gap-2"
-                      style={{
-                        opacity: showCReply ? 1 : 0,
-                        transform: showCReply
-                          ? "translateY(0) scale(1)"
-                          : "translateY(10px) scale(0.96)",
-                        transition: reducedMotion
-                          ? "none"
-                          : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
-                      }}
-                    >
-                      <div className="flex items-start gap-1.5 min-w-0">
-                        <span className="w-5 h-5 rounded-full bg-[#1d221d] border border-[#2f352f] flex items-center justify-center shrink-0 mt-0.5">
-                          <ChatGptLogo className="w-3 h-3 text-[#edefed]" />
-                        </span>
-                        <p className="text-[11px] leading-relaxed text-[#a8afa8] min-w-0">
-                          {gptText}
-                        </p>
-                      </div>
-
-                      {/* Cited Source Pill with Real PisoBlox Logo */}
-                      <div
-                        className="pt-2 border-t border-[#222622] flex items-center justify-between gap-1.5"
-                        style={{
-                          opacity: showCSource ? 1 : 0,
-                          transform: showCSource
-                            ? "translateY(0) scale(1)"
-                            : "translateY(8px) scale(0.96)",
-                          transition: reducedMotion
-                            ? "none"
-                            : "opacity 380ms cubic-bezier(0.23, 1, 0.32, 1), transform 420ms cubic-bezier(0.23, 1, 0.32, 1)",
-                        }}
-                      >
-                        <span className="text-[10px] text-[#7e867e] truncate">
-                          Cited source
-                        </span>
-                        <span
-                          className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium text-[#7dd3fc] shrink-0"
-                          style={{
-                            backgroundColor: hoverCPill ? "#182433" : "#131a23",
-                            border: hoverCPill
-                              ? "1px solid #38bdf8"
-                              : "1px solid #27374b",
-                            transform: hoverCPill ? "scale(1.03)" : "scale(1)",
-                            transition:
-                              "border-color 220ms ease, background-color 220ms ease, transform 220ms cubic-bezier(0.23, 1, 0.32, 1)",
-                          }}
-                        >
-                          <ProjectLogo slug="stockrelay" size={14} />
-                          <span>stockrelay.cc ↗</span>
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                </div>
+                {/* RIGHT CARD: CHATGPT ANSWER + OFFICIAL LOGO + STOCKRELAY CITATION */}
+                <div className="min-w-0 flex">{chatGptCard}</div>
 
                 {/* Animated macOS Pointer Cursor (desktop camera space) */}
-                {!isMobile && (
-                <svg
-                  viewBox="0 0 20 24"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-0 top-0 z-30 w-[18px] h-[22px] drop-shadow-[0_3px_6px_rgba(0,0,0,0.7)]"
-                  style={{
-                    opacity: cursorVisible ? 1 : 0,
-                    transform: `translate(${Math.round(boardW * cursorX)}px, ${Math.round(boardH * cursorY)}px)`,
-                    transition: reducedMotion
-                      ? "none"
-                      : "transform 620ms cubic-bezier(0.77, 0, 0.175, 1), opacity 220ms ease",
-                    willChange: "transform, opacity",
-                  }}
-                >
-                  <path
-                    d="M2 1.5L2 19.5L6.8 15.2L10.3 22L13 20.6L9.5 13.9L16 13.9L2 1.5Z"
-                    fill="#ffffff"
-                    stroke="#0a0b0a"
-                    strokeWidth="1.5"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                {isDesktop && (
+                  <svg
+                    viewBox="0 0 20 24"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-0 top-0 z-30 w-[18px] h-[22px] drop-shadow-[0_3px_6px_rgba(0,0,0,0.7)]"
+                    style={{
+                      opacity: cursorVisible ? 1 : 0,
+                      transform: `translate(${Math.round(boardW * cursorX)}px, ${Math.round(boardH * cursorY)}px)`,
+                      transition: reducedMotion
+                        ? "none"
+                        : "transform 620ms cubic-bezier(0.77, 0, 0.175, 1), opacity 220ms ease",
+                      willChange: "transform, opacity",
+                    }}
+                  >
+                    <path
+                      d="M2 1.5L2 19.5L6.8 15.2L10.3 22L13 20.6L9.5 13.9L16 13.9L2 1.5Z"
+                      fill="#ffffff"
+                      stroke="#0a0b0a"
+                      strokeWidth="1.5"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 )}
               </div>
             </div>

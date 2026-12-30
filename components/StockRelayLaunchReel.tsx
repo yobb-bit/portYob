@@ -144,7 +144,7 @@ declare global {
 export default function StockRelayLaunchReel() {
   const frameRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
-  const [t, setT] = useState(0);
+  const [t, setT] = useState(950);
   const [playing, setPlaying] = useState(true);
   const [inView, setInView] = useState(false);
   const [showCaptions, setShowCaptions] = useState(true);
@@ -311,16 +311,44 @@ export default function StockRelayLaunchReel() {
     Math.floor(progress(s8Local, 850, 1250) * outroSub.length)
   );
 
+  const chapterCounter = `${String(currentChapterIdx + 1).padStart(2, "0")} / ${String(
+    CHAPTERS.length
+  ).padStart(2, "0")}`;
+
   return (
-    <div className="space-y-3">
+    <div
+      className={
+        exportMode
+          ? ""
+          : "overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 dark:bg-[#181512] shadow-card dark:shadow-none"
+      }
+    >
+      {/* Top reel chrome bar (hidden during MP4 export) */}
+      {!exportMode && (
+        <div className="flex items-center justify-between gap-3 border-b border-gray-200 bg-gray-50 dark:bg-[#181512] px-3.5 py-2 sm:px-4">
+          <div className="flex items-center gap-2 min-w-0">
+            <span
+              aria-hidden="true"
+              className={`h-2 w-2 shrink-0 rounded-full ${
+                playing ? "bg-accent pulse-dot" : "bg-gray-400"
+              }`}
+            />
+            <span className="font-mono text-[10px] uppercase tracking-wider text-gray-500 truncate">
+              stockrelay.cc · {playing ? "playing" : "paused"}
+            </span>
+          </div>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-gray-400 tabular shrink-0">
+            scene {chapterCounter}
+          </span>
+        </div>
+      )}
+
       {/* 16:9 Cinema Frame */}
       <div
         ref={frameRef}
         id="stockrelay-reel-stage"
-        className={`relative aspect-video w-full overflow-hidden select-none bg-[#141029] ${
-          exportMode
-            ? "rounded-none border-0 shadow-none"
-            : "rounded-2xl border border-gray-200 shadow-card"
+        className={`relative aspect-video w-full overflow-hidden select-none bg-[#F6F5FB] dark:bg-[#181512] ${
+          exportMode ? "rounded-none border-0 shadow-none" : ""
         }`}
       >
         {/* Scaled canonical 960x540 motion canvas */}
@@ -331,24 +359,29 @@ export default function StockRelayLaunchReel() {
             transform: `scale(${scale})`,
             transformOrigin: "top left",
           }}
-          className="relative overflow-hidden font-sans text-[#0D0A22]"
+          className="relative overflow-hidden font-sans text-[#0D0A22] dark:text-[#F4EFE6]"
         >
           {/* ================================================================
               SCENE 1: 2 MIN HOOK + ANIMATED CLOCK DIAL + TILTED SHOPIFY CARD
              ================================================================ */}
           {s1 > 0 && (
             <div
-              style={{
-                opacity: s1,
-                background:
-                  "radial-gradient(62% 72% at 22% 35%, rgba(255, 210, 31, 0.24), transparent 72%), radial-gradient(58% 68% at 84% 72%, rgba(109, 74, 255, 0.20), transparent 72%), #F6F5FB",
-              }}
-              className="absolute inset-0 flex items-center"
+              style={{ opacity: s1 }}
+              className="absolute inset-0 flex items-center bg-[#F6F5FB] dark:bg-[#181512]"
             >
+              <div
+                aria-hidden="true"
+                style={{
+                  background:
+                    "radial-gradient(62% 72% at 22% 35%, rgba(255, 210, 31, 0.24), transparent 72%), radial-gradient(58% 68% at 84% 72%, rgba(109, 74, 255, 0.22), transparent 72%)",
+                }}
+                className="pointer-events-none absolute inset-0 dark:opacity-75"
+              />
+
               {/* Animated SVG clock tick ring behind the tilted card */}
               <svg
                 viewBox="0 0 420 420"
-                className="absolute right-[72px] top-[52px] w-[430px] h-[430px] pointer-events-none"
+                className="absolute right-[72px] top-[52px] w-[430px] h-[430px] pointer-events-none text-[#3F22B8] dark:text-[#9D85FF]"
                 style={{
                   opacity: 0.48 * s1Card,
                   transform: `rotate(${s1ClockDeg}deg)`,
@@ -360,7 +393,7 @@ export default function StockRelayLaunchReel() {
                   cy="210"
                   r="192"
                   fill="none"
-                  stroke="#3F22B8"
+                  stroke="currentColor"
                   strokeWidth="2.5"
                   strokeDasharray="6 14"
                 />
@@ -369,9 +402,9 @@ export default function StockRelayLaunchReel() {
                   cy="210"
                   r="166"
                   fill="none"
-                  stroke="#0D0A22"
+                  stroke="currentColor"
                   strokeWidth="1.5"
-                  strokeOpacity="0.22"
+                  strokeOpacity="0.28"
                 />
                 <path
                   d="M210 18 A192 192 0 0 1 395 162"
@@ -390,34 +423,34 @@ export default function StockRelayLaunchReel() {
                 }}
               >
                 <div className="flex items-baseline gap-3">
-                  <span className="text-[132px] font-black leading-[0.88] tracking-[-0.05em] text-[#0D0A22] tabular-nums">
+                  <span className="text-[132px] font-black leading-[0.88] tracking-[-0.05em] text-[#0D0A22] dark:text-[#F4EFE6] tabular-nums">
                     2
                   </span>
-                  <span className="text-[52px] font-extrabold tracking-[-0.03em] text-[#3F22B8]">
+                  <span className="text-[52px] font-extrabold tracking-[-0.03em] text-[#3F22B8] dark:text-[#A992FF]">
                     min
                   </span>
                 </div>
-                <p className="mt-3 text-[26px] font-bold tracking-[-0.02em] text-[#0D0A22]">
+                <p className="mt-3 text-[26px] font-bold tracking-[-0.02em] text-[#0D0A22] dark:text-[#F4EFE6]">
                   after Shopify checkout
                 </p>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#4C4566] max-w-[330px]">
+                <p className="mt-2 text-[15px] leading-relaxed text-[#4C4566] dark:text-[#BEB6A8] max-w-[330px]">
                   Your customer just paid for a Roblox item. Will they wait hours in Discord—or get it now?
                 </p>
               </div>
 
               {/* Right tilted Shopify paid order card */}
               <div
-                className="absolute right-[92px] top-[76px] w-[356px] rounded-[26px] border-[3.5px] border-[#0D0A22] bg-white p-6 shadow-[10px_10px_0_#0D0A22]"
+                className="absolute right-[92px] top-[76px] w-[356px] rounded-[26px] border-[3.5px] border-[#0D0A22] dark:border-[#4A4239] bg-white dark:bg-[#221E1A] p-6 shadow-[10px_10px_0_#0D0A22] dark:shadow-[10px_10px_0_#0A0807]"
                 style={{
                   transform: `translateY(${(1 - s1Card) * 56}px) rotate(${-5 + (1 - s1Card) * -4}deg)`,
                 }}
               >
-                <div className="flex items-center justify-between pb-4 border-b border-[#E4E0F2]">
+                <div className="flex items-center justify-between pb-4 border-b border-[#E4E0F2] dark:border-[#363029]">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#6B6488]">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#6B6488] dark:text-[#A69D8F]">
                       Shopify Storefront
                     </p>
-                    <p className="text-[20px] font-extrabold text-[#0D0A22] mt-0.5">
+                    <p className="text-[20px] font-extrabold text-[#0D0A22] dark:text-[#F4EFE6] mt-0.5">
                       Order #1048
                     </p>
                   </div>
@@ -426,28 +459,33 @@ export default function StockRelayLaunchReel() {
                   </span>
                 </div>
 
-                <div className="mt-4 rounded-2xl bg-[#F6F5FB] border-2 border-[#0D0A22] p-4">
+                <div className="mt-4 rounded-2xl bg-[#F6F5FB] dark:bg-[#181512] border-2 border-[#0D0A22] dark:border-[#3E3730] p-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-[16px] font-extrabold text-[#0D0A22]">
+                    <span className="text-[16px] font-extrabold text-[#0D0A22] dark:text-[#F4EFE6]">
                       Icepiercer (MM2)
                     </span>
-                    <span className="text-[16px] font-extrabold text-[#3F22B8] tabular-nums">
+                    <span className="text-[16px] font-extrabold text-[#3F22B8] dark:text-[#A992FF] tabular-nums">
                       $14.99
                     </span>
                   </div>
-                  <p className="text-[12.5px] text-[#5B5478] mt-1">
-                    Confirmation code: <strong className="font-mono text-[#0D0A22]">5QGP8G5PW</strong>
+                  <p className="text-[12.5px] text-[#5B5478] dark:text-[#B4ABA0] mt-1">
+                    Confirmation code:{" "}
+                    <strong className="font-mono text-[#0D0A22] dark:text-[#F4EFE6]">
+                      5QGP8G5PW
+                    </strong>
                   </p>
                 </div>
 
                 <div className="mt-4 space-y-2">
                   <div className="flex items-center justify-between text-[13px]">
-                    <span className="text-[#5B5478]">Delivery target</span>
-                    <span className="font-bold text-[#0D0A22]">Under 2 minutes</span>
+                    <span className="text-[#5B5478] dark:text-[#B4ABA0]">Delivery target</span>
+                    <span className="font-bold text-[#0D0A22] dark:text-[#F4EFE6]">
+                      Under 2 minutes
+                    </span>
                   </div>
                   <div className="flex items-center justify-between text-[13px]">
-                    <span className="text-[#5B5478]">Buyer Discord needed</span>
-                    <span className="font-bold text-[#3F22B8]">None</span>
+                    <span className="text-[#5B5478] dark:text-[#B4ABA0]">Buyer Discord needed</span>
+                    <span className="font-bold text-[#3F22B8] dark:text-[#C6F432]">None</span>
                   </div>
                 </div>
 
@@ -457,7 +495,7 @@ export default function StockRelayLaunchReel() {
 
                 {/* Popping StockRelay badge in corner */}
                 <div
-                  className="absolute -right-5 -bottom-5 rounded-2xl border-[3px] border-[#0D0A22] bg-[#141029] p-2 shadow-[5px_5px_0_#FFD21F]"
+                  className="absolute -right-5 -bottom-5 rounded-2xl border-[3px] border-[#0D0A22] dark:border-[#3E3730] bg-[#141029] p-2 shadow-[5px_5px_0_#FFD21F]"
                   style={{
                     transform: `scale(${s1Badge}) rotate(8deg)`,
                   }}
@@ -473,16 +511,21 @@ export default function StockRelayLaunchReel() {
              ================================================================ */}
           {s2 > 0 && (
             <div
-              style={{
-                opacity: s2,
-                background:
-                  "radial-gradient(60% 70% at 50% 45%, rgba(24, 200, 230, 0.16), transparent 72%), #F6F5FB",
-              }}
-              className="absolute inset-0 flex flex-col items-center justify-center"
+              style={{ opacity: s2 }}
+              className="absolute inset-0 flex flex-col items-center justify-center bg-[#F6F5FB] dark:bg-[#181512]"
             >
+              <div
+                aria-hidden="true"
+                style={{
+                  background:
+                    "radial-gradient(60% 70% at 50% 45%, rgba(24, 200, 230, 0.16), transparent 72%)",
+                }}
+                className="pointer-events-none absolute inset-0"
+              />
+
               {/* Phase 2A: Visual equation tiles */}
               <div
-                className="flex items-center gap-8"
+                className="relative z-10 flex items-center gap-8"
                 style={{
                   transform: `translateY(${-s2Phase2 * 38}px) scale(${1 - s2Phase2 * 0.14})`,
                 }}
@@ -495,18 +538,20 @@ export default function StockRelayLaunchReel() {
                     transform: `translateX(${(1 - s2Left) * -40}px) scale(${0.86 + 0.14 * s2Left})`,
                   }}
                 >
-                  <div className="w-[148px] h-[148px] rounded-[28px] border-[3.5px] border-[#0D0A22] bg-[#C6F432] shadow-[8px_8px_0_#0D0A22] flex flex-col items-center justify-center">
+                  <div className="w-[148px] h-[148px] rounded-[28px] border-[3.5px] border-[#0D0A22] bg-[#C6F432] shadow-[8px_8px_0_#0D0A22] dark:shadow-[8px_8px_0_#0A0807] flex flex-col items-center justify-center">
                     <span className="text-[46px] font-black text-[#0D0A22] leading-none">$</span>
                     <span className="mt-1 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#0D0A22]">
                       Paid Order
                     </span>
                   </div>
-                  <span className="text-[22px] font-extrabold text-[#0D0A22]">Your Store</span>
+                  <span className="text-[22px] font-extrabold text-[#0D0A22] dark:text-[#F4EFE6]">
+                    Your Store
+                  </span>
                 </div>
 
                 {/* Plus circle */}
                 <div
-                  className="w-[62px] h-[62px] rounded-full border-[3.5px] border-[#0D0A22] bg-[#3F22B8] text-[#FFD21F] text-[36px] font-black flex items-center justify-center shadow-[5px_5px_0_#0D0A22] -mt-8"
+                  className="w-[62px] h-[62px] rounded-full border-[3.5px] border-[#0D0A22] bg-[#3F22B8] text-[#FFD21F] text-[36px] font-black flex items-center justify-center shadow-[5px_5px_0_#0D0A22] dark:shadow-[5px_5px_0_#0A0807] -mt-8"
                   style={{
                     opacity: s2Plus,
                     transform: `scale(${0.5 + 0.5 * s2Plus})`,
@@ -523,26 +568,29 @@ export default function StockRelayLaunchReel() {
                     transform: `translateX(${(1 - s2Right) * 40}px) scale(${0.86 + 0.14 * s2Right})`,
                   }}
                 >
-                  <div className="w-[148px] h-[148px] rounded-[28px] border-[3.5px] border-[#0D0A22] bg-[#6D4AFF] shadow-[8px_8px_0_#0D0A22] flex flex-col items-center justify-center">
+                  <div className="w-[148px] h-[148px] rounded-[28px] border-[3.5px] border-[#0D0A22] bg-[#6D4AFF] shadow-[8px_8px_0_#0D0A22] dark:shadow-[8px_8px_0_#0A0807] flex flex-col items-center justify-center">
                     <span className="text-[42px] font-black text-[#FFD21F] leading-none">#</span>
                     <span className="mt-1 text-[13px] font-extrabold uppercase tracking-[0.08em] text-white">
                       Suppliers
                     </span>
                   </div>
-                  <span className="text-[22px] font-extrabold text-[#0D0A22]">Discord Pool</span>
+                  <span className="text-[22px] font-extrabold text-[#0D0A22] dark:text-[#F4EFE6]">
+                    Discord Pool
+                  </span>
                 </div>
               </div>
 
               {/* Phase 2B: Punchline question */}
               <div
-                className="mt-6 text-center"
+                className="relative z-10 mt-6 text-center"
                 style={{
                   opacity: s2Phase2,
                   transform: `translateY(${(1 - s2Phase2) * 24}px)`,
                 }}
               >
-                <p className="text-[46px] font-black tracking-[-0.035em] text-[#0D0A22] leading-tight">
-                  Deliver with <span className="text-[#3F22B8]">zero hourly staff?</span>
+                <p className="text-[46px] font-black tracking-[-0.035em] text-[#0D0A22] dark:text-[#F4EFE6] leading-tight">
+                  Deliver with{" "}
+                  <span className="text-[#3F22B8] dark:text-[#FFD21F]">zero hourly staff?</span>
                 </p>
               </div>
             </div>
@@ -628,29 +676,35 @@ export default function StockRelayLaunchReel() {
              ================================================================ */}
           {s4 > 0 && (
             <div
-              style={{
-                opacity: s4,
-                background:
-                  "radial-gradient(60% 60% at 50% 100%, rgba(109, 74, 255, 0.16), transparent 72%), #F6F5FB",
-              }}
-              className="absolute inset-0 flex flex-col items-center pt-[40px]"
+              style={{ opacity: s4 }}
+              className="absolute inset-0 flex flex-col items-center pt-[40px] bg-[#F6F5FB] dark:bg-[#181512]"
             >
               <div
-                className="text-center"
+                aria-hidden="true"
+                style={{
+                  background:
+                    "radial-gradient(60% 60% at 50% 100%, rgba(109, 74, 255, 0.18), transparent 72%)",
+                }}
+                className="pointer-events-none absolute inset-0"
+              />
+
+              <div
+                className="relative z-10 text-center"
                 style={{
                   opacity: s4Head,
                   transform: `translateY(${(1 - s4Head) * 18}px)`,
                 }}
               >
-                <p className="text-[44px] font-black tracking-[-0.04em] text-[#0D0A22] leading-none">
-                  One bridge. <span className="text-[#3F22B8]">Three live views.</span>
+                <p className="text-[44px] font-black tracking-[-0.04em] text-[#0D0A22] dark:text-[#F4EFE6] leading-none">
+                  One bridge.{" "}
+                  <span className="text-[#3F22B8] dark:text-[#A992FF]">Three live views.</span>
                 </p>
               </div>
 
               <div className="relative w-full flex-1 mt-6">
                 {/* LEFT SCREEN: Dark Buyer Claim Portal */}
                 <div
-                  className="absolute left-[46px] top-[34px] w-[280px] h-[350px] rounded-[24px] border-[3.5px] border-[#0D0A22] bg-[#0A0B0A] text-[#EDEFED] p-5 shadow-[8px_8px_0_#0D0A22]"
+                  className="absolute left-[46px] top-[34px] w-[280px] h-[350px] rounded-[24px] border-[3.5px] border-[#0D0A22] dark:border-[#3E3730] bg-[#0A0B0A] text-[#EDEFED] p-5 shadow-[8px_8px_0_#0D0A22] dark:shadow-[8px_8px_0_#0A0807]"
                   style={{
                     opacity: s4Left,
                     transform: `translateY(${(1 - s4Left) * 85}px) rotate(-6deg)`,
@@ -679,45 +733,51 @@ export default function StockRelayLaunchReel() {
 
                 {/* RIGHT SCREEN: Supplier Payout Ledger */}
                 <div
-                  className="absolute right-[46px] top-[34px] w-[280px] h-[350px] rounded-[24px] border-[3.5px] border-[#0D0A22] bg-white p-5 shadow-[8px_8px_0_#0D0A22]"
+                  className="absolute right-[46px] top-[34px] w-[280px] h-[350px] rounded-[24px] border-[3.5px] border-[#0D0A22] dark:border-[#4A4239] bg-white dark:bg-[#221E1A] p-5 shadow-[8px_8px_0_#0D0A22] dark:shadow-[8px_8px_0_#0A0807]"
                   style={{
                     opacity: s4Right,
                     transform: `translateY(${(1 - s4Right) * 85}px) rotate(6deg)`,
                   }}
                 >
-                  <div className="flex items-center justify-between pb-3 border-b border-[#E4E0F2]">
-                    <span className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[#3F22B8]">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#E4E0F2] dark:border-[#363029]">
+                    <span className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[#3F22B8] dark:text-[#A992FF]">
                       Payout Wallet
                     </span>
-                    <span className="rounded-full bg-[#C6F432] border border-[#0D0A22] px-2 py-0.5 text-[10px] font-bold">
+                    <span className="rounded-full bg-[#C6F432] border border-[#0D0A22] px-2 py-0.5 text-[10px] font-bold text-[#0D0A22]">
                       Auto-credited
                     </span>
                   </div>
-                  <p className="mt-4 text-[11px] uppercase tracking-[0.1em] text-[#6B6488]">
+                  <p className="mt-4 text-[11px] uppercase tracking-[0.1em] text-[#6B6488] dark:text-[#A69D8F]">
                     Supplier Balance
                   </p>
-                  <p className="text-[36px] font-black text-[#0D0A22] tabular-nums leading-tight">
+                  <p className="text-[36px] font-black text-[#0D0A22] dark:text-[#F4EFE6] tabular-nums leading-tight">
                     $142.50
                   </p>
                   <div className="mt-4 space-y-2 text-[12px]">
-                    <div className="flex items-center justify-between rounded-xl bg-[#F6F5FB] px-3 py-2">
+                    <div className="flex items-center justify-between rounded-xl bg-[#F6F5FB] dark:bg-[#181512] px-3 py-2 text-[#0D0A22] dark:text-[#F4EFE6]">
                       <span className="font-semibold">#1048 Icepiercer</span>
-                      <span className="font-extrabold text-[#16A34A] tabular-nums">+$9.50</span>
+                      <span className="font-extrabold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
+                        +$9.50
+                      </span>
                     </div>
-                    <div className="flex items-center justify-between rounded-xl bg-[#F6F5FB] px-3 py-2">
+                    <div className="flex items-center justify-between rounded-xl bg-[#F6F5FB] dark:bg-[#181512] px-3 py-2 text-[#0D0A22] dark:text-[#F4EFE6]">
                       <span className="font-semibold">#1047 Harvester</span>
-                      <span className="font-extrabold text-[#16A34A] tabular-nums">+$11.00</span>
+                      <span className="font-extrabold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
+                        +$11.00
+                      </span>
                     </div>
-                    <div className="flex items-center justify-between rounded-xl bg-[#F6F5FB] px-3 py-2">
+                    <div className="flex items-center justify-between rounded-xl bg-[#F6F5FB] dark:bg-[#181512] px-3 py-2 text-[#0D0A22] dark:text-[#F4EFE6]">
                       <span className="font-semibold">#1046 Sakura Set</span>
-                      <span className="font-extrabold text-[#16A34A] tabular-nums">+$7.25</span>
+                      <span className="font-extrabold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
+                        +$7.25
+                      </span>
                     </div>
                   </div>
                 </div>
 
                 {/* CENTER SCREEN: Discord #offers Claim Card */}
                 <div
-                  className="absolute left-1/2 -ml-[162px] top-[6px] w-[324px] h-[372px] rounded-[26px] border-[3.5px] border-[#0D0A22] bg-[#1E1F29] text-white p-5 shadow-[10px_10px_0_#FFD21F] z-10"
+                  className="absolute left-1/2 -ml-[162px] top-[6px] w-[324px] h-[372px] rounded-[26px] border-[3.5px] border-[#0D0A22] dark:border-[#4A4239] bg-[#1E1F29] text-white p-5 shadow-[10px_10px_0_#FFD21F] z-10"
                   style={{
                     opacity: s4Center,
                     transform: `translateY(${(1 - s4Center) * 70}px) scale(${0.92 + 0.08 * s4Center})`,
@@ -754,7 +814,7 @@ export default function StockRelayLaunchReel() {
                   <div className="mt-4 rounded-xl bg-[#C6F432] border-2 border-[#0D0A22] py-2.5 text-center text-[13.5px] font-black text-[#0D0A22]">
                     Claim Order ($9.50)
                   </div>
-                  <p className="mt-2.5 text-center text-[11px] text-white/55">
+                  <p className="mt-2.5 text-center text-[11px] text-white/60">
                     First supplier locked · Zero double deliveries
                   </p>
                 </div>
@@ -767,16 +827,21 @@ export default function StockRelayLaunchReel() {
              ================================================================ */}
           {s5 > 0 && (
             <div
-              style={{
-                opacity: s5,
-                background:
-                  "radial-gradient(60% 70% at 80% 45%, rgba(255, 210, 31, 0.24), transparent 72%), #F6F5FB",
-              }}
-              className="absolute inset-0 flex items-center"
+              style={{ opacity: s5 }}
+              className="absolute inset-0 flex items-center bg-[#F6F5FB] dark:bg-[#181512]"
             >
+              <div
+                aria-hidden="true"
+                style={{
+                  background:
+                    "radial-gradient(60% 70% at 80% 45%, rgba(255, 210, 31, 0.22), transparent 72%)",
+                }}
+                className="pointer-events-none absolute inset-0 dark:opacity-60"
+              />
+
               {/* Left zoomed dark buyer claim widget */}
               <div
-                className="ml-[58px] w-[442px] rounded-[26px] border-[3.5px] border-[#0D0A22] bg-[#0A0B0A] text-[#EDEFED] p-7 shadow-[10px_10px_0_#3F22B8]"
+                className="relative z-10 ml-[58px] w-[442px] rounded-[26px] border-[3.5px] border-[#0D0A22] dark:border-[#3E3730] bg-[#0A0B0A] text-[#EDEFED] p-7 shadow-[10px_10px_0_#3F22B8]"
                 style={{
                   transform: `translateX(${(1 - s5Card) * -56}px)`,
                 }}
@@ -831,7 +896,7 @@ export default function StockRelayLaunchReel() {
 
               {/* Right bold feature callout */}
               <div
-                className="ml-[58px] pr-[56px] flex-1"
+                className="relative z-10 ml-[58px] pr-[56px] flex-1"
                 style={{
                   opacity: s5Copy,
                   transform: `translateX(${(1 - s5Copy) * 32}px)`,
@@ -840,11 +905,13 @@ export default function StockRelayLaunchReel() {
                 <span className="inline-block rounded-full bg-[#FFD21F] border-2 border-[#0D0A22] px-3.5 py-1 text-[12px] font-extrabold uppercase tracking-[0.1em] text-[#0D0A22] shadow-[3px_3px_0_#0D0A22]">
                   Zero Friction
                 </span>
-                <p className="mt-4 text-[48px] font-black tracking-[-0.04em] leading-[1.02] text-[#0D0A22]">
+                <p className="mt-4 text-[48px] font-black tracking-[-0.04em] leading-[1.02] text-[#0D0A22] dark:text-[#F4EFE6]">
                   Verify in{" "}
-                  <span className="text-[#3F22B8] whitespace-nowrap">10 sec</span>
+                  <span className="text-[#3F22B8] dark:text-[#A992FF] whitespace-nowrap">
+                    10 sec
+                  </span>
                 </p>
-                <p className="mt-4 text-[18px] leading-relaxed text-[#4C4566]">
+                <p className="mt-4 text-[18px] leading-relaxed text-[#4C4566] dark:text-[#BEB6A8]">
                   Customers never leave your website or install Discord. Two fields and their order broadcasts to your verified supplier pool.
                 </p>
               </div>
@@ -856,16 +923,21 @@ export default function StockRelayLaunchReel() {
              ================================================================ */}
           {s6 > 0 && (
             <div
-              style={{
-                opacity: s6,
-                background:
-                  "radial-gradient(60% 70% at 22% 55%, rgba(198, 244, 50, 0.16), transparent 72%), #F6F5FB",
-              }}
-              className="absolute inset-0 flex items-center"
+              style={{ opacity: s6 }}
+              className="absolute inset-0 flex items-center bg-[#F6F5FB] dark:bg-[#181512]"
             >
+              <div
+                aria-hidden="true"
+                style={{
+                  background:
+                    "radial-gradient(60% 70% at 22% 55%, rgba(198, 244, 50, 0.16), transparent 72%)",
+                }}
+                className="pointer-events-none absolute inset-0 dark:opacity-70"
+              />
+
               {/* Left live bridged chat card */}
               <div
-                className="ml-[56px] w-[458px] rounded-[26px] border-[3.5px] border-[#0D0A22] bg-[#0A0B0A] text-[#EDEFED] p-6 shadow-[10px_10px_0_#0D0A22]"
+                className="relative z-10 ml-[56px] w-[458px] rounded-[26px] border-[3.5px] border-[#0D0A22] dark:border-[#3E3730] bg-[#0A0B0A] text-[#EDEFED] p-6 shadow-[10px_10px_0_#0D0A22] dark:shadow-[10px_10px_0_#0A0807]"
                 style={{
                   transform: `translateY(${(1 - s6Card) * 36}px)`,
                 }}
@@ -934,17 +1006,17 @@ export default function StockRelayLaunchReel() {
                 </div>
               </div>
 
-              {/* Right Dormosaur-inspired "Delivered? ✓ ✓ ✓" callout */}
-              <div className="ml-[54px] pr-[54px] flex-1">
-                <p className="text-[56px] font-black tracking-[-0.04em] leading-none text-[#0D0A22]">
-                  Delivered<span className="text-[#3F22B8]">?</span>
+              {/* Right "Delivered? ✓ ✓ ✓" callout */}
+              <div className="relative z-10 ml-[54px] pr-[54px] flex-1">
+                <p className="text-[56px] font-black tracking-[-0.04em] leading-none text-[#0D0A22] dark:text-[#F4EFE6]">
+                  Delivered<span className="text-[#3F22B8] dark:text-[#FFD21F]">?</span>
                 </p>
 
                 <div className="mt-6 flex items-center gap-3.5">
                   {[s6Chk1, s6Chk2, s6Chk3].map((p, idx) => (
                     <div
                       key={idx}
-                      className="w-[56px] h-[56px] rounded-full border-[3px] border-[#0D0A22] bg-[#C6F432] text-[#0D0A22] flex items-center justify-center shadow-[4px_4px_0_#0D0A22]"
+                      className="w-[56px] h-[56px] rounded-full border-[3px] border-[#0D0A22] bg-[#C6F432] text-[#0D0A22] flex items-center justify-center shadow-[4px_4px_0_#0D0A22] dark:shadow-[4px_4px_0_#0A0807]"
                       style={{
                         opacity: p,
                         transform: `scale(${0.4 + 0.6 * p})`,
@@ -955,7 +1027,7 @@ export default function StockRelayLaunchReel() {
                   ))}
                 </div>
 
-                <div className="mt-6 space-y-2.5 text-[16px] font-bold text-[#0D0A22]">
+                <div className="mt-6 space-y-2.5 text-[16px] font-bold text-[#0D0A22] dark:text-[#F4EFE6]">
                   <p style={{ opacity: s6Chk1 }}>1. Atomic 2-digit supplier lock</p>
                   <p style={{ opacity: s6Chk2 }}>2. Real-time 2-way delivery chat</p>
                   <p style={{ opacity: s6Chk3 }}>3. Auto-reassign if a supplier ghosts</p>
@@ -1034,15 +1106,20 @@ export default function StockRelayLaunchReel() {
              ================================================================ */}
           {s8 > 0 && (
             <div
-              style={{
-                opacity: s8,
-                background:
-                  "radial-gradient(58% 68% at 50% 45%, rgba(109, 74, 255, 0.22), transparent 72%), radial-gradient(45% 50% at 82% 85%, rgba(255, 210, 31, 0.24), transparent 72%), #F6F5FB",
-              }}
-              className="absolute inset-0 flex flex-col items-center justify-center text-center"
+              style={{ opacity: s8 }}
+              className="absolute inset-0 flex flex-col items-center justify-center text-center bg-[#F6F5FB] dark:bg-[#181512]"
             >
               <div
-                className="rounded-[24px] border-[3.5px] border-[#0D0A22] shadow-[8px_8px_0_#0D0A22] overflow-hidden"
+                aria-hidden="true"
+                style={{
+                  background:
+                    "radial-gradient(58% 68% at 50% 45%, rgba(109, 74, 255, 0.22), transparent 72%), radial-gradient(45% 50% at 82% 85%, rgba(255, 210, 31, 0.22), transparent 72%)",
+                }}
+                className="pointer-events-none absolute inset-0 dark:opacity-75"
+              />
+
+              <div
+                className="relative z-10 rounded-[24px] border-[3.5px] border-[#0D0A22] dark:border-[#3E3730] shadow-[8px_8px_0_#0D0A22] dark:shadow-[8px_8px_0_#FFD21F] overflow-hidden"
                 style={{
                   transform: `scale(${0.7 + 0.3 * s8Logo})`,
                 }}
@@ -1051,7 +1128,7 @@ export default function StockRelayLaunchReel() {
               </div>
 
               <p
-                className="mt-5 text-[64px] font-black tracking-[-0.045em] leading-none text-[#0D0A22]"
+                className="relative z-10 mt-5 text-[64px] font-black tracking-[-0.045em] leading-none text-[#0D0A22] dark:text-[#F4EFE6]"
                 style={{
                   opacity: s8Tag,
                   transform: `translateY(${(1 - s8Tag) * 16}px)`,
@@ -1060,28 +1137,18 @@ export default function StockRelayLaunchReel() {
                 StockRelay
               </p>
 
-              <p className="mt-3 text-[24px] font-bold tracking-[-0.015em] text-[#3F22B8] min-h-[34px]">
+              <p className="relative z-10 mt-3 text-[24px] font-bold tracking-[-0.015em] text-[#3F22B8] dark:text-[#C6F432] min-h-[34px]">
                 {typedOutro}
               </p>
 
               <div
-                className="mt-5 rounded-full bg-[#141029] border-2 border-[#0D0A22] px-5 py-2 font-mono text-[14px] font-bold text-[#FFD21F] shadow-[4px_4px_0_#FFD21F]"
+                className="relative z-10 mt-5 rounded-full bg-[#141029] dark:bg-[#221E1A] border-2 border-[#0D0A22] dark:border-[#FFD21F] px-5 py-2 font-mono text-[14px] font-bold text-[#FFD21F] shadow-[4px_4px_0_#FFD21F] dark:shadow-[4px_4px_0_#0A0807]"
                 style={{
                   opacity: s8Tag,
                 }}
               >
                 stockrelay.cc
               </div>
-            </div>
-          )}
-
-          {/* Subtle Dormosaur-style bottom caption pill */}
-          {showCaptions && (
-            <div
-              style={{ backgroundColor: "rgba(13, 10, 34, 0.88)" }}
-              className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[16px] z-30 max-w-[78%] rounded-xl border border-white/15 backdrop-blur-sm px-4 py-2 text-center text-[13.5px] font-medium text-white shadow-lg"
-            >
-              {currentChapter.caption}
             </div>
           )}
         </div>
@@ -1093,7 +1160,7 @@ export default function StockRelayLaunchReel() {
               type="button"
               onClick={() => jumpChapter(-1)}
               aria-label="Previous scene"
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 grid h-8 w-8 place-items-center rounded-full bg-[#0D0A22]/55 text-white backdrop-blur-sm hover:bg-[#0D0A22]/85 transition-colors"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 grid h-8 w-8 place-items-center rounded-full border border-white/15 bg-[#0D0A22]/60 text-white backdrop-blur-sm hover:bg-[#0D0A22]/90 transition-colors"
             >
               <ChevronLeft size={16} />
             </button>
@@ -1101,7 +1168,7 @@ export default function StockRelayLaunchReel() {
               type="button"
               onClick={() => jumpChapter(1)}
               aria-label="Next scene"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 grid h-8 w-8 place-items-center rounded-full bg-[#0D0A22]/55 text-white backdrop-blur-sm hover:bg-[#0D0A22]/85 transition-colors"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 grid h-8 w-8 place-items-center rounded-full border border-white/15 bg-[#0D0A22]/60 text-white backdrop-blur-sm hover:bg-[#0D0A22]/90 transition-colors"
             >
               <ChevronRight size={16} />
             </button>
@@ -1109,9 +1176,24 @@ export default function StockRelayLaunchReel() {
         )}
       </div>
 
-      {/* Clean bryl-minimal Cinema Control Bar (hidden during MP4 export) */}
+      {/* Dedicated unobstructed caption strip directly beneath the slide frame */}
+      {!exportMode && showCaptions && (
+        <div
+          aria-live="polite"
+          className="flex items-start sm:items-center gap-2.5 border-t border-gray-200 bg-bg dark:bg-[#141210] px-3.5 py-2.5 sm:px-4 min-h-[60px] sm:min-h-[46px]"
+        >
+          <span className="mt-0.5 sm:mt-0 shrink-0 rounded-md border border-gray-200 bg-gray-50 dark:bg-[#1E1B17] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-accent">
+            {currentChapter.label}
+          </span>
+          <p className="text-[12.5px] sm:text-[13px] leading-snug text-ink">
+            {currentChapter.caption}
+          </p>
+        </div>
+      )}
+
+      {/* Harmonized bottom cinema control bar (hidden during MP4 export) */}
       {!exportMode && (
-        <div className="rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-2.5 space-y-2.5">
+        <div className="border-t border-gray-200 bg-gray-50 dark:bg-[#181512] px-3.5 py-3 sm:px-4 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <button
@@ -1130,13 +1212,15 @@ export default function StockRelayLaunchReel() {
                   setPlaying(true);
                 }}
                 aria-label="Replay from start"
-                className="grid h-7 w-7 place-items-center rounded-lg border border-gray-200 bg-bg text-gray-500 hover:border-gray-400 hover:text-ink"
+                className="grid h-7 w-7 place-items-center rounded-lg border border-gray-200 bg-bg dark:bg-[#1E1B17] text-gray-500 hover:border-gray-400 hover:text-ink"
               >
                 <RotateCcw size={12} />
               </button>
-              <span className="font-mono text-[10.5px] uppercase tracking-wider text-ink">
-                {currentChapter.label}
-              </span>
+              {!showCaptions && (
+                <span className="font-mono text-[10.5px] uppercase tracking-wider text-ink">
+                  {currentChapter.label}
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-2.5">
@@ -1147,7 +1231,7 @@ export default function StockRelayLaunchReel() {
                 className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-wider transition-colors ${
                   showCaptions
                     ? "border-ink bg-ink text-bg"
-                    : "border-gray-200 bg-bg text-gray-500 hover:text-ink"
+                    : "border-gray-200 bg-bg dark:bg-[#1E1B17] text-gray-500 hover:text-ink"
                 }`}
               >
                 <Subtitles size={10} />
@@ -1190,6 +1274,36 @@ export default function StockRelayLaunchReel() {
                 className="absolute top-0 bottom-0 w-px bg-bg/70"
               />
             ))}
+          </div>
+
+          {/* Interactive 8-scene progress pills */}
+          <div
+            role="group"
+            aria-label="Reel scenes"
+            className="grid grid-cols-8 gap-1 sm:flex sm:flex-wrap sm:items-center sm:gap-1.5"
+          >
+            {CHAPTERS.map((chapter, idx) => {
+              const isActive = idx === currentChapterIdx;
+              const num = chapter.label.slice(0, 2);
+              const title = chapter.label.slice(3);
+              return (
+                <button
+                  key={chapter.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  aria-label={`Jump to scene ${chapter.label}`}
+                  onClick={() => setT(chapter.start + 120)}
+                  className={`rounded-md border px-1 py-1 sm:px-2 sm:py-0.5 text-center font-mono text-[9.5px] uppercase tracking-wider transition-colors ${
+                    isActive
+                      ? "border-ink bg-ink text-bg"
+                      : "border-gray-200 bg-bg dark:bg-[#1E1B17] text-gray-500 hover:border-gray-400 hover:text-ink"
+                  }`}
+                >
+                  <span>{num}</span>
+                  <span className="hidden sm:inline"> {title}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       )}

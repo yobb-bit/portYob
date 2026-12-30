@@ -28,16 +28,16 @@ export default function About() {
 
         {/* Bold high-contrast editorial statement with warm terracotta highlights */}
         <p className="text-[20px] sm:text-[25px] font-medium leading-[1.42] tracking-[-0.015em] text-ink mb-9 max-w-2xl">
-          I&apos;m a 3rd-year BSIT student in the Philippines running{" "}
-          <span className="text-accent font-semibold">end-to-end e-commerce ops</span>,
-          shipping{" "}
-          <span className="text-accent font-semibold">full-stack web apps</span>,
-          and engineering{" "}
-          <span className="text-accent font-semibold">Google &amp; AI search visibility</span>.
-          I learn fastest by building{" "}
-          <span className="text-accent font-semibold">real systems</span> — from
-          fulfillment platforms and unified support desks to{" "}
-          <span className="text-accent font-semibold">backend APIs &amp; IT operations</span>.
+          Working{" "}
+          <span className="text-accent font-semibold">live, time-critical digital ops</span>{" "}
+          as a 3rd-year BSIT student in the Philippines taught me how to turn real{" "}
+          <span className="text-accent font-semibold">fulfillment and support bottlenecks</span>{" "}
+          into shipped software like{" "}
+          <span className="text-accent font-semibold">StockRelay, ShiftDesk, and PILA</span>.
+          Now I&apos;m ready to bring that{" "}
+          <span className="text-accent font-semibold">builder-operator mindset</span>{" "}
+          to an{" "}
+          <span className="text-accent font-semibold">engineering, ops, or OJT team</span>.
         </p>
 
         {/* Divided 4-column career direction strip */}

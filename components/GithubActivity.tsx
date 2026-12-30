@@ -79,7 +79,12 @@ export default function GithubActivity() {
       if (!firstReal) return;
       const m = new Date(`${firstReal.date}T00:00:00`).getMonth();
       if (m !== lastMonth) {
-        if (labels.length === 0 || colIdx - labels[labels.length - 1].col >= 3) {
+        if (labels.length === 1 && labels[0].col === 0 && colIdx <= 2) {
+          labels[0] = { col: colIdx, label: MONTHS[m] };
+        } else if (
+          labels.length === 0 ||
+          colIdx - labels[labels.length - 1].col >= 3
+        ) {
           labels.push({ col: colIdx, label: MONTHS[m] });
         }
         lastMonth = m;
